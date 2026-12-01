@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d24">
+  <title>Character Fruit Machine — Sam's Party Arcade</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #211a35;
+      --paper: #fff9dc;
+      --pink: #ff5ca8;
+      --yellow: #ffed62;
+      --blue: #60e7ff;
+      --green: #94f36d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 18px;
+      color: #fff8f1;
+      background:
+        radial-gradient(circle at 12% 18%, #ff55b8 0 3px, transparent 4px),
+        radial-gradient(circle at 82% 28%, #70eaff 0 4px, transparent 5px),
+        radial-gradient(circle at 28% 78%, #a1ff76 0 3px, transparent 4px),
+        #120d24;
+      background-size: 57px 62px, 79px 73px, 53px 61px, auto;
+      font: 500 1rem/1.5 "Comic Sans MS", "Chalkboard SE", "Comic Sans", system-ui, sans-serif;
+    }
+    button, a { font: inherit; }
+    .wrap { width: min(940px, 100%); margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 12px; color: var(--yellow); font-weight: 900; }
+    .header { margin: 0 0 18px; text-align: center; }
+    .header h1 { margin: 0; color: var(--yellow); font-size: clamp(2.4rem, 9vw, 5.2rem); line-height: 1; text-shadow: 4px 4px 0 #ff38a8, 7px 7px 0 #3930a7; -webkit-text-stroke: 1px var(--ink); }
+    .header p { margin: 12px 0 0; }
+    .panel { padding: clamp(14px, 3vw, 24px); border: 3px solid var(--blue); border-radius: 22px; background: #211a35; box-shadow: 0 0 24px #36d9ff44; }
+    .machine { position: relative; overflow: hidden; padding: 18px; border: 6px solid #fff; border-radius: 30px 22px 34px 18px; color: white; background: linear-gradient(145deg, #7927cf, #ed369a 55%, #ff8c35); box-shadow: 0 0 0 5px #ffdf38, 0 0 30px #ff39c5, inset 0 0 24px #fff5; text-align: center; }
+    .machine::before, .machine::after { content: "✦ • ✦ • ✦ • ✦ • ✦ • ✦ • ✦"; display: block; overflow: hidden; color: var(--yellow); font-size: 1.15rem; letter-spacing: .38em; white-space: nowrap; text-shadow: 0 0 12px #fff, 0 0 18px #ffed62; animation: marquee-glow 2.8s ease-in-out infinite alternate; }
+    .machine::before { margin: -5px 0 8px; }
+    .machine::after { margin: 12px 0 -5px; }
+    .machine h2 { margin: 0; color: var(--yellow); font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; text-shadow: 3px 3px 0 var(--ink); }
+    .machine > p { margin: 5px 0 12px; font-weight: 900; }
+    .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px; border: 5px solid var(--ink); border-radius: 20px; background: linear-gradient(#fff9dc, #ffdc72); box-shadow: inset 0 0 12px #211a3588; }
+    .reel { min-width: 0; overflow: hidden; padding: 6px 4px; border: 3px solid #47234d; border-radius: 14px; color: var(--ink); background: white; box-shadow: inset 0 0 12px #ffda44; perspective: 400px; }
+    .reel img { display: block; width: 100%; height: clamp(100px, 20vw, 170px); object-fit: contain; }
+    .reel strong { display: block; overflow-wrap: anywhere; font-size: clamp(.72rem, 2.5vw, .95rem); line-height: 1.1; }
+    .reel.spinning img { filter: blur(1px) saturate(1.6); animation: reel-spin .24s linear infinite; }
+    .reel.winner { background: var(--green); box-shadow: inset 0 0 20px #ffed62, 0 0 16px white; }
+    .controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .action { padding: 9px 16px; border: 3px solid var(--ink); border-radius: 15px; color: var(--ink); background: var(--yellow); box-shadow: 3px 4px 0 var(--ink); font-weight: 1000; cursor: pointer; text-decoration: none; }
+    .action:hover, .action:focus-visible { background: var(--green); }
+    .action:focus-visible { outline: 4px solid white; outline-offset: 3px; }
+    .spin { min-width: 230px; color: white; background: linear-gradient(#ff5447, #cf164a); text-shadow: 1px 2px 0 #5e123a; }
+    .spin:disabled { cursor: wait; opacity: .8; }
+    .cost { display: inline-block; padding: 5px 10px; border: 2px dashed white; border-radius: 999px; color: var(--ink); background: var(--yellow); font-size: .82rem; font-weight: 1000; }
+    .status { min-height: 1.6em; margin: 9px 0 0 !important; color: var(--yellow); font-weight: 1000; }
+    .sound-row { display: flex; justify-content: center; margin: 16px 0; }
+    .sound-status { min-height: 1.5em; margin: 8px 0 0; color: #e8ddff; text-align: center; }
+    .jackpot { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; overflow: hidden; padding: 12px; background: radial-gradient(circle at center, #ff30a8ee, #151023f5 75%); }
+    .jackpot[hidden] { display: none; }
+    .win-wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 2px; opacity: .86; }
+    .win-wall img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 12px white) drop-shadow(0 0 20px var(--yellow)); animation: jackpot-bounce 1.1s ease-in-out infinite alternate; }
+    .win-wall img:nth-child(even) { animation-delay: -.55s; }
+    .win-card { position: relative; z-index: 1; width: min(620px, 94vw); padding: 22px; border: 5px solid white; border-radius: 28px 18px 32px 16px; color: var(--ink); background: linear-gradient(145deg, #fff76b, #ff9acf 55%, #70eaff); box-shadow: 0 0 0 8px #8b35ff, 0 0 44px #49eaff; text-align: center; }
+    .win-card h2 { margin: 0; padding: 0 28px; font-size: clamp(1.7rem, 7vw, 3.1rem); line-height: 1.05; }
+    .win-card p { margin: 8px 0 14px; font-size: 1.08rem; font-weight: 1000; }
+    @keyframes marquee-glow { to { filter: hue-rotate(35deg) brightness(1.28); } }
+    @keyframes reel-spin { 50% { transform: rotateX(180deg) translateY(5px) scale(.88); } to { transform: rotateX(360deg); } }
+    @keyframes jackpot-bounce { to { transform: translateY(-10px) rotate(5deg) scale(1.05); } }
+    @media (max-width: 620px) {
+      body { padding: 12px; }
+      .machine { padding: 12px; }
+      .reels { gap: 5px; padding: 5px; }
+      .reel { padding: 5px 2px; }
+      .win-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+      .win-card { padding: 18px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back-link" href="index.html">← Back to Sam's party website</a>
+    <header class="header">
+      <h1>THE HUMAN FRUIT MACHINE</h1>
+      <p>Fruit is boring. Spin the people. Match three and become emotionally responsible for twelve of them.</p>
+    </header>
+    <section class="panel" aria-labelledby="slotTitle">
+      <div class="machine">
+        <h2 id="slotTitle">THE VERY UNLICENSED CHARACTER FRUIT MACHINE</h2>
+        <p>Three reels. Eight party people. Absolutely no financial advice.</p>
+        <div class="reels" role="group" aria-label="Three character reels">
+          <div class="reel" aria-label="Reel one"><img src="bouncer.png" alt="Brad"><strong>Brad</strong></div>
+          <div class="reel" aria-label="Reel two"><img src="dj.png" alt="Ben Innes"><strong>Ben Innes</strong></div>
+          <div class="reel" aria-label="Reel three"><img src="coaster.png" alt="Sam Sheppard"><strong>Sam Sheppard</strong></div>
+        </div>
+        <div class="controls">
+          <button class="action spin" id="spinButton" type="button">🎰 PULL THE SAUSAGE-ROLL LEVER</button>
+          <span class="cost">COST: ZERO CRISPS • PRIZE: DUBIOUS GLORY</span>
+        </div>
+        <p class="status" id="spinStatus" aria-live="polite">Reels ready. The machine is pretending to understand probability.</p>
+      </div>
+      <div class="sound-row">
+        <button class="action" id="soundToggle" type="button" aria-pressed="true">🔊 Machine noises: ON</button>
+      </div>
+      <p class="sound-status" id="soundStatus" aria-live="polite">Tap the lever to start the machine orchestra.</p>
+      <nav class="controls" aria-label="More party games">
+        <a class="action" href="flappy.html">🐦 Flappy Poulton</a>
+        <a class="action" href="poulton-race.html">🏎️ Poulton Grand Prix</a>
+        <a class="action" href="party-whack-a-mole.html">🕳️ Whack-a-Mole</a>
+      </nav>
+    </section>
+  </main>
+
+  <section class="jackpot" id="jackpot" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+    <div class="win-wall" id="winWall" aria-hidden="true"></div>
+    <div class="win-card">
+      <h2 id="winTitle">TRIPLE CHARACTER CHAOS!</h2>
+      <p id="winMessage">The machine has made a decision. Nobody knows what to do with all this person.</p>
+      <button class="action" id="closeJackpot" type="button">RETURN TO THE REGULAR-SIZED WEBSITE</button>
+    </div>
+  </section>
+
+  <script>
+    const characters = [
+      { id: "brad", name: "Brad", image: "bouncer.png" },
+      { id: "ben", name: "Ben Innes", image: "dj.png" },
+      { id: "sam", name: "Sam Sheppard", image: "coaster.png" },
+      { id: "short-hair", name: "Short Hair", image: "paramedic.png" },
+      { id: "amanda", name: "Amanda", image: "amanda.png" },
+      { id: "scott", name: "Scott", image: "scott.png" },
+      { id: "shawn", name: "Shawn", image: "shawn.png" },
+      { id: "jude", name: "Coaster Jude", image: "jude.png" }
+    ];
+    const reels = [...document.querySelectorAll(".reel")];
+    const spinButton = document.getElementById("spinButton");
+    const spinStatus = document.getElementById("spinStatus");
+    const jackpot = document.getElementById("jackpot");
+    const winWall = document.getElementById("winWall");
+    const soundStatus = document.getElementById("soundStatus");
+    const soundToggle = document.getElementById("soundToggle");
+    let spinning = false;
+    let jackpotTimer;
+    let audioContext = null;
+    let soundEnabled = true;
+
+    function choose(items) {
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    function setReel(reel, character) {
+      reel.querySelector("img").src = character.image;
+      reel.querySelector("img").alt = character.name;
+      reel.querySelector("strong").textContent = character.name;
+    }
+
+    function makeResult() {
+      if (Math.random() < .12) {
+        const winner = choose(characters);
+        return [winner, winner, winner];
+      }
+      const result = Array.from({ length: 3 }, () => choose(characters));
+      if (result.every((character) => character.id === result[0].id)) {
+        result[2] = choose(characters.filter((character) => character.id !== result[0].id));
+      }
+      return result;
+    }
+
+    function playTone(frequency, duration, type, endFrequency, delay) {
+      if (!soundEnabled) return;
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        soundStatus.textContent = "This browser has no sound engine. The machine is making silent jazz hands.";
+        return;
+      }
+      if (!audioContext) audioContext = new AudioContextConstructor();
+      if (audioContext.state === "suspended") {
+        audioContext.resume().catch(() => {
+          soundStatus.textContent = "The browser blocked audio. The reels still spin, but silently.";
+        });
+      }
+      const start = audioContext.currentTime + (delay || 0);
+      const oscillator = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      oscillator.type = type || "triangle";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+      volume.gain.setValueAtTime(.12, start);
+      volume.gain.exponentialRampToValueAtTime(.001, start + duration);
+      oscillator.connect(volume);
+      volume.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+      oscillator.onended = () => { oscillator.disconnect(); volume.disconnect(); };
+    }
+
+    function playSpinSound() {
+      [659, 784, 988, 1175, 1397].forEach((note, index) => playTone(note, .12, "square", null, index * .1));
+    }
+
+    function playStopSound() {
+      playTone(880, .13, "triangle", 660, 0);
+    }
+
+    function playWinSound() {
+      [523, 659, 784, 1047].forEach((note, index) => playTone(note, .3, "triangle", null, index * .17));
+    }
+
+    function showJackpot(winner) {
+      winWall.replaceChildren();
+      for (let index = 0; index < 12; index++) {
+        const image = document.createElement("img");
+        image.src = winner.image;
+        image.alt = "";
+        winWall.appendChild(image);
+      }
+      document.getElementById("winTitle").textContent = `TRIPLE ${winner.name.toUpperCase()}!`;
+      document.getElementById("winMessage").textContent = choose([
+        "THE MACHINE HAS GROWN ATTACHED. PLEASE DO NOT TAKE ALL TWELVE HOME.",
+        "BRAD IS COUNTING THEM. HE HAS LOST TRACK AT FOUR.",
+        "YOU HAVE WON A VERY LARGE DIGITAL VERSION OF THIS PERSON. NO CASH VALUE. INFINITE VOLUME.",
+        "THE WINNER HAS BEEN COPIED 12 TIMES. BEN IS PROVIDING A FANFARE-ISH NOISE."
+      ]);
+      jackpot.hidden = false;
+      document.getElementById("closeJackpot").focus({ preventScroll: true });
+      jackpotTimer = window.setTimeout(hideJackpot, 5000);
+    }
+
+    function hideJackpot() {
+      if (jackpot.hidden) return;
+      jackpot.hidden = true;
+      window.clearTimeout(jackpotTimer);
+      winWall.replaceChildren();
+      spinButton.focus({ preventScroll: true });
+    }
+
+    function finishSpin(result) {
+      spinning = false;
+      spinButton.disabled = false;
+      spinButton.textContent = "🎰 PULL THE SAUSAGE-ROLL LEVER AGAIN";
+      const won = result.every((character) => character.id === result[0].id);
+      reels.forEach((reel, index) => reel.classList.toggle("winner", won && result[index].id === result[0].id));
+      if (won) {
+        spinStatus.textContent = `TRIPLE ${result[0].name.toUpperCase()}! THE MACHINE IS NOW EMOTIONALLY ATTACHED.`;
+        playWinSound();
+        showJackpot(result[0]);
+      } else {
+        spinStatus.textContent = `${result.map((character) => character.name).join(" • ")}. No triple. Prize: one imaginary receipt.`;
+      }
+    }
+
+    spinButton.addEventListener("click", () => {
+      if (spinning || !jackpot.hidden) return;
+      spinning = true;
+      spinButton.disabled = true;
+      spinButton.textContent = "🎰 REELS SPINNING. DO NOT DISTRACT THEM.";
+      spinStatus.textContent = "THE REELS ARE INTERVIEWING ALL EIGHT PEOPLE AT ONCE...";
+      reels.forEach((reel) => reel.classList.remove("winner"));
+      const result = makeResult();
+      const stopTimes = [980, 1280, 1580];
+      let stopped = 0;
+      playSpinSound();
+      reels.forEach((reel, index) => {
+        reel.classList.add("spinning");
+        const interval = window.setInterval(() => setReel(reel, choose(characters)), 90 + index * 12);
+        window.setTimeout(() => {
+          window.clearInterval(interval);
+          setReel(reel, result[index]);
+          reel.classList.remove("spinning");
+          playStopSound();
+          stopped++;
+          if (stopped === reels.length) finishSpin(result);
+        }, stopTimes[index]);
+      });
+    });
+
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+      soundToggle.textContent = soundEnabled ? "🔊 Machine noises: ON" : "🔇 Machine noises: OFF";
+      soundStatus.textContent = soundEnabled ? "The machine orchestra has returned." : "The machine is now spinning in respectful silence.";
+      if (audioContext) {
+        const changeAudioState = soundEnabled ? audioContext.resume() : audioContext.suspend();
+        changeAudioState.catch(() => {
+          soundStatus.textContent = "The browser could not change the sound setting.";
+        });
+      }
+    });
+    document.getElementById("closeJackpot").addEventListener("click", hideJackpot);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hideJackpot();
+    });
+  </script>
+</body>
+</html>

@@ -115,6 +115,9 @@
       <p class="game-hint" id="gameHint" aria-live="polite">Pick your pilot above, then tap the game to start.</p>
       <div class="game-actions">
         <button class="action" id="startButton" type="button" disabled>START GAME</button>
+        <a class="action secondary" href="fruit-machine.html">🎰 Character Fruit Machine</a>
+        <a class="action secondary" href="poulton-race.html">🏎️ Poulton Grand Prix</a>
+        <a class="action secondary" href="party-whack-a-mole.html">🕳️ Whack-a-Mole</a>
         <a class="action secondary" href="index.html">RETURN TO BASE</a>
       </div>
       <p class="background-note" id="backgroundNote">Choose a pilot; the other seven become your highly concerned background crew.</p>
@@ -219,7 +222,7 @@
 
     function startGame() {
       if (!selectedCharacter) {
-        hint.textContent = "Choose one of the four pilots first. The pipes are not accepting walk-ins.";
+        hint.textContent = "Choose one of the eight pilots first. The pipes are not accepting walk-ins.";
         return;
       }
       state = "playing";

@@ -353,26 +353,6 @@
     .button:active { transform: translate(4px, 5px); box-shadow: none; }
     .button:focus-visible, .close:focus-visible { outline: 4px solid #185eff; outline-offset: 3px; }
 
-    .fruit-machine { position: relative; z-index: 5; max-width: 760px; margin: 0 auto 26px; padding: 18px; border: 6px solid #fff; border-radius: 30px 22px 34px 18px; color: white; background: linear-gradient(145deg, #7927cf, #ed369a 55%, #ff8c35); box-shadow: 0 0 0 5px #ffdf38, 0 0 30px #ff39c5, inset 0 0 24px #fff5; text-align: center; }
-    .fruit-machine::before, .fruit-machine::after { content: "✦ • ✦ • ✦ • ✦ • ✦ • ✦ • ✦"; display: block; overflow: hidden; color: var(--yellow); font-size: 1.15rem; letter-spacing: .38em; white-space: nowrap; text-shadow: 0 0 12px #fff, 0 0 18px #ffed62; animation: marquee-glow 2.8s ease-in-out infinite alternate; }
-    .fruit-machine::before { margin: -5px 0 8px; }
-    .fruit-machine::after { margin: 12px 0 -5px; }
-    .fruit-machine h2 { margin: 0; color: var(--yellow); font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; text-shadow: 3px 3px 0 var(--ink); }
-    .fruit-machine > p { margin: 5px 0 12px; font-weight: 900; }
-    .slot-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px; border: 5px solid var(--ink); border-radius: 20px; background: linear-gradient(#fff9dc, #ffdc72); box-shadow: inset 0 0 12px #211a3588; }
-    .slot-reel { min-width: 0; overflow: hidden; padding: 6px 4px; border: 3px solid #47234d; border-radius: 14px; color: var(--ink); background: #fff; box-shadow: inset 0 0 12px #ffda44; perspective: 400px; }
-    .slot-reel img { display: block; width: 100%; height: clamp(92px, 17vw, 142px); object-fit: contain; }
-    .slot-reel strong { display: block; overflow-wrap: anywhere; font-size: clamp(.72rem, 2.5vw, .95rem); line-height: 1.1; }
-    .slot-reel.spinning img { filter: blur(1px) saturate(1.6); animation: reel-spin .24s linear infinite; }
-    .slot-reel.winner { background: var(--green); box-shadow: inset 0 0 20px #ffed62, 0 0 16px #fff; }
-    .slot-machine-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    .slot-spin { min-width: 230px; color: white; background: linear-gradient(#ff5447, #cf164a); text-shadow: 1px 2px 0 #5e123a; }
-    .slot-spin:disabled { cursor: wait; opacity: .8; }
-    .slot-cost { display: inline-block; padding: 5px 10px; border: 2px dashed white; border-radius: 999px; color: var(--ink); background: var(--yellow); font-size: .82rem; font-weight: 1000; }
-    .slot-status { min-height: 1.6em; margin: 9px 0 0 !important; color: var(--yellow); font-weight: 1000; }
-    @keyframes marquee-glow { to { filter: hue-rotate(35deg) brightness(1.28); } }
-    @keyframes reel-spin { 50% { transform: rotateX(180deg) translateY(5px) scale(.88); } to { transform: rotateX(360deg); } }
-
     .toolbar { position: relative; z-index: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: -4px 0 26px; }
     .toolbar .button:nth-child(2) { background: var(--blue); }
 
@@ -436,25 +416,28 @@
     @keyframes scare-enter { from { opacity: 0; transform: scale(.6) rotate(-5deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
     @keyframes scare-wobble { from { transform: rotate(-2deg) scale(.99); } to { transform: rotate(2deg) scale(1.01); } }
 
-    .slot-jackpot {
+    .arcade-invite {
       position: fixed;
-      z-index: 40;
+      z-index: 60;
       inset: 0;
       display: grid;
       place-items: center;
-      overflow: hidden;
-      padding: 12px;
-      background: radial-gradient(circle at center, #ff30a8ee, #151023f5 75%);
+      overflow-y: auto;
+      padding: 16px;
+      background: #120d24ed;
     }
-    .slot-jackpot[hidden] { display: none; }
-    .slot-win-wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 2px; opacity: .86; }
-    .slot-win-wall img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 12px white) drop-shadow(0 0 20px #ffed62); animation: jackpot-bounce 1.1s ease-in-out infinite alternate; }
-    .slot-win-wall img:nth-child(even) { animation-delay: -.55s; }
-    .slot-win-card { position: relative; z-index: 1; width: min(620px, 94vw); padding: 22px; border: 5px solid white; border-radius: 28px 18px 32px 16px; color: var(--ink); background: linear-gradient(145deg, #fff76b, #ff9acf 55%, #70eaff); box-shadow: 0 0 0 8px #8b35ff, 0 0 44px #49eaff; text-align: center; }
-    .slot-win-card h2 { margin: 0; padding: 0 28px; font-size: clamp(1.7rem, 7vw, 3.1rem); line-height: 1.05; }
-    .slot-win-card p { margin: 8px 0 14px; font-size: 1.08rem; font-weight: 1000; }
-    .slot-win-close { background: var(--green); }
-    @keyframes jackpot-bounce { to { transform: translateY(-10px) rotate(5deg) scale(1.05); } }
+    .arcade-invite[hidden] { display: none; }
+    .arcade-dialog { width: min(820px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: clamp(16px, 4vw, 28px); border: 5px solid white; border-radius: 28px 18px 34px 20px; color: var(--ink); background: linear-gradient(145deg, #fff76b, #ff9acf 52%, #70eaff); box-shadow: 0 0 0 8px #8b35ff, 0 0 44px #49eaff; text-align: center; }
+    .arcade-dialog h2 { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.05; text-shadow: 2px 3px 0 white; }
+    .arcade-dialog > p { margin: 8px 0 14px; font-weight: 900; }
+    .arcade-cast { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: 8px 0 14px; }
+    .arcade-cast img { width: 100%; height: 64px; object-fit: contain; filter: drop-shadow(2px 3px 0 white); }
+    .arcade-game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .arcade-game { display: grid; align-content: center; min-height: 95px; padding: 12px; border: 3px solid var(--ink); border-radius: 15px 20px 13px 22px; color: var(--ink); background: white; box-shadow: 3px 4px 0 var(--ink); text-decoration: none; }
+    .arcade-game:hover, .arcade-game:focus-visible { background: var(--green); transform: translate(2px, 2px) rotate(-1deg); }
+    .arcade-game strong { font-size: 1.08rem; }
+    .arcade-game span { margin-top: 3px; font-size: .9rem; }
+    .arcade-stay { margin-top: 16px; background: var(--yellow); }
 
     .ticket {
       position: relative;
@@ -583,11 +566,9 @@
       .chaos-button { min-height: 94px; padding: 8px; font-size: .9rem; }
       .nav-strip { gap: 6px; }
       .nav-strip a { font-size: .86rem; }
-      .fruit-machine { padding: 12px; }
-      .slot-reels { gap: 5px; padding: 5px; }
-      .slot-reel { padding: 5px 2px; }
-      .slot-win-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
-      .slot-win-card { padding: 18px 12px; }
+      .arcade-game-grid { grid-template-columns: 1fr; gap: 8px; }
+      .arcade-game { min-height: 76px; }
+      .arcade-cast img { height: 46px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -598,8 +579,6 @@
       .flyby:not(.sirened) { visibility: hidden; pointer-events: none; }
       .flyby.sirened { animation: none !important; }
       .flyby.sirened img { animation: none !important; }
-      .fruit-machine::before, .fruit-machine::after { animation: none !important; }
-      .slot-reel.spinning img, .slot-win-wall img { animation: none !important; }
     }
   </style>
 </head>
@@ -658,7 +637,7 @@
     <nav class="nav-strip" aria-label="Party sections">
       <a href="#intel">Party intel</a>
       <a href="#crew">The crew</a>
-      <a href="#fruitMachine">Character fruit machine</a>
+      <a href="fruit-machine.html">Character fruit machine</a>
       <a href="#sound-desk">Sound desk</a>
       <a href="#games">Highly dubious games</a>
       <a href="#chaos">Chaos keypad</a>
@@ -678,32 +657,8 @@
     <div class="toolbar">
       <button class="button" id="lightsToggle" type="button" aria-pressed="true">✨ Disco lights: ON ✨</button>
       <button class="button" id="confettiButton" type="button">🚨 PULL THE PARTY ALARM</button>
-      <a class="button" href="flappy.html">🎮 Take me to Flappy Poulton</a>
+      <button class="button" id="openArcade" type="button">🎮 Pick a game</button>
     </div>
-
-    <section class="fruit-machine section-anchor" id="fruitMachine" aria-labelledby="slotTitle">
-      <h2 id="slotTitle">THE VERY UNLICENSED CHARACTER FRUIT MACHINE</h2>
-      <p>Fruit is boring. Spin the people. Match three and the machine becomes emotionally attached to your winner.</p>
-      <div class="slot-reels" role="group" aria-label="Three character reels">
-        <div class="slot-reel" data-reel="0" aria-label="Reel one">
-          <img src="bouncer.png" alt="Brad">
-          <strong>Brad</strong>
-        </div>
-        <div class="slot-reel" data-reel="1" aria-label="Reel two">
-          <img src="dj.png" alt="Ben Innes">
-          <strong>Ben Innes</strong>
-        </div>
-        <div class="slot-reel" data-reel="2" aria-label="Reel three">
-          <img src="coaster.png" alt="Sam Sheppard">
-          <strong>Sam Sheppard</strong>
-        </div>
-      </div>
-      <div class="slot-machine-controls">
-        <button class="button slot-spin" id="slotSpin" type="button">🎰 PULL THE SAUSAGE-ROLL LEVER</button>
-        <span class="slot-cost">COST: ZERO CRISPS • PRIZE: DUBIOUS GLORY</span>
-      </div>
-      <p class="slot-status" id="slotStatus" aria-live="polite">Reels ready. The machine is pretending to understand probability.</p>
-    </section>
 
     <section class="control-booth" aria-labelledby="boothTitle">
       <h2 id="boothTitle">THE CONTROL ROOM (THE BUTTONS ARE MOSTLY LABELLED)</h2>
@@ -920,13 +875,27 @@
     </div>
   </section>
 
-  <section class="slot-jackpot" id="slotJackpot" role="dialog" aria-modal="true" aria-labelledby="slotWinTitle" hidden>
-    <div class="slot-win-wall" id="slotWinWall" aria-hidden="true"></div>
-    <div class="slot-win-card">
-      <button class="close slot-win-close" id="closeSlotWin" type="button" aria-label="Close character jackpot">✕</button>
-      <h2 id="slotWinTitle">TRIPLE CHARACTER CHAOS!</h2>
-      <p id="slotWinMessage">The machine has made a decision. Nobody knows what to do with all this person.</p>
-      <button class="button" id="dismissSlotWin" type="button">RETURN TO THE REGULAR-SIZED WEBSITE</button>
+  <section class="arcade-invite" id="arcadeInvite" role="dialog" aria-modal="true" aria-labelledby="arcadeTitle" hidden>
+    <div class="arcade-dialog">
+      <h2 id="arcadeTitle">THE POULTON GAME EMERGENCY</h2>
+      <p>New visitor detected. Pick a game or stay on the party website. All eight alleged adults are present and unsupervised.</p>
+      <div class="arcade-cast" aria-label="The eight people in the games">
+        <img src="bouncer.png" alt="Brad">
+        <img src="dj.png" alt="Ben Innes">
+        <img src="coaster.png" alt="Sam Sheppard">
+        <img src="paramedic.png" alt="Short Hair">
+        <img src="amanda.png" alt="Amanda">
+        <img src="scott.png" alt="Scott">
+        <img src="shawn.png" alt="Shawn">
+        <img src="jude.png" alt="Coaster Jude">
+      </div>
+      <div class="arcade-game-grid" aria-label="Choose a game">
+        <a class="arcade-game" href="flappy.html"><strong>🐦 Flappy Poulton</strong><span>Flap through the pipes. Try not to become a report.</span></a>
+        <a class="arcade-game" href="fruit-machine.html"><strong>🎰 Character Fruit Machine</strong><span>Spin three people. Match three. Summon a wall of them.</span></a>
+        <a class="arcade-game" href="poulton-race.html"><strong>🏎️ Poulton Grand Prix</strong><span>Pick a driver, dodge traffic cones, and race to 300 metres.</span></a>
+        <a class="arcade-game" href="party-whack-a-mole.html"><strong>🕳️ Whack-a-Mole</strong><span>Tap the person who pops up. Get 10 hits before time runs out.</span></a>
+      </div>
+      <button class="button arcade-stay" id="stayHome" type="button">No thanks, I will stay on the party website</button>
     </div>
   </section>
 
@@ -1013,12 +982,6 @@
         randomChoice(riffs).forEach((note, index) => {
           playTone(note, .14, { type: index % 2 ? "square" : "triangle", delay: index * .16, gain: .12 });
         });
-      } else if (kind === "slot-spin") {
-        [659, 784, 988, 1175, 1397].forEach((note, index) => {
-          playTone(note, .12, { type: "square", delay: index * .1, gain: .1 });
-        });
-      } else if (kind === "slot-stop") {
-        playTone(880, .13, { type: "triangle", endFrequency: 660, gain: .12 });
       }
     }
 
@@ -1099,10 +1062,6 @@
     });
 
     const jumpScare = document.getElementById("jumpScare");
-    const slotJackpot = document.getElementById("slotJackpot");
-    let slotSpinning = false;
-    let slotJackpotTimer;
-    let slotFocusReturn;
     const scarePeople = [
       { image: "coaster.png", shortName: "Sam Sheppard", name: "SAM SHEPPARD HAS BEEN SPOTTED", message: "He says the kitchen is 'basically a rollercoaster' because the floor is a bit sticky." },
       { image: "paramedic.png", shortName: "Short Hair", name: "SHORT HAIR: VIBE RESPONSE UNIT", message: "The patient is stable. The playlist is not. Stand back." },
@@ -1119,7 +1078,7 @@
 
     function scheduleScare(delay) {
       window.clearTimeout(scareTimer);
-      if (surpriseEnabled && jumpScare.hidden && slotJackpot.hidden && !slotSpinning) {
+      if (surpriseEnabled && jumpScare.hidden) {
         scareTimer = window.setTimeout(showRandomScare, delay);
       }
     }
@@ -1131,7 +1090,7 @@
     }
 
     function showRandomScare(force) {
-      if ((!surpriseEnabled && !force) || !jumpScare.hidden || !slotJackpot.hidden || slotSpinning) return;
+      if ((!surpriseEnabled && !force) || !jumpScare.hidden) return;
       const person = scarePeople[Math.floor(Math.random() * scarePeople.length)];
       document.getElementById("scareImage").src = person.image;
       document.getElementById("scareTitle").textContent = person.name;
@@ -1195,10 +1154,31 @@
       popup.style.transform = "translate(-50%, -50%) rotate(-2deg)";
       popupMessage.textContent = "This offer has been reviewed by Brad. Brad says no.";
     });
+    const arcadeInvite = document.getElementById("arcadeInvite");
+    const openArcade = document.getElementById("openArcade");
+
+    function closeArcadeInvite() {
+      arcadeInvite.hidden = true;
+      openArcade.focus({ preventScroll: true });
+    }
+
+    function showArcadeInvite() {
+      arcadeInvite.hidden = false;
+      document.getElementById("stayHome").focus({ preventScroll: true });
+    }
+
+    openArcade.addEventListener("click", showArcadeInvite);
+    document.getElementById("stayHome").addEventListener("click", closeArcadeInvite);
+    showArcadeInvite();
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) showArcadeInvite();
+    });
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") popup.hidden = true;
-      if (event.key === "Escape") hideScare();
-      if (event.key === "Escape") hideSlotJackpot();
+      if (event.key !== "Escape") return;
+      popup.hidden = true;
+      hideScare();
+      if (!arcadeInvite.hidden) closeArcadeInvite();
     });
 
     const lightsToggle = document.getElementById("lightsToggle");
@@ -1250,115 +1230,6 @@
     function randomChoice(items) {
       return items[Math.floor(Math.random() * items.length)];
     }
-
-    const slotCharacters = scarePeople.map((person) => ({
-      id: person.image,
-      name: person.shortName,
-      image: person.image
-    }));
-    const slotReels = Array.from(document.querySelectorAll(".slot-reel"));
-    const slotSpinButton = document.getElementById("slotSpin");
-    const slotStatus = document.getElementById("slotStatus");
-    const slotWinWall = document.getElementById("slotWinWall");
-
-    function showSlotCharacter(reel, character) {
-      const image = reel.querySelector("img");
-      image.src = character.image;
-      image.alt = character.name;
-      reel.querySelector("strong").textContent = character.name;
-      reel.setAttribute("aria-label", `${character.name} on the character reel`);
-    }
-
-    function makeSlotResult() {
-      if (Math.random() < .12) {
-        const winner = randomChoice(slotCharacters);
-        return [winner, winner, winner];
-      }
-      const result = Array.from({ length: 3 }, () => randomChoice(slotCharacters));
-      if (result.every((character) => character.id === result[0].id)) {
-        result[2] = randomChoice(slotCharacters.filter((character) => character.id !== result[0].id));
-      }
-      return result;
-    }
-
-    function showSlotJackpot(winner) {
-      slotFocusReturn = slotSpinButton;
-      slotWinWall.replaceChildren();
-      for (let index = 0; index < 12; index++) {
-        const image = document.createElement("img");
-        image.src = winner.image;
-        image.alt = "";
-        slotWinWall.appendChild(image);
-      }
-      document.getElementById("slotWinTitle").textContent = `TRIPLE ${winner.name.toUpperCase()}!`;
-      document.getElementById("slotWinMessage").textContent = randomChoice([
-        "THE MACHINE HAS GROWN ATTACHED. PLEASE DO NOT TAKE ALL TWELVE HOME.",
-        "BRAD IS COUNTING THEM. HE HAS LOST TRACK AT FOUR.",
-        "YOU HAVE WON A VERY LARGE DIGITAL VERSION OF THIS PERSON. NO CASH VALUE. INFINITE VOLUME.",
-        "THE WINNER HAS BEEN COPIED 12 TIMES. BEN IS PROVIDING A FANFARE-ISH NOISE."
-      ]);
-      slotJackpot.hidden = false;
-      document.getElementById("closeSlotWin").focus({ preventScroll: true });
-      window.clearTimeout(scareTimer);
-      slotJackpotTimer = window.setTimeout(hideSlotJackpot, 5000);
-    }
-
-    function hideSlotJackpot() {
-      if (slotJackpot.hidden) return;
-      slotJackpot.hidden = true;
-      window.clearTimeout(slotJackpotTimer);
-      slotWinWall.replaceChildren();
-      if (slotFocusReturn instanceof HTMLElement && slotFocusReturn !== document.body && slotFocusReturn.isConnected) {
-        slotFocusReturn.focus({ preventScroll: true });
-      }
-      scheduleScare(12000 + Math.random() * 10000);
-    }
-
-    function finishSlotSpin(result) {
-      slotSpinning = false;
-      slotSpinButton.disabled = false;
-      slotSpinButton.textContent = "🎰 PULL THE SAUSAGE-ROLL LEVER AGAIN";
-      const isJackpot = result.every((character) => character.id === result[0].id);
-      slotReels.forEach((reel, index) => reel.classList.toggle("winner", isJackpot && result[index].id === result[0].id));
-      if (isJackpot) {
-        slotStatus.textContent = `TRIPLE ${result[0].name.toUpperCase()}! THE MACHINE IS NOW EMOTIONALLY ATTACHED.`;
-        playPartySound("triumph");
-        showSlotJackpot(result[0]);
-      } else {
-        slotStatus.textContent = `${result.map((character) => character.name).join(" • ")}. No triple. Prize: one imaginary receipt.`;
-        playPartySound("scratch");
-        scheduleScare(12000 + Math.random() * 10000);
-      }
-    }
-
-    slotSpinButton.addEventListener("click", () => {
-      if (slotSpinning || !slotJackpot.hidden) return;
-      slotSpinning = true;
-      slotSpinButton.disabled = true;
-      slotSpinButton.textContent = "🎰 REELS SPINNING. DO NOT DISTRACT THEM.";
-      slotStatus.textContent = "THE REELS ARE INTERVIEWING ALL EIGHT PEOPLE AT ONCE...";
-      slotReels.forEach((reel) => reel.classList.remove("winner"));
-      window.clearTimeout(scareTimer);
-      const result = makeSlotResult();
-      const stopTimes = [980, 1280, 1580];
-      let stoppedReels = 0;
-      playPartySound("slot-spin");
-      slotReels.forEach((reel, index) => {
-        reel.classList.add("spinning");
-        const interval = window.setInterval(() => showSlotCharacter(reel, randomChoice(slotCharacters)), 90 + index * 12);
-        window.setTimeout(() => {
-          window.clearInterval(interval);
-          showSlotCharacter(reel, result[index]);
-          reel.classList.remove("spinning");
-          playPartySound("slot-stop");
-          stoppedReels++;
-          if (stoppedReels === slotReels.length) finishSlotSpin(result);
-        }, stopTimes[index]);
-      });
-    });
-
-    document.getElementById("closeSlotWin").addEventListener("click", hideSlotJackpot);
-    document.getElementById("dismissSlotWin").addEventListener("click", hideSlotJackpot);
 
     const chaosCommands = [
       { title: "📢 Airhorn the moon", hint: "It lives nearby", message: "The moon has been notified. It has requested a quieter group chat.", sound: "airhorn" },

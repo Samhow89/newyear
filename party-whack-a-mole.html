@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d24">
+  <title>Whack-a-Mole — Sam's Party Arcade</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #211a35;
+      --paper: #fff9dc;
+      --pink: #ff5ca8;
+      --yellow: #ffed62;
+      --blue: #60e7ff;
+      --green: #94f36d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 18px;
+      color: #fff8f1;
+      background:
+        radial-gradient(circle at 12% 18%, #ff55b8 0 3px, transparent 4px),
+        radial-gradient(circle at 82% 28%, #70eaff 0 4px, transparent 5px),
+        radial-gradient(circle at 28% 78%, #a1ff76 0 3px, transparent 4px),
+        #120d24;
+      background-size: 57px 62px, 79px 73px, 53px 61px, auto;
+      font: 500 1rem/1.5 "Comic Sans MS", "Chalkboard SE", "Comic Sans", system-ui, sans-serif;
+    }
+    button, a { font: inherit; }
+    .wrap { width: min(940px, 100%); margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 12px; color: var(--yellow); font-weight: 900; }
+    .header { margin: 0 0 18px; text-align: center; }
+    .header h1 { margin: 0; color: var(--yellow); font-size: clamp(2.4rem, 9vw, 5.2rem); line-height: 1; text-shadow: 4px 4px 0 #ff38a8, 7px 7px 0 #3930a7; -webkit-text-stroke: 1px var(--ink); }
+    .header p { margin: 12px 0 0; }
+    .panel { padding: clamp(14px, 3vw, 24px); border: 3px solid var(--blue); border-radius: 22px; background: #211a35; box-shadow: 0 0 24px #36d9ff44; text-align: center; }
+    .panel h2 { margin: 0 0 6px; color: var(--yellow); font-size: 1.4rem; }
+    .panel > p { margin: 4px 0 14px; }
+    .scoreboard { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .score-pill { min-width: 115px; padding: 6px 12px; border: 2px solid white; border-radius: 999px; color: var(--ink); background: var(--yellow); font-weight: 1000; }
+    .mole-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .mole-button {
+      position: relative;
+      min-width: 0;
+      height: clamp(120px, 20vw, 160px);
+      overflow: hidden;
+      padding: 0;
+      border: 4px solid white;
+      border-radius: 18px 22px 14px 20px;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 100%, #382044 0 27%, #77713c 28% 42%, #65c96e 43%);
+      box-shadow: 4px 5px 0 #090613;
+      cursor: pointer;
+    }
+    .mole-button img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: translateY(43%); transition: transform .14s ease-out, filter .14s ease-out; }
+    .mole-button::after { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; height: 20px; border-top: 3px solid #55462b; background: #88db66; content: ""; }
+    .mole-button strong { position: absolute; right: 4px; bottom: 3px; left: 4px; z-index: 2; overflow: hidden; color: var(--ink); font-size: clamp(.72rem, 2.2vw, .95rem); line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px white; }
+    .mole-button.active { border-color: var(--yellow); background: radial-gradient(ellipse at 50% 100%, #531d6c 0 28%, #a89243 29% 42%, #94f36d 43%); box-shadow: 0 0 0 4px var(--pink), 0 0 25px white; }
+    .mole-button.active img { transform: translateY(0); filter: drop-shadow(0 0 10px white); }
+    .mole-button.active strong { color: #fff; text-shadow: 1px 2px var(--ink), 0 0 5px var(--ink); }
+    .mole-button:focus-visible, .action:focus-visible, .back-link:focus-visible { outline: 4px solid white; outline-offset: 3px; }
+    .status { min-height: 3em; margin: 14px 0 5px; color: var(--yellow); font-size: 1.08rem; font-weight: 1000; }
+    .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .action { padding: 9px 16px; border: 3px solid var(--ink); border-radius: 15px; color: var(--ink); background: var(--yellow); box-shadow: 3px 4px 0 var(--ink); font-weight: 1000; cursor: pointer; text-decoration: none; }
+    .action:hover, .action:focus-visible { background: var(--green); }
+    .action.secondary { background: var(--blue); }
+    .action:disabled { cursor: not-allowed; opacity: .55; }
+    .sound-status { min-height: 1.4em; margin: 7px 0 0; color: #e8ddff; }
+    @media (max-width: 650px) {
+      body { padding: 12px; }
+      .mole-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .mole-button { height: 126px; }
+      .score-pill { min-width: 95px; padding: 5px 8px; font-size: .9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+      .mole-button img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back-link" href="index.html">← Back to Sam's party website</a>
+    <header class="header">
+      <h1>WHACK-A-MOLE</h1>
+      <p>Eight party people. Eight suspicious holes. One tiny wooden mallet (imaginary).</p>
+    </header>
+    <section class="panel" aria-labelledby="howTitle">
+      <h2 id="howTitle">How to play (genuinely simple)</h2>
+      <p>Press START. When someone pops up, tap their picture. Get 10 hits before the 30-second timer runs out. The wrong hole does nothing except hurt Brad's feelings.</p>
+      <div class="scoreboard" aria-label="Game score">
+        <div class="score-pill">HITS <span id="score">0</span>/10</div>
+        <div class="score-pill">TIME <span id="time">30</span>s</div>
+        <div class="score-pill">BEST <span id="best">0</span></div>
+      </div>
+      <div class="mole-grid" id="moleGrid" aria-label="Tap a character when they pop up"></div>
+      <p class="status" id="status" aria-live="polite">They're all hiding. Brad says this is not suspicious at all.</p>
+      <div class="controls">
+        <button class="action" id="startButton" type="button">START THE MOLE PATROL</button>
+        <button class="action secondary" id="soundToggle" type="button" aria-pressed="true">🔊 Sound effects: ON</button>
+      </div>
+      <p class="sound-status" id="soundStatus" aria-live="polite">A tiny bonk noise plays when you get one.</p>
+      <nav class="controls" aria-label="Other party games">
+        <a class="action secondary" href="flappy.html">🐦 Flappy Poulton</a>
+        <a class="action secondary" href="fruit-machine.html">🎰 Fruit Machine</a>
+        <a class="action secondary" href="poulton-race.html">🏎️ Poulton Grand Prix</a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const characters = [
+      { id: "brad", name: "Brad", image: "bouncer.png", note: 390 },
+      { id: "ben", name: "Ben Innes", image: "dj.png", note: 440 },
+      { id: "sam", name: "Sam Sheppard", image: "coaster.png", note: 494 },
+      { id: "short-hair", name: "Short Hair", image: "paramedic.png", note: 523 },
+      { id: "amanda", name: "Amanda", image: "amanda.png", note: 587 },
+      { id: "scott", name: "Scott", image: "scott.png", note: 659 },
+      { id: "shawn", name: "Shawn", image: "shawn.png", note: 740 },
+      { id: "jude", name: "Coaster Jude", image: "jude.png", note: 784 }
+    ];
+    const moleGrid = document.getElementById("moleGrid");
+    const scoreDisplay = document.getElementById("score");
+    const timeDisplay = document.getElementById("time");
+    const bestDisplay = document.getElementById("best");
+    const status = document.getElementById("status");
+    const startButton = document.getElementById("startButton");
+    const soundStatus = document.getElementById("soundStatus");
+    const moleButtons = [];
+    let activeMole = -1;
+    let score = 0;
+    let timeLeft = 30;
+    let best = 0;
+    let running = false;
+    let popTimer;
+    let hideTimer;
+    let clockTimer;
+    let audioContext = null;
+    let soundEnabled = true;
+
+    characters.forEach((character, index) => {
+      const button = document.createElement("button");
+      button.className = "mole-button";
+      button.type = "button";
+      button.setAttribute("aria-label", `${character.name} is hiding`);
+      button.setAttribute("aria-pressed", "false");
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = "";
+      const name = document.createElement("strong");
+      name.textContent = character.name;
+      button.append(image, name);
+      button.addEventListener("click", () => whack(index));
+      moleGrid.appendChild(button);
+      moleButtons.push(button);
+    });
+
+    function playTone(frequency, duration, type) {
+      if (!soundEnabled) return;
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        soundStatus.textContent = "This browser has no sound engine. Brad is making the bonk noise himself.";
+        return;
+      }
+      if (!audioContext) audioContext = new AudioContextConstructor();
+      if (audioContext.state === "suspended") {
+        audioContext.resume().catch(() => { soundStatus.textContent = "The browser blocked sound effects."; });
+      }
+      const start = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      oscillator.type = type || "triangle";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      volume.gain.setValueAtTime(.14, start);
+      volume.gain.exponentialRampToValueAtTime(.001, start + duration);
+      oscillator.connect(volume);
+      volume.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+      oscillator.onended = () => { oscillator.disconnect(); volume.disconnect(); };
+    }
+
+    function hideActiveMole() {
+      if (activeMole < 0) return;
+      const button = moleButtons[activeMole];
+      button.classList.remove("active");
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", `${characters[activeMole].name} is hiding`);
+      activeMole = -1;
+    }
+
+    function popMole() {
+      if (!running) return;
+      window.clearTimeout(hideTimer);
+      const previousMole = activeMole;
+      hideActiveMole();
+      let next = Math.floor(Math.random() * characters.length);
+      if (next === previousMole) next = (next + 1) % characters.length;
+      activeMole = next;
+      const button = moleButtons[next];
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+      button.setAttribute("aria-label", `${characters[next].name} popped up. Tap to score a hit.`);
+      hideTimer = window.setTimeout(hideActiveMole, 570);
+    }
+
+    function whack(index) {
+      if (!running) return;
+      if (index !== activeMole) {
+        status.textContent = "Wrong hole. The mole is on a snack break.";
+        return;
+      }
+      score++;
+      scoreDisplay.textContent = String(score);
+      status.textContent = `${characters[index].name} bonked back into the hole. A point for you.`;
+      playTone(characters[index].note, .13, "square");
+      window.clearTimeout(hideTimer);
+      hideActiveMole();
+      if (score >= 10) {
+        endGame(true);
+      }
+    }
+
+    function endGame(won) {
+      if (!running) return;
+      running = false;
+      window.clearInterval(popTimer);
+      window.clearInterval(clockTimer);
+      window.clearTimeout(hideTimer);
+      hideActiveMole();
+      startButton.disabled = false;
+      startButton.textContent = "PLAY AGAIN";
+      best = Math.max(best, score);
+      bestDisplay.textContent = String(best);
+      status.textContent = won
+        ? "10 HITS! Brad has declared you the temporary mole supervisor."
+        : `TIME! You got ${score} hit${score === 1 ? "" : "s"}. The people have returned to their holes.`;
+    }
+
+    function startGame() {
+      window.clearInterval(popTimer);
+      window.clearInterval(clockTimer);
+      window.clearTimeout(hideTimer);
+      hideActiveMole();
+      running = true;
+      score = 0;
+      timeLeft = 30;
+      scoreDisplay.textContent = "0";
+      timeDisplay.textContent = "30";
+      startButton.disabled = true;
+      startButton.textContent = "MOLE PATROL IN PROGRESS";
+      status.textContent = "Quick! Tap whoever pops up. The suspicious holes are active.";
+      popMole();
+      popTimer = window.setInterval(popMole, 780);
+      clockTimer = window.setInterval(() => {
+        timeLeft--;
+        timeDisplay.textContent = String(timeLeft);
+        if (timeLeft <= 0) endGame(false);
+      }, 1000);
+    }
+
+    startButton.addEventListener("click", startGame);
+    document.getElementById("soundToggle").addEventListener("click", (event) => {
+      soundEnabled = !soundEnabled;
+      event.currentTarget.setAttribute("aria-pressed", String(soundEnabled));
+      event.currentTarget.textContent = soundEnabled ? "🔊 Sound effects: ON" : "🔇 Sound effects: OFF";
+      soundStatus.textContent = soundEnabled ? "A tiny bonk noise plays when you get one." : "All bonks are now silent and deeply awkward.";
+      if (audioContext) {
+        const changeAudioState = soundEnabled ? audioContext.resume() : audioContext.suspend();
+        changeAudioState.catch(() => { soundStatus.textContent = "The browser could not change the sound setting."; });
+      }
+    });
+  </script>
+</body>
+</html>
