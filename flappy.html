@@ -100,7 +100,7 @@
 
     <section class="panel" aria-labelledby="pickTitle">
       <h2 id="pickTitle">Choose your airborne liability</h2>
-      <p>Pick a character, then tap the game to start and flap. On a keyboard, press <strong>Space</strong>. Don't hit the pipes. Brad has already written a report.</p>
+      <p>Pick one of eight characters, then tap the game to start and flap. The other seven become the background crew. On a keyboard, press <strong>Space</strong>. Don't hit the pipes. Brad has already written a report.</p>
       <div class="character-picker" id="characterPicker" aria-label="Choose a character"></div>
       <div class="game-topline">
         <strong id="pilotName">Choose your pilot</strong>
@@ -117,7 +117,7 @@
         <button class="action" id="startButton" type="button" disabled>START GAME</button>
         <a class="action secondary" href="index.html">RETURN TO BASE</a>
       </div>
-      <p class="background-note" id="backgroundNote">The three unused people will be your highly concerned background crew.</p>
+      <p class="background-note" id="backgroundNote">Choose a pilot; the other seven become your highly concerned background crew.</p>
     </section>
     <p class="sr-only" id="gameAnnouncement" aria-live="polite"></p>
   </main>
@@ -127,7 +127,11 @@
       { id: "brad", name: "Brad the Bouncer", image: "bouncer.png", colour: "#ff5ca8" },
       { id: "ben", name: "Ben Innes", image: "dj.png", colour: "#60e7ff" },
       { id: "sam", name: "Sam Sheppard", image: "coaster.png", colour: "#ffed62" },
-      { id: "short-hair", name: "Short Hair", image: "paramedic.png", colour: "#94f36d" }
+      { id: "short-hair", name: "Short Hair", image: "paramedic.png", colour: "#94f36d" },
+      { id: "amanda", name: "Amanda", image: "amanda.png", colour: "#ff86cb" },
+      { id: "scott", name: "Scott", image: "scott.png", colour: "#62d8ff" },
+      { id: "shawn", name: "Shawn", image: "shawn.png", colour: "#b5f36d" },
+      { id: "jude", name: "Coaster Jude", image: "jude.png", colour: "#ffb14f" }
     ];
     const characterImages = new Map();
     const picker = document.getElementById("characterPicker");
@@ -349,15 +353,17 @@
       const extras = characters.filter((character) => character.id !== selectedCharacter.id);
       const floorY = height - groundHeight;
       extras.forEach((character, index) => {
-        const x = width * ((index + 1) / (extras.length + 1)) - 27;
+        const figureWidth = Math.min(56, (width / (extras.length + 1)) * .72);
+        const figureHeight = figureWidth * 1.09;
+        const x = width * ((index + 1) / (extras.length + 1)) - figureWidth / 2;
         const bob = Math.sin(time / 290 + index * 2) * 5;
         ctx.save();
         ctx.globalAlpha = .55;
         ctx.fillStyle = character.colour;
         ctx.beginPath();
-        ctx.ellipse(x + 28, floorY - 37 + bob, 29, 8, 0, 0, Math.PI * 2);
+        ctx.ellipse(x + figureWidth / 2, floorY - 37 + bob, figureWidth / 2, 8, 0, 0, Math.PI * 2);
         ctx.fill();
-        drawFit(characterImages.get(character.id), x, floorY - 98 + bob, 56, 61);
+        drawFit(characterImages.get(character.id), x, floorY - 37 - figureHeight + bob, figureWidth, figureHeight);
         ctx.restore();
       });
     }
