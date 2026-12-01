@@ -344,6 +344,28 @@
     .fake-notice { display: flex; align-items: center; gap: 12px; margin: 15px 0; padding: 12px 16px; border: 3px solid var(--ink); border-radius: 16px; color: var(--ink); background: var(--yellow); font-weight: 900; }
     .fake-notice strong { font-size: 1.3rem; }
 
+    .game-invite {
+      position: fixed;
+      z-index: 12;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      background: rgba(15, 8, 31, .88);
+    }
+    .game-invite[hidden] { display: none; }
+    .invite-card { width: min(760px, 100%); max-height: 94vh; overflow-y: auto; padding: clamp(16px, 4vw, 26px); border: 5px solid white; border-radius: 27px 19px 30px 17px; color: var(--ink); background: linear-gradient(140deg, #fff5a2, #ffb0dd 52%, #8ceeff); box-shadow: 0 0 0 8px var(--pink), 0 0 42px #47eaff; text-align: center; }
+    .invite-card h2 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.8rem); line-height: 1.08; }
+    .invite-card > p { margin: 7px 0 12px; font-weight: 900; }
+    .invite-lineup { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 16px; }
+    .invite-person { min-width: 0; padding: 6px 3px; border: 2px dashed var(--ink); border-radius: 13px; background: #fff9dcbb; }
+    .invite-person img { display: block; width: 100%; height: clamp(66px, 15vw, 115px); object-fit: contain; }
+    .invite-person strong { display: block; font-size: clamp(.72rem, 2.5vw, .95rem); line-height: 1.15; }
+    .invite-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .invite-actions .button { text-decoration: none; }
+    #playGameInvite { background: var(--green); }
+    #declineGameInvite { background: var(--blue); }
+
     .jump-scare {
       position: fixed;
       z-index: 10;
@@ -488,6 +510,8 @@
       .sound-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-strip { gap: 6px; }
       .nav-strip a { font-size: .86rem; }
+      .invite-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .invite-person img { height: 74px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -539,6 +563,7 @@
       <a href="#games">Highly dubious games</a>
       <a href="#bingo">Bingo</a>
       <a href="#nonsense">Nonsense machine</a>
+      <a href="flappy.html">🎮 FLAPPY POULTON</a>
     </nav>
 
     <header class="hero">
@@ -717,6 +742,23 @@
     <footer><span>Organised by Sam. Supervised by Brad. Soundtracked by Ben. Insured by absolutely nobody.</span></footer>
   </main>
 
+  <section class="game-invite" id="gameInvite" role="dialog" aria-modal="true" aria-labelledby="gameInviteTitle">
+    <div class="invite-card">
+      <h2 id="gameInviteTitle">EMERGENCY MEETING: DO YOU WANT TO PLAY FLAPPY POULTON?</h2>
+      <p>Four volunteers. One set of pipes. Brad has already asked whether this is covered by the insurance.</p>
+      <div class="invite-lineup" aria-label="Choose from these four game characters">
+        <div class="invite-person"><img src="bouncer.png" alt=""><strong>Brad the Bouncer</strong></div>
+        <div class="invite-person"><img src="dj.png" alt=""><strong>Ben Innes</strong></div>
+        <div class="invite-person"><img src="coaster.png" alt=""><strong>Sam Sheppard</strong></div>
+        <div class="invite-person"><img src="paramedic.png" alt=""><strong>Short Hair</strong></div>
+      </div>
+      <div class="invite-actions">
+        <a class="button" id="playGameInvite" href="flappy.html">YES. RELEASE THE PIPES.</a>
+        <button class="button" id="declineGameInvite" type="button">NO THANKS, I'M HERE FOR THE CRISPS</button>
+      </div>
+    </div>
+  </section>
+
   <section class="jump-scare" id="jumpScare" role="dialog" aria-modal="true" aria-labelledby="scareTitle" hidden>
     <div class="scare-card">
       <button class="close scare-close" id="closeScare" type="button" aria-label="Dismiss surprise">✕</button>
@@ -880,6 +922,7 @@
     });
 
     const jumpScare = document.getElementById("jumpScare");
+    const gameInvite = document.getElementById("gameInvite");
     const scarePeople = [
       { image: "coaster.png", name: "SAM SHEPPARD HAS BEEN SPOTTED", message: "He says the kitchen is 'basically a rollercoaster' because the floor is a bit sticky." },
       { image: "paramedic.png", name: "SHORT HAIR: VIBE RESPONSE UNIT", message: "The patient is stable. The playlist is not. Stand back." },
@@ -892,7 +935,9 @@
 
     function scheduleScare(delay) {
       window.clearTimeout(scareTimer);
-      if (surpriseEnabled) scareTimer = window.setTimeout(showRandomScare, delay);
+      if (surpriseEnabled && gameInvite.hidden && jumpScare.hidden) {
+        scareTimer = window.setTimeout(showRandomScare, delay);
+      }
     }
 
     function hideScare() {
@@ -902,7 +947,7 @@
     }
 
     function showRandomScare(force) {
-      if ((!surpriseEnabled && !force) || !jumpScare.hidden) return;
+      if ((!surpriseEnabled && !force) || !jumpScare.hidden || !gameInvite.hidden) return;
       const person = scarePeople[Math.floor(Math.random() * scarePeople.length)];
       document.getElementById("scareImage").src = person.image;
       document.getElementById("scareTitle").textContent = person.name;
@@ -936,6 +981,11 @@
     document.getElementById("manualScare").addEventListener("click", () => showRandomScare(true));
     document.getElementById("closeScare").addEventListener("click", hideScare);
     document.getElementById("dismissScare").addEventListener("click", hideScare);
+    document.getElementById("declineGameInvite").addEventListener("click", () => {
+      gameInvite.hidden = true;
+      scheduleScare(8000 + Math.random() * 8000);
+    });
+    document.getElementById("playGameInvite").focus();
     scheduleScare(8000 + Math.random() * 8000);
 
     const popup = document.getElementById("freePopup");
@@ -969,6 +1019,10 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") popup.hidden = true;
       if (event.key === "Escape") hideScare();
+      if (event.key === "Escape" && !gameInvite.hidden) {
+        gameInvite.hidden = true;
+        scheduleScare(8000 + Math.random() * 8000);
+      }
     });
 
     const lightsToggle = document.getElementById("lightsToggle");

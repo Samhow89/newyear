@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d24">
+  <title>Flappy Poulton — Sam's Party Arcade</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #211a35;
+      --paper: #fff9dc;
+      --pink: #ff5ca8;
+      --yellow: #ffed62;
+      --blue: #60e7ff;
+      --green: #94f36d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 18px;
+      color: #fff8f1;
+      background:
+        radial-gradient(circle at 12% 18%, #ff55b8 0 3px, transparent 4px),
+        radial-gradient(circle at 82% 28%, #70eaff 0 4px, transparent 5px),
+        radial-gradient(circle at 28% 78%, #a1ff76 0 3px, transparent 4px),
+        #120d24;
+      background-size: 57px 62px, 79px 73px, 53px 61px, auto;
+      font: 500 1rem/1.5 "Comic Sans MS", "Chalkboard SE", "Comic Sans", system-ui, sans-serif;
+    }
+
+    button, a { font: inherit; }
+    .wrap { width: min(940px, 100%); margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 12px; color: var(--yellow); font-weight: 900; }
+    .header { margin: 0 0 18px; text-align: center; }
+    .header h1 {
+      margin: 0;
+      color: var(--yellow);
+      font-size: clamp(2.4rem, 9vw, 5.2rem);
+      line-height: 1;
+      text-shadow: 4px 4px 0 #ff38a8, 7px 7px 0 #3930a7;
+      -webkit-text-stroke: 1px var(--ink);
+    }
+    .header p { margin: 12px 0 0; }
+    .panel { padding: clamp(14px, 3vw, 24px); border: 3px solid var(--blue); border-radius: 22px; background: #211a35; box-shadow: 0 0 24px #36d9ff44; }
+    .panel h2 { margin: 0 0 6px; color: var(--yellow); font-size: 1.4rem; }
+    .panel > p { margin: 4px 0 16px; }
+
+    .character-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .character-choice {
+      min-width: 0;
+      padding: 10px 8px;
+      border: 3px solid #fff;
+      border-radius: 16px;
+      color: var(--ink);
+      background: var(--paper);
+      text-align: center;
+      cursor: pointer;
+    }
+    .character-choice[aria-pressed="true"] { border-color: var(--yellow); background: var(--green); box-shadow: 0 0 0 4px #ff5ca8, 0 0 22px #ff5ca8; transform: rotate(-1deg); }
+    .character-choice img { display: block; width: 100%; height: 105px; object-fit: contain; }
+    .character-choice strong { display: block; margin-top: 4px; }
+    .character-choice:focus-visible, .action:focus-visible, .back-link:focus-visible { outline: 4px solid white; outline-offset: 3px; }
+
+    .game-topline { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .scoreboard { display: flex; gap: 10px; }
+    .score-pill { min-width: 105px; padding: 6px 12px; border: 2px solid white; border-radius: 999px; color: var(--ink); background: var(--yellow); font-weight: 1000; text-align: center; }
+    .game-frame { overflow: hidden; border: 4px solid white; border-radius: 18px; background: #4bc9e8; box-shadow: 0 0 24px #46e8ff55; }
+    canvas { display: block; width: 100%; height: clamp(340px, 60vh, 540px); touch-action: manipulation; }
+    .game-hint { min-height: 1.6em; margin: 10px 0 0; color: var(--yellow); font-weight: 900; text-align: center; }
+    .game-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .action { padding: 9px 16px; border: 3px solid var(--ink); border-radius: 15px; color: var(--ink); background: var(--yellow); box-shadow: 3px 4px 0 var(--ink); font-weight: 1000; cursor: pointer; }
+    .action.secondary { background: var(--blue); }
+    .action:active { transform: translate(3px, 4px); box-shadow: none; }
+    .background-note { margin: 13px 0 0; color: #e8ddff; font-size: .92rem; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 650px) {
+      body { padding: 12px; }
+      .character-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .character-choice img { height: 86px; }
+      .score-pill { min-width: 84px; padding: 5px 8px; font-size: .9rem; }
+      canvas { height: clamp(340px, 58vh, 500px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+      .character-choice[aria-pressed="true"] { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back-link" href="index.html">← Back to the party website</a>
+    <header class="header">
+      <h1>FLAPPY POULTON</h1>
+      <p>One tiny flappy person. A frankly unreasonable number of obstacles.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="pickTitle">
+      <h2 id="pickTitle">Choose your airborne liability</h2>
+      <p>Pick a character, then tap/click the game or press <strong>Space</strong> to flap. Don't hit the pipes. Brad has already written a report.</p>
+      <div class="character-picker" id="characterPicker" aria-label="Choose a character"></div>
+      <div class="game-topline">
+        <strong id="pilotName">Choose your pilot</strong>
+        <div class="scoreboard" aria-label="Game scores">
+          <div class="score-pill">SCORE <span id="score">0</span></div>
+          <div class="score-pill">BEST <span id="bestScore">0</span></div>
+        </div>
+      </div>
+      <div class="game-frame">
+        <canvas id="gameCanvas" tabindex="0" aria-label="Flappy Poulton game. Tap, click, or press Space to flap."></canvas>
+      </div>
+      <p class="game-hint" id="gameHint" aria-live="polite">Pick your pilot above, then press START GAME.</p>
+      <div class="game-actions">
+        <button class="action" id="startButton" type="button" disabled>START GAME</button>
+        <a class="action secondary" href="index.html">RETURN TO BASE</a>
+      </div>
+      <p class="background-note" id="backgroundNote">The three unused people will be your highly concerned background crew.</p>
+    </section>
+    <p class="sr-only" id="gameAnnouncement" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const characters = [
+      { id: "brad", name: "Brad the Bouncer", image: "bouncer.png", colour: "#ff5ca8" },
+      { id: "ben", name: "Ben Innes", image: "dj.png", colour: "#60e7ff" },
+      { id: "sam", name: "Sam Sheppard", image: "coaster.png", colour: "#ffed62" },
+      { id: "short-hair", name: "Short Hair", image: "paramedic.png", colour: "#94f36d" }
+    ];
+    const characterImages = new Map();
+    const picker = document.getElementById("characterPicker");
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const startButton = document.getElementById("startButton");
+    const hint = document.getElementById("gameHint");
+    const scoreDisplay = document.getElementById("score");
+    const bestDisplay = document.getElementById("bestScore");
+    const pilotName = document.getElementById("pilotName");
+    const announcement = document.getElementById("gameAnnouncement");
+
+    let selectedCharacter = null;
+    let state = "ready";
+    let score = 0;
+    let bestScore = 0;
+    let birdY = 0;
+    let birdVelocity = 0;
+    let pipes = [];
+    let width = 0;
+    let height = 0;
+    let previousFrame = 0;
+    let lastPipeX = 0;
+    const birdXRatio = .25;
+    const pipeWidth = 76;
+    const gravity = 1800;
+    const flapVelocity = -450;
+    const pipeSpeed = 190;
+    const groundHeight = 38;
+
+    characters.forEach((character) => {
+      const image = new Image();
+      image.src = character.image;
+      characterImages.set(character.id, image);
+
+      const choice = document.createElement("button");
+      choice.className = "character-choice";
+      choice.type = "button";
+      choice.setAttribute("aria-pressed", "false");
+      choice.setAttribute("aria-label", `Play as ${character.name}`);
+      choice.innerHTML = `<img src="${character.image}" alt=""><strong>${character.name}</strong>`;
+      choice.addEventListener("click", () => {
+        if (state === "playing") return;
+        selectedCharacter = character;
+        picker.querySelectorAll(".character-choice").forEach((button) => {
+          button.setAttribute("aria-pressed", String(button === choice));
+        });
+        pilotName.textContent = `PILOT: ${character.name}`;
+        startButton.disabled = false;
+        hint.textContent = state === "over" ? "New pilot selected. Press PLAY AGAIN when ready." : "Pilot selected. The pipes have been notified.";
+        updateBackgroundNote();
+        drawScene(performance.now());
+      });
+      picker.appendChild(choice);
+    });
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      drawScene(performance.now());
+    }
+
+    function updateBackgroundNote() {
+      if (!selectedCharacter) return;
+      const extras = characters.filter((character) => character.id !== selectedCharacter.id).map((character) => character.name);
+      document.getElementById("backgroundNote").textContent = `Background crew: ${extras.join(", ")}. They are watching, not helping.`;
+    }
+
+    function flap() {
+      if (state !== "playing") return;
+      birdVelocity = flapVelocity;
+    }
+
+    function startGame() {
+      if (!selectedCharacter) {
+        hint.textContent = "Choose one of the four pilots first. The pipes are not accepting walk-ins.";
+        return;
+      }
+      state = "playing";
+      score = 0;
+      birdY = height * .45;
+      birdVelocity = flapVelocity;
+      pipes = [];
+      lastPipeX = width * .72;
+      pipes.push(makePipe(lastPipeX));
+      scoreDisplay.textContent = "0";
+      hint.textContent = "FLAP: tap, click, or Space. This is not a training course.";
+      startButton.textContent = "RESTART RUN";
+      startButton.disabled = false;
+      canvas.focus();
+      announcement.textContent = `Game started as ${selectedCharacter.name}.`;
+    }
+
+    function makePipe(x) {
+      const gap = Math.min(196, Math.max(165, height * .42));
+      const minCenter = 76 + gap / 2;
+      const maxCenter = height - groundHeight - 70 - gap / 2;
+      const center = minCenter + Math.random() * Math.max(1, maxCenter - minCenter);
+      return { x, center, gap, scored: false };
+    }
+
+    function endGame() {
+      if (state !== "playing") return;
+      state = "over";
+      bestScore = Math.max(bestScore, score);
+      bestDisplay.textContent = String(bestScore);
+      hint.textContent = `CRASHED. You scored ${score}. The pipes have requested a rematch.`;
+      startButton.textContent = "PLAY AGAIN";
+      announcement.textContent = `Game over. Score ${score}. Best score ${bestScore}.`;
+    }
+
+    function updateGame(delta) {
+      if (state !== "playing") return;
+      birdVelocity += gravity * delta;
+      birdY += birdVelocity * delta;
+
+      pipes.forEach((pipe) => {
+        pipe.x -= pipeSpeed * delta;
+        if (!pipe.scored && pipe.x + pipeWidth < width * birdXRatio) {
+          pipe.scored = true;
+          score += 1;
+          scoreDisplay.textContent = String(score);
+          announcement.textContent = `Score ${score}. A pipe has been defeated.`;
+        }
+      });
+      pipes = pipes.filter((pipe) => pipe.x + pipeWidth > -10);
+      const lastPipe = pipes[pipes.length - 1];
+      if (!lastPipe || width - lastPipe.x > Math.max(235, width * .48)) {
+        lastPipeX = lastPipe ? lastPipe.x : width;
+        pipes.push(makePipe(Math.max(width + 20, lastPipeX + Math.max(235, width * .48))));
+      }
+
+      const birdX = width * birdXRatio;
+      const radius = 19;
+      const floorY = height - groundHeight;
+      if (birdY - radius < 20 || birdY + radius > floorY) endGame();
+      for (const pipe of pipes) {
+        const gapTop = pipe.center - pipe.gap / 2;
+        const gapBottom = pipe.center + pipe.gap / 2;
+        const overlapsX = birdX + radius > pipe.x && birdX - radius < pipe.x + pipeWidth;
+        if (overlapsX && (birdY - radius < gapTop || birdY + radius > gapBottom)) {
+          endGame();
+          break;
+        }
+      }
+    }
+
+    function drawFit(image, x, y, boxWidth, boxHeight) {
+      if (!image || !image.complete || !image.naturalWidth) return;
+      const scale = Math.min(boxWidth / image.naturalWidth, boxHeight / image.naturalHeight);
+      const drawWidth = image.naturalWidth * scale;
+      const drawHeight = image.naturalHeight * scale;
+      ctx.drawImage(image, x + (boxWidth - drawWidth) / 2, y + (boxHeight - drawHeight) / 2, drawWidth, drawHeight);
+    }
+
+    function drawBackground(time) {
+      const sky = ctx.createLinearGradient(0, 0, 0, height);
+      sky.addColorStop(0, "#27205b");
+      sky.addColorStop(.58, "#48bfe0");
+      sky.addColorStop(1, "#ffc65e");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.save();
+      ctx.globalAlpha = .2;
+      for (let i = 0; i < 3; i++) {
+        const x = width * (.16 + i * .34) + Math.sin(time / 1600 + i) * 55;
+        const beam = ctx.createLinearGradient(x, 0, x + 50, height * .75);
+        beam.addColorStop(0, "#fff");
+        beam.addColorStop(1, "transparent");
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(x - 9, 0);
+        ctx.lineTo(x + 9, 0);
+        ctx.lineTo(x + 125, height * .78);
+        ctx.lineTo(x - 125, height * .78);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = "#fff9dc";
+      ctx.globalAlpha = .7;
+      for (let i = 0; i < 24; i++) {
+        const x = (i * 97 + 31) % width;
+        const y = (i * 53 + 21) % Math.max(50, height * .62);
+        ctx.beginPath();
+        ctx.arc(x, y, i % 3 === 0 ? 2.2 : 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      const floorY = height - groundHeight;
+      ctx.fillStyle = "#44235d";
+      ctx.beginPath();
+      ctx.moveTo(0, floorY - 38);
+      for (let x = 0; x <= width + 60; x += 60) {
+        ctx.lineTo(x, floorY - 38 - Math.sin(x / 88 + time / 900) * 13);
+      }
+      ctx.lineTo(width, floorY);
+      ctx.lineTo(0, floorY);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawBackgroundCrew(time) {
+      if (!selectedCharacter) return;
+      const extras = characters.filter((character) => character.id !== selectedCharacter.id);
+      const floorY = height - groundHeight;
+      extras.forEach((character, index) => {
+        const x = width * ((index + 1) / (extras.length + 1)) - 27;
+        const bob = Math.sin(time / 290 + index * 2) * 5;
+        ctx.save();
+        ctx.globalAlpha = .55;
+        ctx.fillStyle = character.colour;
+        ctx.beginPath();
+        ctx.ellipse(x + 28, floorY - 37 + bob, 29, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        drawFit(characterImages.get(character.id), x, floorY - 98 + bob, 56, 61);
+        ctx.restore();
+      });
+    }
+
+    function drawPipe(pipe) {
+      const gapTop = pipe.center - pipe.gap / 2;
+      const gapBottom = pipe.center + pipe.gap / 2;
+      const gradient = ctx.createLinearGradient(pipe.x, 0, pipe.x + pipeWidth, 0);
+      gradient.addColorStop(0, "#31a96c");
+      gradient.addColorStop(.25, "#9af46e");
+      gradient.addColorStop(.72, "#54d779");
+      gradient.addColorStop(1, "#227a64");
+      ctx.fillStyle = gradient;
+      ctx.strokeStyle = "#172b40";
+      ctx.lineWidth = 4;
+      ctx.fillRect(pipe.x + 8, 18, pipeWidth - 16, gapTop - 18);
+      ctx.strokeRect(pipe.x + 8, 18, pipeWidth - 16, gapTop - 18);
+      ctx.fillRect(pipe.x + 8, gapBottom, pipeWidth - 16, height - groundHeight - gapBottom);
+      ctx.strokeRect(pipe.x + 8, gapBottom, pipeWidth - 16, height - groundHeight - gapBottom);
+
+      ctx.fillStyle = "#ffed62";
+      ctx.fillRect(pipe.x, gapTop - 18, pipeWidth, 18);
+      ctx.strokeRect(pipe.x, gapTop - 18, pipeWidth, 18);
+      ctx.fillRect(pipe.x, gapBottom, pipeWidth, 18);
+      ctx.strokeRect(pipe.x, gapBottom, pipeWidth, 18);
+
+      for (let y = 38; y < gapTop - 20; y += 43) drawBulb(pipe.x + pipeWidth / 2, y);
+      for (let y = gapBottom + 40; y < height - groundHeight - 15; y += 43) drawBulb(pipe.x + pipeWidth / 2, y);
+    }
+
+    function drawBulb(x, y) {
+      const colours = ["#ff4bb4", "#47eaff", "#fff36a"];
+      ctx.fillStyle = colours[Math.floor(y / 43) % colours.length];
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#211a35";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function drawBird(time) {
+      const x = width * birdXRatio;
+      const y = state === "ready" ? height * .44 + Math.sin(time / 340) * 8 : birdY;
+      const tilt = state === "playing" ? Math.max(-.55, Math.min(.55, birdVelocity / 900)) : Math.sin(time / 280) * .1;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      ctx.fillStyle = selectedCharacter ? selectedCharacter.colour : "#ffed62";
+      ctx.strokeStyle = "#211a35";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 29, 29, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (selectedCharacter) drawFit(characterImages.get(selectedCharacter.id), -29, -30, 58, 60);
+      else {
+        ctx.fillStyle = "#211a35";
+        ctx.font = "bold 28px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("?", 0, 10);
+      }
+      ctx.restore();
+    }
+
+    function drawGround(time) {
+      const floorY = height - groundHeight;
+      ctx.fillStyle = "#ffed62";
+      ctx.fillRect(0, floorY, width, groundHeight);
+      ctx.fillStyle = "#ff5ca8";
+      const offset = (time / 20) % 40;
+      for (let x = -40 - offset; x < width + 40; x += 40) {
+        ctx.save();
+        ctx.translate(x, floorY + 1);
+        ctx.rotate(-.5);
+        ctx.fillRect(0, 0, 16, groundHeight + 20);
+        ctx.restore();
+      }
+      ctx.fillStyle = "#211a35";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("OFFICIAL POULTON AIRSPACE", width / 2, floorY + 27);
+    }
+
+    function drawScene(time) {
+      if (!ctx || !width || !height) return;
+      drawBackground(time);
+      drawBackgroundCrew(time);
+      pipes.forEach(drawPipe);
+      drawBird(time);
+      drawGround(time);
+      if (state === "ready") {
+        ctx.fillStyle = "#211a35";
+        ctx.font = "bold 17px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(selectedCharacter ? "READY FOR TAKE-OFF?" : "SELECT YOUR PILOT ABOVE", width / 2, height * .2);
+      } else if (state === "over") {
+        ctx.fillStyle = "rgba(25, 16, 45, .78)";
+        ctx.fillRect(0, height * .34, width, height * .28);
+        ctx.fillStyle = "#ffed62";
+        ctx.font = "bold 34px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("FLAP FAILURE", width / 2, height * .46);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(`SCORE: ${score}  •  BEST: ${bestScore}`, width / 2, height * .54);
+      }
+    }
+
+    function gameLoop(timestamp) {
+      const delta = previousFrame ? Math.min((timestamp - previousFrame) / 1000, .035) : 0;
+      previousFrame = timestamp;
+      updateGame(delta);
+      drawScene(timestamp);
+      window.requestAnimationFrame(gameLoop);
+    }
+
+    startButton.addEventListener("click", startGame);
+    canvas.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      if (state === "playing") flap();
+      else if (state === "over" && selectedCharacter) startGame();
+      else hint.textContent = "Choose your character, then start the game. The canvas is not a vending machine.";
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.code !== "Space" || event.repeat) return;
+      if (event.target !== document.body && event.target !== canvas) return;
+      event.preventDefault();
+      if (state === "playing") flap();
+      else if (selectedCharacter) startGame();
+      else hint.textContent = "Choose your pilot before take-off.";
+    });
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    window.requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
