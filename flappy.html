@@ -100,7 +100,7 @@
 
     <section class="panel" aria-labelledby="pickTitle">
       <h2 id="pickTitle">Choose your airborne liability</h2>
-      <p>Pick a character, then tap/click the game or press <strong>Space</strong> to flap. Don't hit the pipes. Brad has already written a report.</p>
+      <p>Pick a character, then tap the game to start and flap. On a keyboard, press <strong>Space</strong>. Don't hit the pipes. Brad has already written a report.</p>
       <div class="character-picker" id="characterPicker" aria-label="Choose a character"></div>
       <div class="game-topline">
         <strong id="pilotName">Choose your pilot</strong>
@@ -112,7 +112,7 @@
       <div class="game-frame">
         <canvas id="gameCanvas" tabindex="0" aria-label="Flappy Poulton game. Tap, click, or press Space to flap."></canvas>
       </div>
-      <p class="game-hint" id="gameHint" aria-live="polite">Pick your pilot above, then press START GAME.</p>
+      <p class="game-hint" id="gameHint" aria-live="polite">Pick your pilot above, then tap the game to start.</p>
       <div class="game-actions">
         <button class="action" id="startButton" type="button" disabled>START GAME</button>
         <a class="action secondary" href="index.html">RETURN TO BASE</a>
@@ -177,8 +177,15 @@
         });
         pilotName.textContent = `PILOT: ${character.name}`;
         startButton.disabled = false;
-        hint.textContent = state === "over" ? "New pilot selected. Press PLAY AGAIN when ready." : "Pilot selected. The pipes have been notified.";
+        hint.textContent = state === "over"
+          ? "New pilot selected. Tap the game or press PLAY AGAIN."
+          : "Pilot selected. Tap the game to start; the button works too.";
         updateBackgroundNote();
+        document.getElementById("backgroundNote").scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "end"
+        });
+        canvas.focus({ preventScroll: true });
         drawScene(performance.now());
       });
       picker.appendChild(choice);
@@ -446,7 +453,7 @@
         ctx.fillStyle = "#211a35";
         ctx.font = "bold 17px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(selectedCharacter ? "READY FOR TAKE-OFF?" : "SELECT YOUR PILOT ABOVE", width / 2, height * .2);
+        ctx.fillText(selectedCharacter ? "TAP TO START • SPACE ALSO WORKS" : "SELECT YOUR PILOT ABOVE", width / 2, height * .2);
       } else if (state === "over") {
         ctx.fillStyle = "rgba(25, 16, 45, .78)";
         ctx.fillRect(0, height * .34, width, height * .28);
@@ -472,7 +479,7 @@
     canvas.addEventListener("pointerdown", (event) => {
       event.preventDefault();
       if (state === "playing") flap();
-      else if (state === "over" && selectedCharacter) startGame();
+      else if (selectedCharacter && (state === "ready" || state === "over")) startGame();
       else hint.textContent = "Choose your character, then start the game. The canvas is not a vending machine.";
     });
     document.addEventListener("keydown", (event) => {
