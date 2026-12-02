@@ -89,10 +89,16 @@
       .character-choice[aria-pressed="true"] { transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="party-theme.css">
 </head>
 <body>
   <main class="wrap">
     <a class="back-link" href="index.html">← Back to the party website</a>
+    <div class="account-strip">
+      <span>Chris Coins: <strong data-coin-balance>0</strong></span>
+      <a href="index.html#shop">Open character shop</a>
+      <span class="economy-status" data-economy-status aria-live="polite"></span>
+    </div>
     <header class="header">
       <h1>FLAPPY POULTON</h1>
       <p>One tiny flappy person. A frankly unreasonable number of obstacles.</p>
@@ -101,12 +107,13 @@
     <section class="panel" aria-labelledby="pickTitle">
       <h2 id="pickTitle">Choose your airborne liability</h2>
       <p>Pick one of eight characters, then tap the game to start and flap. The other seven become the background crew. On a keyboard, press <strong>Space</strong>. Don't hit the pipes. Brad has already written a report.</p>
-      <div class="character-picker" id="characterPicker" aria-label="Choose a character"></div>
+      <div class="character-picker" id="characterPicker" data-character-picker aria-label="Choose a character"></div>
       <div class="game-topline">
         <strong id="pilotName">Choose your pilot</strong>
         <div class="scoreboard" aria-label="Game scores">
           <div class="score-pill">SCORE <span id="score">0</span></div>
           <div class="score-pill">BEST <span id="bestScore">0</span></div>
+          <div class="score-pill coin-pill">COINS <span data-coin-balance>0</span></div>
         </div>
       </div>
       <div class="game-frame">
@@ -126,6 +133,7 @@
     <p class="sr-only" id="gameAnnouncement" aria-live="polite"></p>
   </main>
 
+  <script src="party-economy.js"></script>
   <script>
     const characters = [
       { id: "brad", name: "Brad the Bouncer", image: "bouncer.png", colour: "#ff5ca8" },
@@ -176,9 +184,14 @@
       choice.type = "button";
       choice.setAttribute("aria-pressed", "false");
       choice.setAttribute("aria-label", `Play as ${character.name}`);
+      choice.dataset.characterId = character.id;
       choice.innerHTML = `<img src="${character.image}" alt=""><strong>${character.name}</strong>`;
       choice.addEventListener("click", () => {
         if (state === "playing") return;
+        if (!window.PartyEconomy.isUnlocked(character.id)) {
+          hint.textContent = `${character.name} is locked. Unlock them in the character shop first.`;
+          return;
+        }
         selectedCharacter = character;
         picker.querySelectorAll(".character-choice").forEach((button) => {
           button.setAttribute("aria-pressed", String(button === choice));
@@ -198,6 +211,7 @@
       });
       picker.appendChild(choice);
     });
+    window.PartyEconomy.refresh();
 
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
@@ -222,8 +236,8 @@
     }
 
     function startGame() {
-      if (!selectedCharacter) {
-        hint.textContent = "Choose one of the eight pilots first. The pipes are not accepting walk-ins.";
+      if (!selectedCharacter || !window.PartyEconomy.isUnlocked(selectedCharacter.id)) {
+        hint.textContent = "Choose an unlocked pilot first. The pipes are not accepting walk-ins.";
         return;
       }
       state = "playing";
@@ -270,6 +284,7 @@
           pipe.scored = true;
           score += 1;
           scoreDisplay.textContent = String(score);
+          window.PartyEconomy.addCoins(1, "pipe cleared in Flappy Poulton");
           announcement.textContent = `Score ${score}. A pipe has been defeated.`;
         }
       });

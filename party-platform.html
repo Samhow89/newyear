@@ -73,10 +73,16 @@
       *, *::before, *::after { scroll-behavior: auto !important; }
     }
   </style>
+  <link rel="stylesheet" href="party-theme.css">
 </head>
 <body>
   <main class="wrap">
     <a class="back-link" href="index.html">← Back to Sam's party website</a>
+    <div class="account-strip">
+      <span>Chris Coins: <strong data-coin-balance>0</strong></span>
+      <a href="index.html#shop">Open character shop</a>
+      <span class="economy-status" data-economy-status aria-live="polite"></span>
+    </div>
     <header class="header">
       <h1>CHRIS COIN CHAOS</h1>
       <p>Run, jump, collect Chris Coins, and avoid the glowing red party traitors.</p>
@@ -85,7 +91,7 @@
     <section class="panel" aria-labelledby="pickTitle">
       <h2 id="pickTitle">Choose your extremely athletic hero</h2>
       <p>Tap the big JUMP button, tap the track, or press Space / ↑. You get a double jump. Collect Chris Coins and dodge the red-glowing enemies: one touch or one big fall and the run is over. The longer you survive, the faster and more crowded it gets.</p>
-      <div class="character-picker" id="characterPicker" aria-label="Choose your character"></div>
+      <div class="character-picker" id="characterPicker" data-character-picker aria-label="Choose your character"></div>
     </section>
 
     <section class="panel" id="gamePanel" aria-label="Chris Coin Chaos platform game">
@@ -96,6 +102,7 @@
           <div class="score-pill coins">CHRIS COINS <span id="coinCount">0</span></div>
           <div class="score-pill">PACE <span id="pace">100</span>%</div>
           <div class="score-pill">LEVEL <span id="level">1</span></div>
+          <div class="score-pill coin-pill">TOTAL <span data-coin-balance>0</span> coins</div>
         </div>
       </div>
       <div class="game-frame">
@@ -121,6 +128,7 @@
     <p class="sr-only" id="announcement" aria-live="assertive"></p>
   </main>
 
+  <script src="party-economy.js"></script>
   <script>
     const characters = [
       { id: "brad", name: "Brad", image: "bouncer.png" },
@@ -242,6 +250,10 @@
 
     function setSelectedCharacter(character, choice) {
       if (state === "playing") return;
+      if (!window.PartyEconomy.isUnlocked(character.id)) {
+        gameHint.textContent = `${character.name} is locked. Head to the character shop before the next jump.`;
+        return;
+      }
       selectedCharacter = character;
       state = "ready";
       player = null;
@@ -277,6 +289,7 @@
       choice.type = "button";
       choice.setAttribute("aria-pressed", "false");
       choice.setAttribute("aria-label", `Play as ${character.name}`);
+      choice.dataset.characterId = character.id;
       const portrait = document.createElement("img");
       portrait.src = character.image;
       portrait.alt = "";
@@ -286,6 +299,7 @@
       choice.addEventListener("click", () => setSelectedCharacter(character, choice));
       picker.appendChild(choice);
     });
+    window.PartyEconomy.refresh();
 
     function addCoinsForPlatform(platform, count) {
       for (let index = 0; index < count; index++) {
@@ -345,7 +359,10 @@
     }
 
     function startGame() {
-      if (!selectedCharacter || !width || !height) return;
+      if (!selectedCharacter || !window.PartyEconomy.isUnlocked(selectedCharacter.id) || !width || !height) {
+        gameHint.textContent = "Choose an unlocked hero before the platform starts moving.";
+        return;
+      }
       state = "playing";
       distance = 0;
       coinCount = 0;
@@ -444,6 +461,7 @@
           coin.collected = true;
           coinCount++;
           coinDisplay.textContent = String(coinCount);
+          window.PartyEconomy.addCoins(1, "Chris Coin collected in the platform game");
           gameHint.textContent = `CHRIS COIN! You now own ${coinCount} tiny pieces of Chris-based wealth.`;
           playTone(920 + Math.min(coinCount, 8) * 35, .15, "sine");
         }

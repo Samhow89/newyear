@@ -74,10 +74,16 @@
       *, *::before, *::after { scroll-behavior: auto !important; }
     }
   </style>
+  <link rel="stylesheet" href="party-theme.css">
 </head>
 <body>
   <main class="wrap">
     <a class="back-link" href="index.html">← Back to Sam's party website</a>
+    <div class="account-strip">
+      <span>Chris Coins: <strong data-coin-balance>0</strong></span>
+      <a href="index.html#shop">Open character shop</a>
+      <span class="economy-status" data-economy-status aria-live="polite"></span>
+    </div>
     <header class="header">
       <h1>POULTON GRAND PRIX</h1>
       <p>The road is three lanes wide and its end has been declared a myth.</p>
@@ -85,7 +91,7 @@
     <section class="panel" aria-labelledby="howTitle">
       <h2 id="howTitle">How to race (Brad approved this bit)</h2>
       <p>Pick a driver and press START. On mobile, tap the lane you want on the track. On a computer, use ← → or the buttons. Dodge cones as the speed keeps rising. One crash ends your run, so see how far you get.</p>
-      <div class="character-picker" id="characterPicker" aria-label="Choose your driver"></div>
+      <div class="character-picker" id="characterPicker" data-character-picker aria-label="Choose your driver"></div>
       <p><strong>Pit crew:</strong> The other seven people will cheer loudly and contribute nothing useful.</p>
       <div class="pit-crew" id="pitCrew" aria-label="The other characters in the pit crew"></div>
       <div class="game-topline">
@@ -94,6 +100,7 @@
           <div class="score-pill">DISTANCE <span id="distance">0</span>m</div>
           <div class="score-pill">SPEED <span id="speed">80</span>km/h</div>
           <div class="score-pill">CRASHES <span id="crashes">0</span></div>
+          <div class="score-pill coin-pill">COINS <span data-coin-balance>0</span></div>
         </div>
       </div>
       <div class="game-frame">
@@ -119,6 +126,7 @@
     <p class="sr-only" id="announcement" aria-live="polite"></p>
   </main>
 
+  <script src="party-economy.js"></script>
   <script>
     const characters = [
       { id: "brad", name: "Brad", image: "bouncer.png" },
@@ -156,6 +164,7 @@
     let raceTime = 0;
     let lastFrame = 0;
     let lastCone = 0;
+    let nextCoinRewardAt = 100;
     let audioContext = null;
     let soundEnabled = true;
 
@@ -169,6 +178,7 @@
       choice.type = "button";
       choice.setAttribute("aria-pressed", "false");
       choice.setAttribute("aria-label", `Race as ${character.name}`);
+      choice.dataset.characterId = character.id;
       const portrait = document.createElement("img");
       portrait.src = character.image;
       portrait.alt = "";
@@ -177,6 +187,10 @@
       choice.append(portrait, name);
       choice.addEventListener("click", () => {
         if (state === "playing") return;
+        if (!window.PartyEconomy.isUnlocked(character.id)) {
+          hint.textContent = `${character.name} is locked. Unlock them in the character shop before the starting flag.`;
+          return;
+        }
         selectedCharacter = character;
         picker.querySelectorAll(".character-choice").forEach((button) => {
           button.setAttribute("aria-pressed", String(button === choice));
@@ -193,6 +207,7 @@
       });
       picker.appendChild(choice);
     });
+    window.PartyEconomy.refresh();
 
     function renderPitCrew() {
       pitCrew.replaceChildren();
@@ -252,7 +267,10 @@
     }
 
     function startRace() {
-      if (!selectedCharacter) return;
+      if (!selectedCharacter || !window.PartyEconomy.isUnlocked(selectedCharacter.id)) {
+        hint.textContent = "Choose an unlocked driver before entering the cone zone.";
+        return;
+      }
       state = "playing";
       lane = 1;
       distance = 0;
@@ -264,6 +282,7 @@
       raceTime = 0;
       lastFrame = 0;
       lastCone = performance.now();
+      nextCoinRewardAt = 100;
       startButton.disabled = true;
       startButton.textContent = "RACING...";
       hint.textContent = "Dodge cones. Try to look like you meant to do that.";
@@ -306,6 +325,10 @@
       distanceDisplay.textContent = String(Math.floor(distance));
       speedDisplay.textContent = String(Math.floor(speed / BASE_RACE_SPEED * 80));
       crashesDisplay.textContent = String(crashes);
+      while (distance >= nextCoinRewardAt) {
+        window.PartyEconomy.addCoins(1, `${nextCoinRewardAt}m race milestone`);
+        nextCoinRewardAt += 100;
+      }
 
       const coneInterval = Math.max(220, 900 - raceTime * 14);
       if (timestamp - lastCone > coneInterval) {

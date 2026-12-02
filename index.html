@@ -3,1426 +3,625 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffec62">
-  <title>Sam's Extremely Official New Year's Party</title>
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Sam's New Year's Eve party in Poulton-le-Fylde, with a countdown, the Chris Coin arcade and Martin's flower garden.">
+  <title>Sam's New Year's Eve | Poulton-le-Fylde</title>
+  <link rel="stylesheet" href="party-theme.css">
   <style>
     :root {
-      color-scheme: light;
-      --ink: #211a35;
-      --pink: #ff5ca8;
-      --yellow: #ffed62;
-      --blue: #60e7ff;
-      --green: #94f36d;
-      --paper: #fff9dc;
-      --night: #120d24;
-      --beam-pink: #ff24a8;
-      --beam-blue: #18dcff;
-      --beam-green: #9cff29;
-      --beam-slice-pink: #ff3fbb66;
-      --beam-slice-blue: #27dcff66;
-      --beam-slice-green: #c0ff3866;
+      --home-accent: #d7b76c;
+      --home-accent-light: #f0d992;
+      --home-green: #7bc5a0;
     }
-
-    * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      overflow-x: hidden;
-      color: #fff8f1;
-      background:
-        radial-gradient(circle at 12% 18%, #ff55b8 0 3px, transparent 4px),
-        radial-gradient(circle at 82% 28%, #70eaff 0 4px, transparent 5px),
-        radial-gradient(circle at 28% 78%, #a1ff76 0 3px, transparent 4px),
-        var(--night);
-      background-size: 57px 62px, 79px 73px, 53px 61px, auto;
-      font-family: "Comic Sans MS", "Chalkboard SE", "Comic Sans", system-ui, sans-serif;
-      line-height: 1.5;
+    body { padding: 0; }
+    a { color: inherit; }
+    .site-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid #263449; background: #0b1220eb; backdrop-filter: blur(16px); }
+    .header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: #f4f6fa; text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #92794c; border-radius: 12px; color: var(--home-accent-light); background: #282519; font-size: 1.15rem; }
+    .brand-copy { display: grid; line-height: 1.15; }
+    .brand-copy strong { font-size: .9rem; letter-spacing: .08em; }
+    .brand-copy span { margin-top: 4px; color: #a7b3c4; font-size: .75rem; }
+    .main-nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); }
+    .main-nav a { color: #c6d0df; font-size: .88rem; font-weight: 650; text-decoration: none; }
+    .main-nav a:hover { color: #fff; }
+    .wallet { display: inline-flex; min-height: 42px; align-items: center; gap: 9px; padding: 5px 12px 5px 7px; border: 1px solid #675631; border-radius: 999px; color: #f6e8be; background: #211d15; font-size: .86rem; font-weight: 750; white-space: nowrap; }
+    .wallet img { width: 28px; height: 28px; object-fit: contain; }
+    .hero { position: relative; overflow: hidden; padding: clamp(48px, 9vw, 100px) 0 42px; }
+    .hero::before { position: absolute; top: 25px; right: -120px; width: 420px; height: 420px; border: 1px solid #b3975733; border-radius: 50%; background: radial-gradient(circle, #c0a46310 0, transparent 68%); content: ""; pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr); align-items: center; gap: clamp(30px, 6vw, 75px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--home-accent-light); font-size: .8rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 22px; height: 1px; background: var(--home-accent); content: ""; }
+    .hero h1 { max-width: 700px; margin: 20px 0 18px; color: #f6f7fb; font-size: clamp(3rem, 8vw, 6.4rem); font-weight: 850; letter-spacing: -.075em; line-height: .96; }
+    .hero h1 span { color: var(--home-accent-light); }
+    .hero-copy { max-width: 570px; color: #b6c1d0; font-size: clamp(1.02rem, 2vw, 1.2rem); }
+    .hero-copy strong { color: #f0f3f8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .home-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 11px 18px; border: 1px solid #a68b56; border-radius: 11px; color: #151a22; background: var(--home-accent-light); font-weight: 800; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+    .home-button:hover { transform: translateY(-2px); background: #f7e8ba; }
+    .home-button:disabled { cursor: not-allowed; opacity: .58; transform: none; }
+    .home-button.quiet { border-color: #3a4b61; color: #e2e8f0; background: #172437; }
+    .home-button.quiet:hover { background: #22344c; }
+    .countdown-card { padding: 22px; border: 1px solid #3a3b36; border-radius: 20px; background: linear-gradient(145deg, #171f2d, #171911); box-shadow: 0 20px 50px #0004; }
+    .countdown-kicker { color: #a9b5c5; font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .countdown-card h2 { margin: 8px 0 4px; color: #f5e5b3; font-size: 1.35rem; }
+    .countdown-card > p { margin: 0 0 18px; color: #aab5c2; font-size: .9rem; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .time-unit { padding: 11px 4px 9px; border: 1px solid #3a4554; border-radius: 12px; background: #0f1723; text-align: center; }
+    .time-unit strong { display: block; color: #fff; font-size: clamp(1.25rem, 3.3vw, 1.8rem); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .time-unit span { display: block; margin-top: 5px; color: #9daaba; font-size: .67rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .countdown-foot { margin-top: 14px; color: #d7c58e; font-size: .84rem; }
+    .section { padding: 55px 0; border-top: 1px solid #263449; scroll-margin-top: 90px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+    .section-heading h2 { margin: 0; color: #f4f6fa; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.05em; }
+    .section-heading p { max-width: 450px; margin: 0; color: #a7b3c4; }
+    .details-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .detail-card { min-height: 175px; padding: 18px; border: 1px solid #2a3a50; border-radius: 15px; background: #111c2c; }
+    .detail-icon { display: inline-grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; color: var(--home-accent-light); background: #302b20; }
+    .detail-card h3 { margin: 15px 0 6px; color: #f0f3f8; font-size: 1rem; }
+    .detail-card p { margin: 0; color: #a8b4c3; font-size: .9rem; }
+    .details-note { margin: 16px 0 0; color: #8492a5; font-size: .86rem; }
+    .economy-layout { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr); gap: 16px; }
+    .wallet-card, .shop-card { padding: clamp(18px, 3vw, 26px); border: 1px solid #334156; border-radius: 18px; background: linear-gradient(145deg, #152338, #111a28); }
+    .wallet-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .wallet-card h3, .shop-card h3 { margin: 0; color: #f2f5f9; font-size: 1.15rem; }
+    .wallet-total { display: flex; align-items: center; gap: 13px; margin: 12px 0; }
+    .wallet-total img { width: 62px; height: 62px; object-fit: contain; }
+    .wallet-total strong { display: block; color: #f6e8be; font-size: 2.3rem; line-height: 1; }
+    .wallet-total span { display: block; margin-top: 6px; color: #9eacbd; font-size: .84rem; }
+    .progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: #26364b; }
+    .progress-track span { display: block; width: 12.5%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b99755, #f3d992); transition: width .25s ease; }
+    .progress-label { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: #aab5c4; font-size: .8rem; }
+    .shop-card > p { margin: 6px 0 16px; color: #aab5c4; font-size: .9rem; }
+    .daily-bonus { width: 100%; }
+    .shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .shop-person { min-width: 0; padding: 11px 8px 10px; border: 1px solid #2b3c51; border-radius: 13px; background: #0d1725; text-align: center; }
+    .shop-person img { display: block; width: 100%; height: 66px; object-fit: contain; }
+    .shop-person strong { display: block; min-height: 2.3em; margin-top: 5px; color: #ecf1f7; font-size: .8rem; line-height: 1.15; }
+    .shop-person small { display: block; min-height: 1.5em; margin: 5px 0; color: #d9c58f; font-size: .7rem; font-weight: 700; }
+    .shop-person .buy-button { width: 100%; padding: 7px 5px; border: 1px solid #725f38; border-radius: 8px; color: #f1dfab; background: #292518; font-size: .73rem; font-weight: 800; cursor: pointer; }
+    .shop-person .buy-button:hover:not(:disabled) { background: #40371f; }
+    .shop-person .buy-button:disabled { border-color: #303d4e; color: #8593a4; background: #172232; cursor: default; }
+    .economy-status { min-height: 1.5em; margin: 11px 0 0; color: var(--home-green); font-size: .86rem; }
+    .economy-status[data-kind="error"] { color: #ff9a9a; }
+    .side-hustles { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 16px; margin-top: 16px; }
+    .curio-card, .fortune-card { min-width: 0; padding: clamp(18px, 3vw, 26px); border: 1px solid #334156; border-radius: 18px; background: linear-gradient(145deg, #152338, #111a28); }
+    .curio-card h3, .fortune-card h3 { margin: 0; color: #f2f5f9; font-size: 1.15rem; }
+    .curio-card > p, .fortune-card > p { margin: 6px 0 16px; color: #aab5c4; font-size: .9rem; }
+    .curio-progress { margin: 0 0 12px; color: #d9c58f; font-size: .82rem; font-weight: 750; }
+    .souvenir-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .souvenir-person { min-width: 0; padding: 12px 10px; border: 1px solid #2b3c51; border-radius: 13px; background: #0d1725; }
+    .souvenir-person.is-owned { border-color: #687851; background: #17251f; }
+    .souvenir-icon { display: block; margin-bottom: 5px; font-size: 1.6rem; }
+    .souvenir-person strong { display: block; min-height: 2.4em; color: #ecf1f7; font-size: .8rem; line-height: 1.2; }
+    .souvenir-person p { min-height: 3.2em; margin: 6px 0; color: #9eacbd; font-size: .74rem; line-height: 1.35; }
+    .souvenir-person small { display: block; margin-bottom: 7px; color: #d9c58f; font-size: .72rem; font-weight: 750; }
+    .souvenir-person .buy-button { width: 100%; padding: 7px 5px; border: 1px solid #725f38; border-radius: 8px; color: #f1dfab; background: #292518; font-size: .73rem; font-weight: 800; cursor: pointer; }
+    .souvenir-person .buy-button:hover:not(:disabled) { background: #40371f; }
+    .souvenir-person .buy-button:disabled { border-color: #303d4e; color: #8593a4; background: #172232; cursor: default; }
+    .fortune-card { display: flex; flex-direction: column; align-items: flex-start; }
+    .fortune-price { display: inline-flex; margin-bottom: 12px; padding: 5px 9px; border: 1px solid #675631; border-radius: 999px; color: #f6e8be; background: #211d15; font-size: .76rem; font-weight: 800; }
+    .fortune-card .home-button { margin-top: auto; }
+    .fortune-result { min-height: 5em; margin: 14px 0 0 !important; padding: 12px; border-left: 2px solid #a68b56; color: #e7d8b0 !important; background: #0d1725; font-style: italic; }
+    .garden-scene { display: grid; grid-template-columns: minmax(230px, .7fr) minmax(0, 1.3fr); gap: 14px; }
+    .garden-farmer, .garden-plot-card, .flower-shop { min-width: 0; border: 1px solid #334156; border-radius: 18px; background: linear-gradient(145deg, #152338, #111a28); }
+    .garden-farmer { position: relative; display: flex; min-height: 410px; align-items: flex-end; justify-content: center; overflow: hidden; margin: 0; background: linear-gradient(180deg, #a5d6cd, #dce5b5 70%, #68894b 70%); }
+    .garden-farmer img { display: block; width: min(100%, 350px); height: 390px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 12px #20352255); }
+    .garden-badge { position: absolute; z-index: 1; top: 14px; left: 14px; padding: 6px 9px; border: 1px solid #536a45; border-radius: 999px; color: #edf4d8; background: #233d2add; font-size: .72rem; font-weight: 850; letter-spacing: .07em; }
+    .garden-farmer figcaption { position: absolute; right: 12px; bottom: 10px; left: 12px; padding: 8px; border-radius: 8px; color: #eff5e5; background: #1d2b20cc; font-size: .78rem; text-align: center; }
+    .garden-plot-card { padding: clamp(14px, 3vw, 22px); }
+    .garden-stats { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .garden-stats h3, .flower-shop h3 { margin: 0; color: #f2f5f9; font-size: 1.15rem; }
+    .garden-stats strong { color: #c9dfa9; font-size: .9rem; }
+    .garden-bed { position: relative; display: grid; min-height: 260px; grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: center; justify-items: center; gap: 8px 4px; overflow: hidden; padding: 24px 12px; border: 1px solid #547347; border-radius: 16px; background: radial-gradient(ellipse at 50% 25%, #c4e3bf 0 2%, transparent 3%), linear-gradient(180deg, #9acbb5 0 35%, #82b66c 35% 50%, #76583d 50% 100%); box-shadow: inset 0 -18px 0 #59452f; }
+    .garden-bed::before { position: absolute; top: 14px; right: 20px; width: 35px; height: 35px; border-radius: 50%; background: #ffe28a; box-shadow: 0 0 24px #fff3a477; content: ""; }
+    .planted-flower { position: relative; z-index: 1; display: grid; min-height: 42px; place-items: center; font-size: clamp(1.7rem, 4vw, 2.45rem); filter: drop-shadow(0 3px 1px #342f2580); animation: flower-sway 2.8s ease-in-out infinite alternate; }
+    .planted-flower:nth-child(3n) { animation-delay: -.8s; }
+    .empty-plot { z-index: 1; grid-column: 1 / -1; max-width: 300px; padding: 12px; border: 1px dashed #e0d19a99; border-radius: 12px; color: #fff3d3; background: #463d2bb8; font-size: .87rem; text-align: center; }
+    .garden-note { min-height: 1.5em; margin: 10px 0 0; color: #aab5c4; font-size: .82rem; }
+    .flower-shop { margin-top: 14px; padding: clamp(16px, 3vw, 22px); }
+    .flower-shop > p { margin: 5px 0 14px; color: #aab5c4; font-size: .88rem; }
+    .flower-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .flower-card { min-width: 0; padding: 12px; border: 1px solid #2b3c51; border-radius: 13px; background: #0d1725; }
+    .flower-icon { display: block; margin-bottom: 5px; font-size: 1.7rem; }
+    .flower-card strong { display: block; min-height: 2.4em; color: #ecf1f7; font-size: .82rem; line-height: 1.2; }
+    .flower-card p { min-height: 3.1em; margin: 6px 0; color: #9eacbd; font-size: .75rem; line-height: 1.35; }
+    .flower-card small { display: block; margin-bottom: 8px; color: #d9c58f; font-size: .74rem; font-weight: 750; }
+    .flower-card .buy-button { width: 100%; padding: 8px 6px; border: 1px solid #5b7448; border-radius: 8px; color: #eaf3d9; background: #263a27; font-size: .75rem; font-weight: 800; cursor: pointer; }
+    .flower-card .buy-button:hover:not(:disabled) { background: #345236; }
+    .flower-card .buy-button:disabled { border-color: #303d4e; color: #8593a4; background: #172232; cursor: default; }
+    @keyframes flower-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-2px); } }
+    .game-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .game-tab { padding: 9px 13px; border: 1px solid #334359; border-radius: 10px; color: #c2ccda; background: #111c2c; font-weight: 700; cursor: pointer; }
+    .game-tab[aria-pressed="true"] { border-color: #a98e56; color: #f4e3b2; background: #292619; }
+    .game-feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: clamp(20px, 4vw, 30px); border: 1px solid #334156; border-radius: 18px; background: linear-gradient(120deg, #17253a, #111925); }
+    .game-feature .game-icon { color: #e4ce96; font-size: 2rem; }
+    .game-feature h3 { margin: 3px 0 6px; color: #f3f5f9; font-size: 1.45rem; }
+    .game-feature p { margin: 0; color: #aab6c5; }
+    .game-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .game-meta span { padding: 4px 9px; border: 1px solid #35465b; border-radius: 999px; color: #b9c5d3; font-size: .75rem; }
+    .game-feature .home-button { min-width: 135px; }
+    .footer { padding: 24px 0 40px; border-top: 1px solid #263449; color: #8694a7; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .countdown-card { max-width: 600px; }
+      .details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .economy-layout { grid-template-columns: 1fr; }
+      .side-hustles { grid-template-columns: 1fr; }
+      .garden-scene { grid-template-columns: 1fr; }
     }
-
-    button { font: inherit; }
-
-    .light-show {
-      position: fixed;
-      z-index: 1;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: .72;
-      background:
-        radial-gradient(ellipse at 8% 15%, var(--beam-pink) 0 2%, transparent 34%),
-        radial-gradient(ellipse at 92% 23%, var(--beam-blue) 0 3%, transparent 37%),
-        radial-gradient(ellipse at 53% 96%, var(--beam-green) 0 3%, transparent 38%),
-        radial-gradient(ellipse at 25% 55%, #ffcf2477 0 2%, transparent 31%),
-        radial-gradient(ellipse at 78% 72%, #d938ff77 0 3%, transparent 34%),
-        radial-gradient(ellipse at 53% 18%, #ffffff44 0 1%, transparent 25%);
-      filter: blur(15px);
-      animation: wobble-lights 3.2s ease-in-out infinite alternate;
-      transition: opacity .25s ease;
-    }
-
-    .light-show::before {
-      content: "";
-      position: absolute;
-      inset: -45%;
-      background: conic-gradient(from 20deg at 50% 0%,
-        transparent 0 18deg, var(--beam-slice-pink) 25deg, transparent 37deg 72deg,
-        var(--beam-slice-blue) 83deg, transparent 96deg 142deg,
-        var(--beam-slice-green) 153deg, transparent 166deg);
-      -webkit-mask-image: linear-gradient(#000 0%, transparent 92%);
-      mask-image: linear-gradient(#000 0%, transparent 92%);
-      mix-blend-mode: screen;
-      transform-origin: 50% 0%;
-      animation: beam-sweep 8s ease-in-out infinite alternate;
-    }
-
-    .light-show::after {
-      content: "";
-      position: absolute;
-      inset: -35%;
-      background: conic-gradient(from 105deg at 50% 100%,
-        transparent 0 22deg, #ff3fbb44 28deg 33deg, transparent 39deg 71deg,
-        #27dcff44 77deg 82deg, transparent 88deg 124deg,
-        #c0ff3844 130deg 135deg, transparent 141deg 180deg);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000 0%, transparent 76%);
-      mask-image: radial-gradient(ellipse at 50% 100%, #000 0%, transparent 76%);
-      mix-blend-mode: screen;
-      transform-origin: 50% 100%;
-      animation: beam-sweep 11s ease-in-out infinite alternate-reverse;
-    }
-
-    body.lighting-uv {
-      --beam-pink: #cf36ff;
-      --beam-blue: #3772ff;
-      --beam-green: #ff47dd;
-      --beam-slice-pink: #cf36ff77;
-      --beam-slice-blue: #3772ff77;
-      --beam-slice-green: #ff47dd77;
-    }
-
-    body.lighting-emergency {
-      --beam-pink: #ff1744;
-      --beam-blue: #00e5ff;
-      --beam-green: #ffcf24;
-      --beam-slice-pink: #ff174477;
-      --beam-slice-blue: #00e5ff77;
-      --beam-slice-green: #ffcf2477;
-    }
-
-    .disco-trim {
-      position: fixed;
-      z-index: 4;
-      inset: 0 0 auto;
-      height: 15px;
-      pointer-events: none;
-      background: repeating-linear-gradient(90deg,
-        #ff38af 0 10px, #fff76b 10px 20px, #5deaff 20px 30px,
-        #a4ff64 30px 40px, #ae72ff 40px 50px, #171025 50px 59px);
-      background-size: 118px 100%;
-      box-shadow: 0 0 16px #ff42c9, 0 0 28px #58eaff;
-      animation: bulb-roll 1.6s linear infinite, bulb-pulse 1.6s ease-in-out infinite alternate;
-    }
-
-    body.lights-off .light-show { opacity: 0; animation-play-state: paused; }
-    body.lights-off .disco-trim { opacity: .12; animation-play-state: paused; }
-
-    @keyframes wobble-lights {
-      from { opacity: .42; transform: scale(1); }
-      to { opacity: .88; transform: scale(1.12); }
-    }
-    @keyframes beam-sweep { from { transform: rotate(-24deg) scale(1.3); } to { transform: rotate(24deg) scale(1.3); } }
-    @keyframes bulb-roll { to { background-position: 118px 0; } }
-    @keyframes bulb-pulse { from { filter: brightness(.65); } to { filter: brightness(1.25); } }
-
-    .page { position: relative; width: min(1050px, 100%); margin: auto; padding: 24px 18px 18px; }
-
-    .flyby {
-      position: fixed;
-      z-index: 20;
-      left: 0;
-      width: clamp(88px, 15vw, 165px);
-      padding: 0;
-      border: 0;
-      color: inherit;
-      background: transparent;
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-      user-select: none;
-      pointer-events: auto;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
-
-    .flyby img { display: block; width: 100%; max-height: 190px; object-fit: contain; filter: drop-shadow(0 0 13px #ffef57) drop-shadow(0 0 23px #ff39c5); }
-    .flyby:focus-visible { outline: 4px solid white; outline-offset: 4px; }
-    .flyby:focus-visible:not(.sirened) { animation-play-state: paused; }
-    .flyby-tag { display: block; width: max-content; max-width: 180px; margin: -4px 0 0; padding: 2px 6px; border: 2px solid #fff; border-radius: 9px; color: var(--ink); background: var(--yellow); font-size: .68rem; font-weight: 1000; transform: rotate(-5deg); }
-    .siren-message { display: none; }
-    .flyby.sirened {
-      inset: 0;
-      z-index: 21;
-      display: flex;
-      width: 100vw;
-      height: 100vh;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(235, 21, 68, .9);
-      animation: siren-flash .55s ease-in-out infinite alternate;
-      cursor: default;
-    }
-    .flyby.sirened img {
-      width: min(92vw, 75vh);
-      max-height: 76vh;
-      filter: drop-shadow(0 0 24px #fff) drop-shadow(0 0 38px #45eaff);
-      animation: siren-shake .12s linear infinite;
-    }
-    .flyby.sirened .flyby-tag { display: none; }
-    .flyby.sirened .siren-message {
-      display: block;
-      width: min(90vw, 720px);
-      margin: 0;
-      padding: 10px 14px;
-      border: 4px solid #fff;
-      border-radius: 18px;
-      color: var(--ink);
-      background: var(--yellow);
-      box-shadow: 5px 6px 0 var(--ink);
-      font-size: clamp(1.05rem, 4vw, 1.8rem);
-      font-weight: 1000;
-      line-height: 1.2;
-      text-align: center;
-      transform: rotate(-2deg);
-    }
-    @keyframes siren-flash { to { background-color: rgba(24, 49, 225, .92); } }
-    @keyframes siren-shake {
-      0%, 100% { transform: translate(-7px, 2px) rotate(-2deg); }
-      25% { transform: translate(7px, -2px) rotate(2deg); }
-      50% { transform: translate(-5px, -3px) rotate(-1deg); }
-      75% { transform: translate(6px, 3px) rotate(1deg); }
-    }
-    .flyby-brad { top: 43vh; animation-name: brad-flight; animation-duration: 19s; }
-    .flyby-dj { top: 68vh; animation-name: dj-flight; animation-duration: 23s; animation-delay: -11s; }
-    .flyby-coaster { top: 30vh; animation-name: coaster-flight; animation-duration: 27s; animation-delay: -17s; }
-    .flyby-paramedic { top: 81vh; animation-name: paramedic-flight; animation-duration: 25s; animation-delay: -5s; }
-    .flyby-amanda { top: 17vh; animation-name: amanda-flight; animation-duration: 31s; animation-delay: -22s; }
-    .flyby-scott { top: 56vh; animation-name: scott-flight; animation-duration: 29s; animation-delay: -8s; }
-    .flyby-shawn { top: 38vh; animation-name: shawn-flight; animation-duration: 33s; animation-delay: -19s; }
-    .flyby-jude { top: 76vh; animation-name: jude-flight; animation-duration: 28s; animation-delay: -13s; }
-    @keyframes brad-flight {
-      0% { transform: translate3d(-120%, 0, 0) rotate(-12deg); }
-      48% { transform: translate3d(49vw, 8vh, 0) rotate(12deg); }
-      100% { transform: translate3d(calc(100vw + 120%), -3vh, 0) rotate(-8deg); }
-    }
-    @keyframes dj-flight {
-      0% { transform: translate3d(calc(100vw + 120%), 0, 0) rotate(10deg); }
-      53% { transform: translate3d(27vw, -7vh, 0) rotate(-14deg); }
-      100% { transform: translate3d(-120%, 4vh, 0) rotate(8deg); }
-    }
-    @keyframes coaster-flight {
-      0% { transform: translate3d(-120%, 0, 0) rotate(9deg); }
-      45% { transform: translate3d(37vw, -9vh, 0) rotate(-12deg); }
-      100% { transform: translate3d(calc(100vw + 120%), 2vh, 0) rotate(14deg); }
-    }
-    @keyframes paramedic-flight {
-      0% { transform: translate3d(calc(100vw + 120%), 0, 0) rotate(-8deg); }
-      51% { transform: translate3d(42vw, 6vh, 0) rotate(11deg); }
-      100% { transform: translate3d(-120%, -2vh, 0) rotate(-12deg); }
-    }
-    @keyframes amanda-flight {
-      0% { transform: translate3d(-120%, 0, 0) rotate(8deg); }
-      48% { transform: translate3d(40vw, 7vh, 0) rotate(-10deg); }
-      100% { transform: translate3d(calc(100vw + 120%), -3vh, 0) rotate(9deg); }
-    }
-    @keyframes scott-flight {
-      0% { transform: translate3d(calc(100vw + 120%), 0, 0) rotate(-9deg); }
-      50% { transform: translate3d(33vw, -6vh, 0) rotate(13deg); }
-      100% { transform: translate3d(-120%, 3vh, 0) rotate(-8deg); }
-    }
-    @keyframes shawn-flight {
-      0% { transform: translate3d(-120%, 0, 0) rotate(-10deg); }
-      53% { transform: translate3d(47vw, 5vh, 0) rotate(8deg); }
-      100% { transform: translate3d(calc(100vw + 120%), -4vh, 0) rotate(-11deg); }
-    }
-    @keyframes jude-flight {
-      0% { transform: translate3d(calc(100vw + 120%), 0, 0) rotate(12deg); }
-      47% { transform: translate3d(36vw, -8vh, 0) rotate(-9deg); }
-      100% { transform: translate3d(-120%, 2vh, 0) rotate(11deg); }
-    }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-
-    .ticker {
-      overflow: hidden;
-      margin: 15px 0 0;
-      padding: 8px 0;
-      border-block: 2px dashed var(--blue);
-      color: var(--yellow);
-      font-weight: 900;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .ticker span { display: inline-block; padding-left: 100%; animation: ticker-scroll 24s linear infinite; }
-    @keyframes ticker-scroll { to { transform: translateX(-100%); } }
-
-    .nav-strip { position: relative; z-index: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
-    .nav-strip a { padding: 5px 10px; border: 2px solid #fff; border-radius: 999px; color: var(--yellow); background: #211a35; font-weight: 900; text-decoration: none; }
-    .nav-strip a:hover, .nav-strip a:focus-visible { color: var(--ink); background: var(--yellow); }
-    .section-anchor { scroll-margin-top: 24px; }
-
-    .top-note {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 900;
-      transform: rotate(-1deg);
-      flex-wrap: wrap;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .scribble {
-      display: inline-block;
-      padding: 5px 12px;
-      border: 3px dashed var(--ink);
-      border-radius: 50%;
-      background: var(--green);
-      color: var(--ink);
-    }
-
-    .hero {
-      position: relative;
-      z-index: 3;
-      margin: 20px 0 30px;
-      padding: clamp(24px, 6vw, 65px) 20px;
-      overflow: hidden;
-      text-align: center;
-      background: linear-gradient(135deg, #fff65c, #ff78c5 52%, #70edff);
-      border: 5px solid #fff;
-      border-radius: 34px 18px 38px 20px;
-      box-shadow: 9px 10px 0 #873fff, 0 0 38px #ff42c9aa;
-      transform: rotate(.5deg);
-    }
-
-    .hero::after {
-      content: "✦";
-      position: absolute;
-      top: 8px;
-      right: 18px;
-      color: #ff8b00;
-      font-size: 50px;
-      transform: rotate(18deg);
-    }
-
-    h1 {
-      max-width: 800px;
-      margin: 0 auto 10px;
-      font-size: clamp(2.6rem, 10vw, 6.4rem);
-      line-height: .96;
-      letter-spacing: -3px;
-      color: #fff;
-      -webkit-text-stroke: 2px var(--ink);
-      text-shadow: 3px 4px 0 #ff38a8, 6px 7px 0 #3930a7;
-      transform: rotate(-1deg);
-    }
-
-    .hero p { margin: 20px 0 0; font-size: clamp(1.1rem, 3vw, 1.5rem); font-weight: 900; }
-    .hero .date { display: inline-block; padding: 6px 17px; color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); border-radius: 20px; transform: rotate(2deg); }
-    .hero > p:last-child { color: var(--ink); }
-    .doodle { position: absolute; font-size: clamp(2rem, 7vw, 4.5rem); }
-    .doodle.left { left: 3%; bottom: 8%; transform: rotate(-18deg); }
-    .doodle.right { right: 5%; bottom: 12%; transform: rotate(15deg); }
-
-    .button {
-      display: inline-block;
-      padding: 10px 16px;
-      border: 3px solid var(--ink);
-      border-radius: 16px 21px 13px 22px;
-      color: var(--ink);
-      background: var(--yellow);
-      box-shadow: 4px 5px 0 var(--ink);
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform .12s, box-shadow .12s;
-    }
-
-    .button:hover { transform: translate(2px, 2px) rotate(-2deg); box-shadow: 2px 3px 0 var(--ink); }
-    .button:active { transform: translate(4px, 5px); box-shadow: none; }
-    .button:focus-visible, .close:focus-visible { outline: 4px solid #185eff; outline-offset: 3px; }
-
-    .toolbar { position: relative; z-index: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: -4px 0 26px; }
-    .toolbar .button:nth-child(2) { background: var(--blue); }
-
-    .control-booth { position: relative; z-index: 3; margin: 0 auto 24px; padding: 16px; border: 3px dashed var(--blue); border-radius: 22px; background: #211a35; box-shadow: 0 0 22px #36d9ff55; text-align: center; }
-    .control-booth h2 { margin: 0 0 4px; color: var(--yellow); }
-    .control-booth p { margin: 5px 0 12px; }
-    .control-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-    .control-row .button:nth-child(2) { background: var(--pink); }
-    .control-row .button:nth-child(3) { background: var(--green); }
-    .control-status { min-height: 1.5em; margin: 10px 0 0; color: var(--blue); font-weight: 900; }
-
-    .sound-deck { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .sound-deck .button { min-height: 60px; background: var(--yellow); }
-    .chaos-panel { margin-top: 24px; }
-    .chaos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
-    .chaos-button { min-height: 84px; background: var(--yellow); }
-    .chaos-button:nth-child(3n + 2) { background: var(--blue); }
-    .chaos-button:nth-child(3n) { background: var(--pink); }
-    .chaos-button small { display: block; margin-top: 3px; font-size: .78rem; font-weight: 700; line-height: 1.2; }
-    .chaos-meter-label { display: flex; justify-content: space-between; gap: 10px; font-weight: 900; }
-    .chaos-meter { display: block; width: 100%; height: 22px; accent-color: #ff38a8; }
-    .chaos-output { min-height: 3em; margin: 10px 0; color: var(--ink); font-size: 1.15rem; font-weight: 1000; text-align: center; }
-    body.party-jiggle .hero, body.party-jiggle .card, body.party-jiggle .ticket { animation: party-wiggle .18s ease-in-out infinite alternate; }
-    @keyframes party-wiggle { to { transform: rotate(2deg) scale(1.015); } }
-
-    .crew-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
-    .person { display: flex; min-height: 250px; align-items: end; gap: 8px; overflow: hidden; }
-    .person img { display: block; width: min(47%, 210px); max-height: 275px; object-fit: contain; object-position: bottom; align-self: end; filter: drop-shadow(4px 5px 0 #ffc72f); }
-    .person-copy { align-self: center; padding-bottom: 12px; }
-    .person-copy h3 { font-size: 1.65rem; }
-    .person-copy .badge { display: inline-block; padding: 2px 9px; border: 2px solid var(--ink); border-radius: 30px; background: var(--yellow); font-weight: 900; transform: rotate(-3deg); }
-
-    .game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .game-card { text-align: center; }
-    .game-card p { min-height: 48px; }
-    .game-output { min-height: 2.5em; margin: 10px 0 0; font-size: 1.08rem; font-weight: 900; }
-    .bingo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 0; list-style: none; text-align: left; }
-    .bingo-list li { padding: 6px; border: 2px dashed var(--ink); border-radius: 10px; background: #fff; }
-    .bingo-list li::before { content: "☐ "; font-weight: 900; }
-    .bingo-list li.checked { background: var(--green); text-decoration: line-through; }
-
-    .fake-notice { display: flex; align-items: center; gap: 12px; margin: 15px 0; padding: 12px 16px; border: 3px solid var(--ink); border-radius: 16px; color: var(--ink); background: var(--yellow); font-weight: 900; }
-    .fake-notice strong { font-size: 1.3rem; }
-
-    .jump-scare {
-      position: fixed;
-      z-index: 30;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: #130b22ed;
-      animation: scare-enter .22s ease-out both;
-    }
-    .jump-scare[hidden] { display: none; }
-    .scare-card { position: relative; width: min(680px, 100%); padding: 18px; border: 5px solid white; border-radius: 28px; color: var(--ink); background: var(--yellow); box-shadow: 0 0 0 9px var(--pink), 0 0 55px #ff39c5; text-align: center; animation: scare-wobble .24s ease-in-out 4 alternate; }
-    .scare-card img { display: block; width: min(60vw, 280px); height: min(42vh, 300px); margin: 0 auto; object-fit: contain; filter: drop-shadow(0 0 14px white); }
-    .scare-card h2 { margin: 4px 0; font-size: clamp(1.7rem, 7vw, 3rem); }
-    .scare-card p { margin: 4px 0 12px; font-size: 1.05rem; font-weight: 900; }
-    .scare-close { position: absolute; top: 9px; right: 9px; }
-    @keyframes scare-enter { from { opacity: 0; transform: scale(.6) rotate(-5deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
-    @keyframes scare-wobble { from { transform: rotate(-2deg) scale(.99); } to { transform: rotate(2deg) scale(1.01); } }
-
-    .arcade-invite {
-      position: fixed;
-      z-index: 60;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      overflow-y: auto;
-      padding: 16px;
-      background: #120d24ed;
-    }
-    .arcade-invite[hidden] { display: none; }
-    .arcade-dialog { width: min(820px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: clamp(16px, 4vw, 28px); border: 5px solid white; border-radius: 28px 18px 34px 20px; color: var(--ink); background: linear-gradient(145deg, #fff76b, #ff9acf 52%, #70eaff); box-shadow: 0 0 0 8px #8b35ff, 0 0 44px #49eaff; text-align: center; }
-    .arcade-dialog h2 { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.05; text-shadow: 2px 3px 0 white; }
-    .arcade-dialog > p { margin: 8px 0 14px; font-weight: 900; }
-    .arcade-cast { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: 8px 0 14px; }
-    .arcade-cast img { width: 100%; height: 64px; object-fit: contain; filter: drop-shadow(2px 3px 0 white); }
-    .arcade-game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .arcade-game { display: grid; align-content: center; min-height: 95px; padding: 12px; border: 3px solid var(--ink); border-radius: 15px 20px 13px 22px; color: var(--ink); background: white; box-shadow: 3px 4px 0 var(--ink); text-decoration: none; }
-    .arcade-game:hover, .arcade-game:focus-visible { background: var(--green); transform: translate(2px, 2px) rotate(-1deg); }
-    .arcade-game strong { font-size: 1.08rem; }
-    .arcade-game span { margin-top: 3px; font-size: .9rem; }
-    .arcade-stay { margin-top: 16px; background: var(--yellow); }
-
-    .ticket {
-      position: relative;
-      z-index: 3;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 12px;
-      max-width: 680px;
-      margin: 0 auto 35px;
-      padding: 15px 20px;
-      border: 4px dashed var(--ink);
-      border-radius: 20px;
-      background: var(--pink);
-      color: var(--ink);
-      transform: rotate(-1deg);
-    }
-
-    .ticket strong { display: block; font-size: clamp(1.4rem, 5vw, 2rem); }
-    .ticket p { margin: 0; }
-    .ticket .button { background: white; }
-
-    .section-title {
-      position: relative;
-      z-index: 3;
-      display: table;
-      margin: 25px auto 16px;
-      padding: 4px 20px;
-      color: var(--ink);
-      font-size: clamp(1.7rem, 6vw, 2.4rem);
-      background: var(--yellow);
-      border: 3px solid var(--ink);
-      border-radius: 50% 40% 45% 35%;
-      transform: rotate(1deg);
-    }
-
-    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-
-    .card {
-      position: relative;
-      z-index: 3;
-      min-width: 0;
-      padding: 20px;
-      color: var(--ink);
-      border: 4px solid var(--ink);
-      border-radius: 24px 18px 25px 13px;
-      background: var(--paper);
-      box-shadow: 5px 6px 0 var(--ink);
-    }
-
-    .card:nth-child(2) { background: #d7faff; transform: rotate(1deg); }
-    .card:nth-child(3) { background: #eaffce; transform: rotate(-.7deg); }
-    .card:nth-child(4) { background: #ffe0f0; transform: rotate(.7deg); }
-    .card h3 { margin: 0 0 6px; font-size: 1.5rem; }
-    .card p { margin: 5px 0; }
-    .card .big-emoji { font-size: 2rem; }
-
-    .countdown {
-      position: relative;
-      z-index: 3;
-      max-width: 680px;
-      margin: 25px auto;
-      padding: 16px;
-      text-align: center;
-      background: #c9ffb6;
-      border: 4px dotted var(--ink);
-      border-radius: 28px;
-      color: var(--ink);
-    }
-    .countdown strong { display: block; font-size: clamp(1.6rem, 6vw, 2.5rem); }
-
-    footer { padding: 35px 10px 20px; text-align: center; font-weight: 900; }
-    footer span { display: inline-block; transform: rotate(-2deg); }
-
-    .popup {
-      position: fixed;
-      z-index: 5;
-      top: 50%;
-      left: 50%;
-      width: min(370px, calc(100vw - 28px));
-      padding: 22px;
-      border: 5px solid var(--ink);
-      border-radius: 25px 18px 28px 15px;
-      background: #fff;
-      color: var(--ink);
-      box-shadow: 9px 10px 0 var(--blue);
-      transform: translate(-50%, -50%) rotate(-2deg);
-    }
-
-    .popup[hidden] { display: none; }
-    .popup h2 { margin: 0 35px 6px 0; font-size: 1.6rem; }
-    .popup p { margin: 4px 0 15px; }
-    .close {
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      width: 36px;
-      height: 36px;
-      border: 3px solid var(--ink);
-      border-radius: 50%;
-      background: var(--pink);
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .popup .button { background: var(--green); }
-    #popupMessage { min-height: 1.5em; margin-bottom: 0; font-size: .9rem; font-weight: 900; }
-    .confetti { position: fixed; z-index: 9; top: -25px; pointer-events: none; animation: fall 1.8s ease-in forwards; }
-    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
-    body.party-panic .flyby { animation-duration: 5s; }
-
     @media (max-width: 620px) {
-      .page { padding: 12px; }
-      .top-note { font-size: .9rem; }
-      .hero { margin-top: 14px; padding: 44px 12px 48px; }
-      h1 { letter-spacing: -1.5px; }
-      .doodle.left { left: 1%; }
-      .doodle.right { right: 2%; }
-      .info-grid, .crew-grid, .game-grid { grid-template-columns: 1fr; }
-      .person { min-height: 220px; }
-      .person img { width: min(43%, 190px); max-height: 250px; }
-      .ticket { grid-template-columns: 1fr; text-align: center; }
-      .ticket .button { justify-self: center; }
-      .game-card p { min-height: 0; }
-      .sound-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .chaos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .chaos-button { min-height: 94px; padding: 8px; font-size: .9rem; }
-      .nav-strip { gap: 6px; }
-      .nav-strip a { font-size: .86rem; }
-      .arcade-game-grid { grid-template-columns: 1fr; gap: 8px; }
-      .arcade-game { min-height: 76px; }
-      .arcade-cast img { height: 46px; }
+      .site-shell { width: min(100% - 28px, 1120px); }
+      .header-inner { min-height: 68px; flex-wrap: wrap; padding: 10px 0; }
+      .main-nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; padding: 3px 0 5px; }
+      .main-nav a { font-size: .78rem; }
+      .wallet { min-height: 37px; font-size: .78rem; }
+      .wallet img { width: 24px; height: 24px; }
+      .hero { padding-top: 48px; }
+      .section { padding: 40px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .souvenir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flower-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .garden-bed { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .game-feature { grid-template-columns: 1fr; }
+      .game-feature .home-button { justify-self: start; }
+      .footer-inner { flex-direction: column; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .flyby, .ticker span { animation: none !important; }
-      .flyby-brad { transform: translateX(0); }
-      .flyby-dj { transform: translateX(calc(100vw - 100%)); }
-      .flyby:not(.sirened) { visibility: hidden; pointer-events: none; }
-      .flyby.sirened { animation: none !important; }
-      .flyby.sirened img { animation: none !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .planted-flower { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="light-show" aria-hidden="true"></div>
-  <div class="disco-trim" aria-hidden="true"></div>
-  <div class="flyby flyby-brad" role="button" tabindex="0" aria-label="Trigger Brad's siren incident">
-    <img src="bouncer.png" alt="">
-    <span class="flyby-tag">BRAD IS IN PURSUIT</span>
-    <span class="siren-message">UNAUTHORISED DANCING DETECTED. HAND OVER THE SAUSAGE ROLLS.</span>
-  </div>
-  <div class="flyby flyby-dj" role="button" tabindex="0" aria-label="Trigger Ben's siren incident">
-    <img src="dj.png" alt="">
-    <span class="flyby-tag">BEN HAS LOST THE BEAT</span>
-    <span class="siren-message">BEN HAS LOST THE BEAT. IT WAS LAST SEEN NEAR THE SAUSAGE ROLLS.</span>
-  </div>
-  <div class="flyby flyby-coaster" role="button" tabindex="0" aria-label="Trigger Sam Sheppard's rollercoaster incident">
-    <img src="coaster.png" alt="">
-    <span class="flyby-tag">SAM SHEPPARD HAS LEFT THE GROUND</span>
-    <span class="siren-message">SAM SHEPPARD HAS ENTERED ORBIT. PLEASE KEEP ARMS INSIDE THE WEBSITE.</span>
-  </div>
-  <div class="flyby flyby-paramedic" role="button" tabindex="0" aria-label="Trigger Short Hair's ambulance incident">
-    <img src="paramedic.png" alt="">
-    <span class="flyby-tag">SHORT HAIR: RESPONDING TO VIBES</span>
-    <span class="siren-message">SHORT HAIR HAS ARRIVED. THE PATIENT IS THE AUX CORD.</span>
-  </div>
-  <div class="flyby flyby-amanda" role="button" tabindex="0" aria-label="Trigger Amanda's theme park incident">
-    <img src="amanda.png" alt="">
-    <span class="flyby-tag">AMANDA HAS INSPECTED THE VIBES</span>
-    <span class="siren-message">THE OWNER OF BLACKPOOL PLEASURE BEACH HAS ARRIVED. THIS KITCHEN RIDE HAS NO HEIGHT RESTRICTION.</span>
-  </div>
-  <div class="flyby flyby-scott" role="button" tabindex="0" aria-label="Trigger Scott's vlogger incident">
-    <img src="scott.png" alt="">
-    <span class="flyby-tag">SCOTT IS FILMING THE QUEUE</span>
-    <span class="siren-message">SCOTT HAS STARTED A THEME PARK VLOG. THE SAUSAGE ROLLS ARE NOW A FEATURED ATTRACTION.</span>
-  </div>
-  <div class="flyby flyby-shawn" role="button" tabindex="0" aria-label="Trigger Shawn's vlogger incident">
-    <img src="shawn.png" alt="">
-    <span class="flyby-tag">SHAWN HAS FOUND A THRILL RIDE</span>
-    <span class="siren-message">SHAWN IS REVIEWING THE WALK TO THE FRIDGE. ONE STAR: QUEUE WAS TOO SHORT.</span>
-  </div>
-  <div class="flyby flyby-jude" role="button" tabindex="0" aria-label="Trigger Coaster Jude's incident">
-    <img src="jude.png" alt="">
-    <span class="flyby-tag">COASTER JUDE HAS ENTERED THE CHAT</span>
-    <span class="siren-message">COASTER JUDE HAS GIVEN THE HALLWAY A THRILL-SEEKER RATING OF "PROMISING".</span>
-  </div>
-  <p class="sr-only" id="sirenStatus" aria-live="assertive"></p>
-  <main class="page">
-    <div class="top-note">
-      <span class="scribble">SAM'S HOUSE • POULTON • NO REFUNDS FOR VIBES</span>
-      <span aria-label="party">LOCAL MAN DECLARES PARTY 🎉</span>
-    </div>
-    <div class="ticker" aria-label="Party news">
-      <span>BREAKING: SAM HAS PUT THE BIG LIGHT OFF • BRAD IS CHECKING THE CRISPS • BEN HAS SAID "THIS NEXT ONE'S A BANGER" • MORE AT 12:01 AM •</span>
-    </div>
-    <nav class="nav-strip" aria-label="Party sections">
-      <a href="#intel">Party intel</a>
-      <a href="#crew">The crew</a>
-      <a href="fruit-machine.html">Character fruit machine</a>
-      <a href="party-platform.html">Chris Coin platform game</a>
-      <a href="#sound-desk">Sound desk</a>
-      <a href="#games">Highly dubious games</a>
-      <a href="#chaos">Chaos keypad</a>
-      <a href="#bingo">Bingo</a>
-      <a href="#nonsense">Nonsense machine</a>
-      <a href="flappy.html">🎮 FLAPPY POULTON</a>
-    </nav>
-
-    <header class="hero">
-      <span class="doodle left" aria-hidden="true">🪩</span>
-      <span class="doodle right" aria-hidden="true">🎉</span>
-      <h1>SAM'S<br>NEW YEAR'S<br>HOUSE PARTY</h1>
-      <p><span class="date">THURSDAY 31 DECEMBER 2026</span></p>
-      <p>A totally normal evening, according to nobody who has seen the group chat.</p>
-    </header>
-
-    <div class="toolbar">
-      <button class="button" id="lightsToggle" type="button" aria-pressed="true">✨ Disco lights: ON ✨</button>
-      <button class="button" id="confettiButton" type="button">🚨 PULL THE PARTY ALARM</button>
-      <button class="button" id="openArcade" type="button">🎮 Pick a game</button>
-    </div>
-
-    <section class="control-booth" aria-labelledby="boothTitle">
-      <h2 id="boothTitle">THE CONTROL ROOM (THE BUTTONS ARE MOSTLY LABELLED)</h2>
-      <p>Sound effects are on. Your browser may need one tap before the first sound. The website may unexpectedly inspect the crisp inventory.</p>
-      <div class="control-row">
-        <button class="button" id="soundToggle" type="button" aria-pressed="true">🔊 Sound effects: ON</button>
-        <button class="button" id="lightMode" type="button">💡 Lighting rig: Poulton disco</button>
-        <button class="button" id="surpriseToggle" type="button" aria-pressed="true">👀 Random nonsense: ON</button>
-        <button class="button" id="manualScare" type="button">😱 Inspect the suspicious cupboard</button>
+  <header class="site-header">
+    <div class="site-shell header-inner">
+      <a class="brand" href="#top" aria-label="Sam's New Year's Eve home">
+        <span class="brand-mark" aria-hidden="true">NY</span>
+        <span class="brand-copy"><strong>SAM'S NYE</strong><span>POULTON-LE-FYLDE · 2026</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#details">Party details</a>
+        <a href="#arcade">Arcade</a>
+        <a href="#shop">Character shop</a>
+        <a href="#garden">Martin's garden</a>
+      </nav>
+      <div class="wallet" aria-label="Chris Coin balance">
+        <img src="coin.png" alt="">
+        <span><strong data-coin-balance>0</strong> Chris Coins</span>
       </div>
-      <p class="control-status" id="audioStatus" aria-live="polite">Soundboard is on. Your browser may need one tap before the orchestra can begin.</p>
-    </section>
-
-    <section class="ticket" aria-label="Entry price">
-      <div>
-        <strong>ENTRY: £10</strong>
-        <p>Includes entry to the house. The red carpet has been repossessed.</p>
-      </div>
-      <button class="button" id="openPopup" type="button">I heard a rumour about free entry</button>
-    </section>
-
-    <div class="countdown" aria-live="polite">
-      <span>TIME UNTIL THE YEAR CHANGES AND WE PRETEND WE'RE DIFFERENT PEOPLE:</span>
-      <strong id="countdown">Loading the extremely official clock…</strong>
     </div>
+  </header>
 
-    <h2 class="section-title section-anchor" id="intel">THE IMPORTANT STUFF</h2>
-    <section class="info-grid section-anchor" aria-label="Party information">
-      <article class="card">
-        <span class="big-emoji" aria-hidden="true">📍</span>
-        <h3>Where am I going?</h3>
-        <p>Sam's house in Poulton-le-Fylde.</p>
-        <p>Ask Sam for the exact address. The website has been denied security clearance.</p>
-      </article>
-      <article class="card">
-        <span class="big-emoji" aria-hidden="true">💸</span>
-        <h3>How much?</h3>
-        <p><strong>£10 entry.</strong> Please sort payment with Sam.</p>
-        <p>The suspicious button is not legally binding. Neither is Ben's promise to play your request.</p>
-      </article>
-      <article class="card">
-        <span class="big-emoji" aria-hidden="true">🕺</span>
-        <h3>Dress code</h3>
-        <p>Wear clothes. Brad has specifically asked for clothes. Beyond that, the committee has collapsed.</p>
-      </article>
-      <article class="card">
-        <span class="big-emoji" aria-hidden="true">🕛</span>
-        <h3>Midnight business</h3>
-        <p>We count down from a number nobody agrees on, scream "HAPPY NEW YEAR", then look for a drink.</p>
-      </article>
-    </section>
-
-    <h2 class="section-title section-anchor" id="crew">THE CREW (NONE OF THEM READ THE BRIEF)</h2>
-    <section class="crew-grid section-anchor" aria-label="Party crew">
-      <article class="card person">
-        <img src="bouncer.png" alt="Brad in his security uniform">
-        <div class="person-copy">
-          <span class="badge">DOOR SECURITY</span>
-          <h3>Brad the Bouncer</h3>
-          <p>In charge of the door and, by extension, the entire justice system. Wanted: one sausage roll. Alive.</p>
+  <main id="top">
+    <section class="hero site-shell" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">New Year's Eve · 31 December 2026</span>
+          <h1 id="heroTitle">One house.<br>One new year.<br><span>Several concerns.</span></h1>
+          <p class="hero-copy">Sam is hosting in Poulton-le-Fylde. Brad is on the door, Ben is on the decks, and the snack table has not yet been given legal representation.</p>
+          <div class="hero-actions">
+            <a class="home-button" href="#details">View party briefing</a>
+            <a class="home-button quiet" href="#arcade">Enter the arcade</a>
+          </div>
         </div>
-      </article>
-      <article class="card person">
-        <img src="dj.png" alt="Ben Innes DJing at his decks">
-        <div class="person-copy">
-          <span class="badge">NOISE DEPARTMENT</span>
-          <h3>Ben Innes</h3>
-          <p>On the decks. Taking requests, then playing something completely different with enormous confidence.</p>
-        </div>
-      </article>
-      <article class="card person">
-        <img src="coaster.png" alt="Sam Sheppard riding a rollercoaster">
-        <div class="person-copy">
-          <span class="badge">GRAVITY CONSULTANT</span>
-          <h3>Sam Sheppard</h3>
-          <p>Has ridden a rollercoaster and now believes he can advise on all transport, including the walk to the kitchen.</p>
-        </div>
-      </article>
-      <article class="card person">
-        <img src="paramedic.png" alt="Short Hair riding an ambulance">
-        <div class="person-copy">
-          <span class="badge">VIBE PARAMEDIC</span>
-          <h3>Short Hair</h3>
-          <p>Arriving in an ambulance. No emergency; the vehicle simply has excellent party parking privileges.</p>
-        </div>
-      </article>
-      <article class="card person">
-        <img src="amanda.png" alt="Amanda, owner of Blackpool Pleasure Beach">
-        <div class="person-copy">
-          <span class="badge">PLEASURE BEACH BOSS</span>
-          <h3>Amanda</h3>
-          <p>Owner of Blackpool Pleasure Beach. The kitchen has been inspected and given a provisional ride rating of "snack".</p>
-        </div>
-      </article>
-      <article class="card person">
-        <img src="scott.png" alt="Scott, a theme park vlogger">
-        <div class="person-copy">
-          <span class="badge">QUEUE CONTENT</span>
-          <h3>Scott</h3>
-          <p>Theme park vlogger. Has already filmed the queue for the bathroom in cinematic wide-angle.</p>
-        </div>
-      </article>
-      <article class="card person">
-        <img src="shawn.png" alt="Shawn, a theme park vlogger">
-        <div class="person-copy">
-          <span class="badge">THRILL REVIEWER</span>
-          <h3>Shawn</h3>
-          <p>Theme park vlogger. Reviewing the walk to the fridge: "surprisingly intense, poor theming, excellent cheese".</p>
-        </div>
-      </article>
-      <article class="card person">
-        <img src="jude.png" alt="Coaster Jude, a theme park fan">
-        <div class="person-copy">
-          <span class="badge">COASTER JUDE</span>
-          <h3>Jude</h3>
-          <p>Theme park fan known as Coaster Jude. Can identify a coaster from three counties away and a snack from the next room.</p>
-        </div>
-      </article>
-    </section>
-
-    <h2 class="section-title section-anchor" id="sound-desk">BEN'S SOUND DESK OF QUESTIONABLE BUTTONS</h2>
-    <section class="card section-anchor" aria-label="Sound effects">
-      <p>Four buttons. No actual songs. Ben has exclusive rights to the aux cord and is not returning calls.</p>
-      <div class="sound-deck">
-        <button class="button sound-button" data-sound="airhorn" type="button">📢 Tiny airhorn</button>
-        <button class="button sound-button" data-sound="scratch" type="button">💿 DJ scratch</button>
-        <button class="button sound-button" data-sound="drums" type="button">🥁 Suspicious drumroll</button>
-        <button class="button sound-button" data-sound="triumph" type="button">🏆 Victory fanfare-ish</button>
+        <aside class="countdown-card" aria-label="Countdown to New Year">
+          <span class="countdown-kicker">The official-ish countdown</span>
+          <h2 id="countdownHeading">Until the year changes</h2>
+          <p>Midnight, local time. No confetti cannon has been authorized.</p>
+          <div class="countdown-grid" id="countdown" role="timer" aria-label="Time remaining">
+            <div class="time-unit"><strong id="days">--</strong><span>Days</span></div>
+            <div class="time-unit"><strong id="hours">--</strong><span>Hours</span></div>
+            <div class="time-unit"><strong id="minutes">--</strong><span>Minutes</span></div>
+            <div class="time-unit"><strong id="seconds">--</strong><span>Seconds</span></div>
+          </div>
+          <div class="countdown-foot">Chris Coin exchange rates are not valid for party entry.</div>
+        </aside>
       </div>
-      <p class="control-status" id="soundResult" aria-live="polite"></p>
     </section>
 
-    <h2 class="section-title section-anchor" id="games">HIGHLY DUBIOUS GAMES</h2>
-    <section class="game-grid section-anchor">
-      <article class="card game-card">
-        <h3>📡 The Sam Situation Forecast</h3>
-        <p>Forecasts made by a machine with no qualifications and one working button.</p>
-        <button class="button" id="fortuneButton" type="button">Consult the council</button>
-        <div class="game-output" id="fortuneOutput" aria-live="polite"></div>
-      </article>
-      <article class="card game-card">
-        <h3>📣 Submit a DJ request</h3>
-        <p>Ben's response has been pre-approved by Ben. It may not relate to your request.</p>
-        <button class="button" id="drumButton" type="button">Ask Ben for a song</button>
-        <div class="game-output" id="drumOutput" aria-live="polite"></div>
-      </article>
-      <article class="card game-card">
-        <h3>🕺 Dance move generator</h3>
-        <p>For when your body says "no" but the chorus says "administrative pigeon".</p>
-        <button class="button" id="danceButton" type="button">Issue me a move</button>
-        <div class="game-output" id="danceOutput" aria-live="polite"></div>
-      </article>
-      <article class="card game-card">
-        <h3>🧾 Emergency excuse printer</h3>
-        <p>Generate a sophisticated reason for disappearing near the snacks.</p>
-        <button class="button" id="excuseButton" type="button">Print my excuse</button>
-        <div class="game-output" id="excuseOutput" aria-live="polite"></div>
-      </article>
-      <article class="card game-card">
-        <h3>🧪 Party status machine</h3>
-        <p>Measures the current situation in highly inaccurate units.</p>
-        <button class="button" id="statusButton" type="button">Run diagnostics</button>
-        <div class="game-output" id="statusOutput" aria-live="polite"></div>
-      </article>
-      <article class="card game-card">
-        <h3>🍕 Snack confidence meter</h3>
-        <p>How likely are you to say "I'll just have one" then guard the plate?</p>
-        <button class="button" id="snackButton" type="button">Measure my snack energy</button>
-        <div class="game-output" id="snackOutput" aria-live="polite"></div>
-      </article>
+    <section class="section" id="details">
+      <div class="site-shell">
+        <div class="section-heading">
+          <h2>The party briefing</h2>
+          <p>Everything you need to know, minus the address that Sam has sensibly kept off the internet.</p>
+        </div>
+        <div class="details-grid">
+          <article class="detail-card">
+            <span class="detail-icon" aria-hidden="true">◷</span>
+            <h3>When</h3>
+            <p>New Year's Eve, 31 December 2026. Countdown concludes at midnight, as time tends to do.</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-icon" aria-hidden="true">⌖</span>
+            <h3>Where</h3>
+            <p>Sam's house in Poulton-le-Fylde. Ask Sam for the exact address; the website failed its security check.</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-icon" aria-hidden="true">£</span>
+            <h3>Entry</h3>
+            <p><strong>£10.</strong> Please arrange payment with Sam. Chris Coins are arcade-only and legally imaginary.</p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-icon" aria-hidden="true">♫</span>
+            <h3>Personnel</h3>
+            <p>Brad is the bouncer. Ben Innes is the DJ. Both have been given more authority than is wise.</p>
+          </article>
+        </div>
+        <p class="details-note">No public address, surprise pop-ups, autoplay audio or unlicensed party forecasts. Just the useful information and the occasional questionable sentence.</p>
+      </div>
     </section>
 
-    <h2 class="section-title section-anchor" id="chaos">THE 31-BUTTON CHAOS KEYPAD</h2>
-    <section class="card chaos-panel section-anchor" aria-label="Thirty-one ridiculous party controls">
-      <p>Thirty-one entirely unnecessary controls. Every single one has been approved by a committee of one confused crisp.</p>
-      <div class="chaos-meter-label"><span>PARTY VIBE PRESSURE</span><span id="chaosMeterValue">0%</span></div>
-      <progress class="chaos-meter" id="chaosMeter" max="100" value="0" aria-label="Party vibe pressure">0%</progress>
-      <div class="chaos-grid" id="chaosGrid"></div>
-      <p class="chaos-output" id="chaosOutput" aria-live="polite">The keypad is warm. It may be thinking about snacks.</p>
-      <button class="button" id="chaosReset" type="button">🧯 Reset the vibe pressure</button>
+    <section class="section" id="shop">
+      <div class="site-shell">
+        <div class="section-heading">
+          <h2>Chris Coin account</h2>
+          <p>Play the games to earn Chris Coins, then use them to unlock characters, collect souvenirs, grow Martin's garden or buy a highly dubious prophecy.</p>
+        </div>
+        <div class="economy-layout">
+          <article class="wallet-card">
+            <div>
+              <h3>Your arcade wallet</h3>
+              <div class="wallet-total">
+                <img src="coin.png" alt="">
+                <div><strong data-coin-balance>0</strong><span>Chris Coins · saved in this browser</span></div>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Characters unlocked" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><span id="collectionProgress"></span></div>
+              <div class="progress-label"><span>Roster unlocked</span><strong id="collectionCount">1 / 8</strong></div>
+            </div>
+            <div>
+              <button class="home-button daily-bonus" id="dailyBonus" type="button">Claim today's +3 coin drop</button>
+              <p class="economy-status" data-economy-status aria-live="polite"></p>
+            </div>
+          </article>
+          <article class="shop-card">
+            <h3>Character unlock desk</h3>
+            <p>Unlocks persist in your browser and follow you to every game. This is the only payroll system Brad has approved.</p>
+            <div class="shop-grid" id="characterShop" aria-label="Character shop"></div>
+          </article>
+        </div>
+        <section class="section" id="arcade">
+          <div class="section-heading">
+            <h2>Choose your arcade cabinet</h2>
+            <p>Play these games to earn Chris Coins. Spend them on characters, souvenirs, flowers, or increasingly unreliable prophecies.</p>
+          </div>
+          <div class="game-tabs" id="gameTabs" aria-label="Select a game">
+            <button class="game-tab" type="button" data-game="flappy" aria-pressed="true">Flappy Poulton</button>
+            <button class="game-tab" type="button" data-game="fruit" aria-pressed="false">Fruit Machine</button>
+            <button class="game-tab" type="button" data-game="race" aria-pressed="false">Poulton Grand Prix</button>
+            <button class="game-tab" type="button" data-game="whack" aria-pressed="false">Whack-a-Mole</button>
+            <button class="game-tab" type="button" data-game="platform" aria-pressed="false">Chris Coin Chaos</button>
+          </div>
+          <article class="game-feature" aria-live="polite">
+            <div>
+              <span class="game-icon" id="gameIcon" aria-hidden="true">🐦</span>
+              <h3 id="gameTitle">Flappy Poulton</h3>
+              <p id="gameDescription">Tap or press Space to flap your chosen character through some deeply unnecessary pipes.</p>
+              <div class="game-meta">
+                <span id="gameControls">Touch · Space</span>
+                <span id="gameReward">Earn 1 Chris Coin per pipe</span>
+              </div>
+            </div>
+            <a class="home-button" id="playGame" href="flappy.html">Play this game</a>
+          </article>
+        </section>
+        <div class="side-hustles">
+          <article class="curio-card">
+            <h3>The Chris Coin Curio Cabinet</h3>
+            <p>Collect six completely digital party souvenirs. They persist in this browser and have no resale value, emotional or otherwise.</p>
+            <div class="curio-progress" id="souvenirCount">0 / 6 curios collected</div>
+            <div class="souvenir-grid" id="souvenirShop" aria-label="Digital souvenir shop"></div>
+          </article>
+          <article class="fortune-card">
+            <span class="fortune-price">10 Chris Coins · no refunds · no accuracy guarantee</span>
+            <h3>The Bad Omen Vending Machine</h3>
+            <p>Feed it coins. Receive one deeply unnecessary prediction about the party. The machine is not a licensed psychic; it once predicted a sandwich.</p>
+            <button class="home-button" id="fortuneButton" type="button">Need 10 coins for a prophecy</button>
+            <p class="fortune-result" id="fortuneResult" aria-live="polite">A damp note is visible behind the glass. It appears to say "soon".</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <h2 class="section-title section-anchor" id="bingo">NEW YEAR'S EVE BINGO: POULTON EDITION</h2>
-    <section class="card section-anchor" aria-label="Party bingo">
-      <p>Tap squares when you witness a scientifically predictable event.</p>
-      <ul class="bingo-list" id="bingoList">
-        <li>Someone says "what time is it?"</li>
-        <li>Ben says "this one's a classic"</li>
-        <li>A crisp becomes floor-shaped</li>
-        <li>Brad checks an imaginary clipboard</li>
-        <li>Someone starts a story at the middle</li>
-        <li>The big light is switched on by mistake</li>
-      </ul>
-      <button class="button" id="bingoReset" type="button">Reset the evidence</button>
+    <section class="section" id="garden" aria-labelledby="gardenTitle">
+      <div class="site-shell">
+        <div class="section-heading">
+          <h2 id="gardenTitle">Martin's Farmer Garden</h2>
+          <p>Martin has been put in charge of the soil. Use Chris Coins to buy flowers and help him build the most aggressively supervised garden in Poulton.</p>
+        </div>
+        <div class="garden-scene">
+          <figure class="garden-farmer">
+            <span class="garden-badge">HEAD GARDENER: MARTIN</span>
+            <img src="farmer.png" alt="Martin dressed as a farmer, holding a pitchfork">
+            <figcaption>Martin says the flowers are "guests". Do not ask him about the garden's mortgage.</figcaption>
+          </figure>
+          <article class="garden-plot-card">
+            <div class="garden-stats">
+              <h3>The plot</h3>
+              <strong id="gardenCount">0 flowers planted</strong>
+            </div>
+            <div class="garden-bed" id="gardenBed" role="img" aria-label="Martin's flower garden is empty">
+              <span class="empty-plot" id="gardenEmpty">Fresh soil. Big dreams. One man holding a pitchfork and waiting for you to do the gardening.</span>
+            </div>
+            <p class="garden-note" id="gardenNote">Every flower stays planted in this browser. Martin has promised not to eat them.</p>
+          </article>
+        </div>
+        <article class="flower-shop">
+          <h3>Buy blooms for Martin</h3>
+          <p>Each purchase plants another flower. Duplicate flowers are allowed; Martin calls this "crop planning".</p>
+          <div class="flower-shop-grid" id="flowerShop" aria-label="Flower shop"></div>
+        </article>
+      </div>
     </section>
 
-    <h2 class="section-title section-anchor" id="nonsense">THE RANDOM NONSENSE DEPARTMENT</h2>
-    <section class="card section-anchor">
-      <div class="fake-notice"><strong>⚠️</strong><span>NOTICE: This party may contain flying colleagues, unlicensed forecasts, and one suspiciously confident cheese board.</span></div>
-      <p id="nonsenseText">The committee is currently investigating why the fridge is humming the countdown.</p>
-      <button class="button" id="nonsenseButton" type="button">Generate unrelated announcement</button>
-    </section>
-
-    <footer><span>Organised by Sam. Supervised by Brad. Soundtracked by Ben. Insured by absolutely nobody.</span></footer>
   </main>
 
-  <section class="jump-scare" id="jumpScare" role="dialog" aria-modal="true" aria-labelledby="scareTitle" hidden>
-    <div class="scare-card">
-      <button class="close scare-close" id="closeScare" type="button" aria-label="Dismiss surprise">✕</button>
-      <img id="scareImage" src="coaster.png" alt="">
-      <h2 id="scareTitle">THE SNACK AUDITORS HAVE ARRIVED</h2>
-      <p id="scareText">Please remain calm and declare all crisps.</p>
-      <button class="button" id="dismissScare" type="button">I ACCEPT THE CONSEQUENCES</button>
+  <footer class="footer">
+    <div class="site-shell footer-inner">
+      <span>Organised by Sam · Poulton-le-Fylde · 31 December 2026</span>
+      <span>Designed to look professional. Governed by Brad's clipboard.</span>
     </div>
-  </section>
+  </footer>
 
-  <section class="arcade-invite" id="arcadeInvite" role="dialog" aria-modal="true" aria-labelledby="arcadeTitle" hidden>
-    <div class="arcade-dialog">
-      <h2 id="arcadeTitle">THE POULTON GAME EMERGENCY</h2>
-      <p>New visitor detected. Pick a game or stay on the party website. All eight alleged adults are present and unsupervised.</p>
-      <div class="arcade-cast" aria-label="The eight people in the games">
-        <img src="bouncer.png" alt="Brad">
-        <img src="dj.png" alt="Ben Innes">
-        <img src="coaster.png" alt="Sam Sheppard">
-        <img src="paramedic.png" alt="Short Hair">
-        <img src="amanda.png" alt="Amanda">
-        <img src="scott.png" alt="Scott">
-        <img src="shawn.png" alt="Shawn">
-        <img src="jude.png" alt="Coaster Jude">
-      </div>
-      <div class="arcade-game-grid" aria-label="Choose a game">
-        <a class="arcade-game" href="flappy.html"><strong>🐦 Flappy Poulton</strong><span>Flap through the pipes. Try not to become a report.</span></a>
-        <a class="arcade-game" href="fruit-machine.html"><strong>🎰 Character Fruit Machine</strong><span>Spin three people. Match three. Summon a wall of them.</span></a>
-        <a class="arcade-game" href="poulton-race.html"><strong>🏎️ Poulton Grand Prix</strong><span>Dodge cones as the speed keeps rising. One crash ends the run.</span></a>
-        <a class="arcade-game" href="party-whack-a-mole.html"><strong>🕳️ Whack-a-Mole</strong><span>Tap the person who pops up. Get 10 hits before time runs out.</span></a>
-        <a class="arcade-game" href="party-platform.html"><strong>🪙 Chris Coin Chaos</strong><span>Run, double-jump, grab Chris Coins, and avoid glowing traitors.</span></a>
-      </div>
-      <button class="button arcade-stay" id="stayHome" type="button">No thanks, I will stay on the party website</button>
-    </div>
-  </section>
-
-  <section class="popup" id="freePopup" role="dialog" aria-modal="false" aria-labelledby="popupTitle" hidden>
-    <button class="close" id="closePopup" type="button" aria-label="Close free entry popup">✕</button>
-    <h2 id="popupTitle">🚨 FREE ENTRY LEAKED FROM ACCOUNTS</h2>
-    <p>Claim your £10 discount. That's right: pay £10 and save £0. Finance is thrilled.</p>
-    <button class="button" id="freeEntryButton" type="button">CLAIM YOUR £0 SAVING</button>
-    <p id="popupMessage" aria-live="polite">This offer has been reviewed by Brad. Brad says no.</p>
-  </section>
-
+  <script src="party-economy.js"></script>
   <script>
-    const audioStatus = document.getElementById("audioStatus");
-    const soundResult = document.getElementById("soundResult");
-    const soundToggle = document.getElementById("soundToggle");
-    let audioContext = null;
-    let masterVolume = null;
-    let soundEnabled = true;
+    const partyMidnight = new Date("2027-01-01T00:00:00");
+    const countdownHeading = document.getElementById("countdownHeading");
 
-    function getAudioContext() {
-      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextConstructor) {
-        audioStatus.textContent = "This browser has no sound engine. The imaginary orchestra is on strike.";
-        return null;
-      }
-      if (!audioContext) {
-        audioContext = new AudioContextConstructor();
-        masterVolume = audioContext.createGain();
-        masterVolume.gain.value = .2;
-        masterVolume.connect(audioContext.destination);
-      }
-      return audioContext;
-    }
-
-    function playTone(frequency, duration, options) {
-      const context = getAudioContext();
-      const settings = options || {};
-      if (!context || (!soundEnabled && !settings.force)) return;
-      const start = context.currentTime + (settings.delay || 0);
-      const oscillator = context.createOscillator();
-      const volume = context.createGain();
-      oscillator.type = settings.type || "sine";
-      oscillator.frequency.setValueAtTime(frequency, start);
-      if (settings.endFrequency) oscillator.frequency.exponentialRampToValueAtTime(settings.endFrequency, start + duration);
-      volume.gain.setValueAtTime(.0001, start);
-      volume.gain.exponentialRampToValueAtTime(settings.gain || .55, start + .025);
-      volume.gain.setValueAtTime(settings.gain || .55, Math.max(start + .03, start + duration - .04));
-      volume.gain.exponentialRampToValueAtTime(.0001, start + duration);
-      oscillator.connect(volume);
-      volume.connect(masterVolume);
-      oscillator.onended = () => { oscillator.disconnect(); volume.disconnect(); };
-      oscillator.start(start);
-      oscillator.stop(start + duration);
-    }
-
-    function playPartySound(kind) {
-      if (!soundEnabled) {
-        soundResult.textContent = "Sound is off. The DJ has been asked to mime. Turn on sound in the control room.";
-        return;
-      }
-      const context = getAudioContext();
-      if (context && context.state === "suspended") {
-        context.resume().catch(() => { audioStatus.textContent = "The browser blocked audio. Tap Sound effects again to retry."; });
-      }
-      if (kind === "airhorn") {
-        playTone(440, .65, { type: "sawtooth", endFrequency: 470, gain: .28 });
-        playTone(554, .65, { type: "sawtooth", endFrequency: 587, delay: .02, gain: .24 });
-      } else if (kind === "scratch") {
-        playTone(900, .32, { type: "square", endFrequency: 180, gain: .19 });
-        playTone(360, .2, { type: "square", endFrequency: 720, delay: .35, gain: .16 });
-      } else if (kind === "drums") {
-        for (let i = 0; i < 7; i++) playTone(150 + (i % 2) * 55, .11, { type: "triangle", delay: i * .12, gain: .28 });
-      } else if (kind === "triumph") {
-        [523, 659, 784, 1047].forEach((note, i) => playTone(note, .3, { type: "triangle", delay: i * .17, gain: .28 }));
-      } else if (kind === "scare") {
-        playTone(220, .45, { type: "triangle", endFrequency: 880, gain: .2 });
-      } else if (kind === "disco") {
-        const riffs = [
-          [523, 659, 784, 659, 880, 784, 523, 392],
-          [392, 523, 659, 784, 659, 523, 440, 523],
-          [784, 659, 523, 587, 698, 880, 784, 523]
-        ];
-        playTone(130.81, .55, { type: "triangle", gain: .12 });
-        randomChoice(riffs).forEach((note, index) => {
-          playTone(note, .14, { type: index % 2 ? "square" : "triangle", delay: index * .16, gain: .12 });
-        });
-      }
-    }
-
-    soundToggle.addEventListener("click", () => {
-      const context = getAudioContext();
-      if (!context) return;
-      if (soundEnabled) {
-        soundEnabled = false;
-        context.suspend().catch(() => { audioStatus.textContent = "The browser could not mute the sound engine."; });
-        soundToggle.textContent = "🔇 Sound effects: OFF";
-        soundToggle.setAttribute("aria-pressed", "false");
-        audioStatus.textContent = "Soundboard is off. Staff sirens still work when you tap a flyer.";
-        return;
-      }
-      context.resume().then(() => {
-        soundEnabled = true;
-        soundToggle.textContent = "🔊 Sound effects: ON";
-        soundToggle.setAttribute("aria-pressed", "true");
-        audioStatus.textContent = "Sound is on. The neighbours have been notified (they have not).";
-        playPartySound("triumph");
-      }).catch(() => {
-        audioStatus.textContent = "The browser blocked audio. Try tapping the sound button again.";
-      });
-    });
-
-    document.querySelectorAll(".sound-button").forEach((button) => {
-      button.addEventListener("click", () => {
-        const kind = button.dataset.sound;
-        playPartySound(kind);
-        if (soundEnabled) soundResult.textContent = `${button.textContent} deployed. Ben is denying involvement.`;
-      });
-    });
-
-    const sirenStatus = document.getElementById("sirenStatus");
-    let sirenTimer;
-
-    function playSiren() {
-      const context = getAudioContext();
-      if (!context) {
-        sirenStatus.textContent += " The visual siren still works, but this browser has no audio engine.";
-        return;
-      }
-      const startSiren = () => {
-        playTone(620, 3.1, { type: "sine", endFrequency: 920, gain: .14, force: true });
-        playTone(920, 3.1, { type: "sine", endFrequency: 620, delay: .05, gain: .14, force: true });
-      };
-      if (context.state === "suspended") {
-        context.resume().then(startSiren).catch(() => {
-          sirenStatus.textContent += " The browser blocked siren audio; the visual emergency is active.";
-        });
-      } else {
-        startSiren();
-      }
-    }
-
-    function activateSiren(person) {
-      if (document.body.classList.contains("siren-active")) return;
-      person.classList.add("sirened");
-      document.body.classList.add("siren-active");
-      sirenStatus.textContent = `${person.querySelector(".siren-message").textContent} Siren triggered.`;
-      playSiren();
-      window.clearTimeout(sirenTimer);
-      sirenTimer = window.setTimeout(() => {
-        person.classList.remove("sirened");
-        document.body.classList.remove("siren-active");
-        sirenStatus.textContent = "Emergency over. The sausage rolls remain in evidence.";
-      }, 3800);
-    }
-
-    document.querySelectorAll(".flyby").forEach((person) => {
-      person.addEventListener("click", () => activateSiren(person));
-      person.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          activateSiren(person);
-        }
-      });
-    });
-
-    const jumpScare = document.getElementById("jumpScare");
-    const scarePeople = [
-      { image: "coaster.png", shortName: "Sam Sheppard", name: "SAM SHEPPARD HAS BEEN SPOTTED", message: "He says the kitchen is 'basically a rollercoaster' because the floor is a bit sticky." },
-      { image: "paramedic.png", shortName: "Short Hair", name: "SHORT HAIR: VIBE RESPONSE UNIT", message: "The patient is stable. The playlist is not. Stand back." },
-      { image: "bouncer.png", shortName: "Brad", name: "BRAD HAS FOUND THE CLIPBOARD", message: "Everyone remain calm. He is writing down who took the last crisp." },
-      { image: "dj.png", shortName: "Ben Innes", name: "BEN HAS SELECTED A TRACK", message: "It is 11 minutes long and he says the good bit is coming." },
-      { image: "amanda.png", shortName: "Amanda", name: "AMANDA HAS INSPECTED THE PARTY", message: "The kitchen ride has been approved, pending a queue and a height chart for the cheese." },
-      { image: "scott.png", shortName: "Scott", name: "SCOTT IS FILMING A REVIEW", message: "The bathroom queue is moving at a thrilling 0.4 people per minute." },
-      { image: "shawn.png", shortName: "Shawn", name: "SHAWN HAS FOUND A THRILL RIDE", message: "The hallway has a surprisingly intense final corner. Keep your arms inside the house." },
-      { image: "jude.png", shortName: "Coaster Jude", name: "COASTER JUDE HAS ENTERED THE CHAT", message: "The coat pile has been rated 8/10 for theming, 2/10 for restraint." }
-    ];
-    let scareTimer;
-    let surpriseEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const surpriseToggle = document.getElementById("surpriseToggle");
-
-    function scheduleScare(delay) {
-      window.clearTimeout(scareTimer);
-      if (surpriseEnabled && jumpScare.hidden) {
-        scareTimer = window.setTimeout(showRandomScare, delay);
-      }
-    }
-
-    function hideScare() {
-      if (jumpScare.hidden) return;
-      jumpScare.hidden = true;
-      scheduleScare(12000 + Math.random() * 10000);
-    }
-
-    function showRandomScare(force) {
-      if ((!surpriseEnabled && !force) || !jumpScare.hidden) return;
-      const person = scarePeople[Math.floor(Math.random() * scarePeople.length)];
-      document.getElementById("scareImage").src = person.image;
-      document.getElementById("scareTitle").textContent = person.name;
-      document.getElementById("scareText").textContent = person.message;
-      jumpScare.hidden = false;
-      playPartySound("scare");
-      window.clearTimeout(scareTimer);
-      scareTimer = window.setTimeout(hideScare, 4600);
-    }
-
-    surpriseToggle.addEventListener("click", () => {
-      surpriseEnabled = !surpriseEnabled;
-      surpriseToggle.setAttribute("aria-pressed", String(surpriseEnabled));
-      surpriseToggle.textContent = surpriseEnabled ? "👀 Random nonsense: ON" : "🙈 Random nonsense: OFF";
-      if (surpriseEnabled) {
-        scheduleScare(6000 + Math.random() * 6000);
-        document.getElementById("audioStatus").textContent = "Random surprises are back on. The cupboard is trembling.";
-      } else {
-        window.clearTimeout(scareTimer);
-        hideScare();
-        document.getElementById("audioStatus").textContent = "Random surprises are off. The cupboard is secured.";
-      }
-    });
-
-    if (!surpriseEnabled) {
-      surpriseToggle.setAttribute("aria-pressed", "false");
-      surpriseToggle.textContent = "🙈 Random nonsense: OFF";
-      document.getElementById("audioStatus").textContent = "Random surprises are off because this device prefers reduced motion.";
-    }
-
-    document.getElementById("manualScare").addEventListener("click", () => showRandomScare(true));
-    document.getElementById("closeScare").addEventListener("click", hideScare);
-    document.getElementById("dismissScare").addEventListener("click", hideScare);
-    scheduleScare(8000 + Math.random() * 8000);
-
-    const popup = document.getElementById("freePopup");
-    const popupMessage = document.getElementById("popupMessage");
-    const escapeMessages = [
-      "The offer has fled the premises. Brad is chasing it.",
-      "Finance has disconnected the Wi-Fi. You still owe Sam £10.",
-      "Brad says this button is on the list. The bad list.",
-      "You saved £0. Please allow 3-5 business years for your refund.",
-      "Ben clicked the button by accident. He's DJing from the garden now."
-    ];
-
-    document.getElementById("freeEntryButton").addEventListener("click", () => {
-      const padding = 12;
-      const maxX = Math.max(padding, window.innerWidth - popup.offsetWidth - padding);
-      const maxY = Math.max(padding, window.innerHeight - popup.offsetHeight - padding);
-      popup.style.left = `${padding + Math.random() * (maxX - padding)}px`;
-      popup.style.top = `${padding + Math.random() * (maxY - padding)}px`;
-      popup.style.transform = `rotate(${Math.random() * 8 - 4}deg)`;
-      popupMessage.textContent = escapeMessages[Math.floor(Math.random() * escapeMessages.length)];
-    });
-
-    document.getElementById("closePopup").addEventListener("click", () => { popup.hidden = true; });
-    document.getElementById("openPopup").addEventListener("click", () => {
-      popup.hidden = false;
-      popup.style.left = "50%";
-      popup.style.top = "50%";
-      popup.style.transform = "translate(-50%, -50%) rotate(-2deg)";
-      popupMessage.textContent = "This offer has been reviewed by Brad. Brad says no.";
-    });
-    const arcadeInvite = document.getElementById("arcadeInvite");
-    const openArcade = document.getElementById("openArcade");
-
-    function closeArcadeInvite() {
-      arcadeInvite.hidden = true;
-      openArcade.focus({ preventScroll: true });
-    }
-
-    function showArcadeInvite() {
-      arcadeInvite.hidden = false;
-      document.getElementById("stayHome").focus({ preventScroll: true });
-    }
-
-    openArcade.addEventListener("click", showArcadeInvite);
-    document.getElementById("stayHome").addEventListener("click", closeArcadeInvite);
-    showArcadeInvite();
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) showArcadeInvite();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      popup.hidden = true;
-      hideScare();
-      if (!arcadeInvite.hidden) closeArcadeInvite();
-    });
-
-    const lightsToggle = document.getElementById("lightsToggle");
-    lightsToggle.addEventListener("click", () => {
-      const isOn = document.body.classList.toggle("lights-off") === false;
-      lightsToggle.setAttribute("aria-pressed", String(isOn));
-      lightsToggle.textContent = isOn ? "✨ Disco lights: ON ✨" : "💡 Disco lights: OFF";
-    });
-
-    const lightingModes = [
-      { className: "", label: "💡 Lighting rig: Poulton disco" },
-      { className: "lighting-uv", label: "🟣 Lighting rig: suspicious UV" },
-      { className: "lighting-emergency", label: "🚑 Lighting rig: ambulance chic" }
-    ];
-    let lightingIndex = 0;
-    document.getElementById("lightMode").addEventListener("click", (event) => {
-      document.body.classList.remove("lighting-uv", "lighting-emergency");
-      lightingIndex = (lightingIndex + 1) % lightingModes.length;
-      const mode = lightingModes[lightingIndex];
-      if (mode.className) document.body.classList.add(mode.className);
-      event.currentTarget.textContent = mode.label;
-    });
-
-    const panicButton = document.getElementById("confettiButton");
-    let panicReset;
-    panicButton.addEventListener("click", () => {
-      const colors = ["#ff5ca8", "#60e7ff", "#ffed62", "#94f36d", "#aa75ff"];
-      document.body.classList.add("party-panic");
-      panicButton.textContent = "🚨 TOO LATE. THE STAFF ARE AIRBORNE.";
-      window.clearTimeout(panicReset);
-      panicReset = window.setTimeout(() => {
-        document.body.classList.remove("party-panic");
-        panicButton.textContent = "🚨 PULL THE PARTY ALARM";
-      }, 6500);
-      for (let i = 0; i < 58; i++) {
-        const piece = document.createElement("span");
-        piece.className = "confetti";
-        piece.setAttribute("aria-hidden", "true");
-        piece.textContent = ["★", "●", "✦", "🍾", "🪩", "🍕", "🕺"][i % 7];
-        piece.style.left = `${Math.random() * 100}vw`;
-        piece.style.color = colors[i % colors.length];
-        piece.style.fontSize = `${14 + Math.random() * 18}px`;
-        piece.style.animationDelay = `${Math.random() * .7}s`;
-        document.body.appendChild(piece);
-        window.setTimeout(() => piece.remove(), 2600);
-      }
-    });
-
-    function randomChoice(items) {
-      return items[Math.floor(Math.random() * items.length)];
-    }
-
-    const chaosCommands = [
-      { title: "📢 Airhorn the moon", hint: "It lives nearby", message: "The moon has been notified. It has requested a quieter group chat.", sound: "airhorn" },
-      { title: "💿 Scratch the year", hint: "DJ Ben has concerns", message: "The year has been scratched. It is now a limited-edition remix.", sound: "scratch" },
-      { title: "🥁 Drumroll for a crisp", hint: "The crisp is nervous", message: "The crisp has entered the room. Nobody knows what it won.", sound: "drums" },
-      { title: "🏆 Fanfare for a chair", hint: "A historic chair moment", message: "This chair has been sitting down for years. Truly inspirational.", sound: "triumph" },
-      { title: "🪩 Change the lighting", hint: "Trust the dodgy rig", message: "Lighting changed. Everyone now looks like a suspicious aquarium.", effect: "lighting" },
-      { title: "🟣 Request mysterious UV", hint: "No stains are visible", message: "The room is now ultraviolet. The cheese has become a landmark.", effect: "lighting" },
-      { title: "🚑 Request ambulance chic", hint: "Fashion, not a medical opinion", message: "Emergency lighting deployed. The crisps are pretending to be in charge.", effect: "lighting" },
-      { title: "🌚 Blackout the vibes", hint: "The disco is on standby", message: "Lights adjusted. The furniture has disappeared into witness protection.", effect: "blackout" },
-      { title: "🚨 Confetti evacuation", hint: "Paper everywhere, plan nowhere", message: "Confetti deployed. The carpet has joined the party without consent.", effect: "confetti" },
-      { title: "🛡️ Brad audits the keypad", hint: "Clipboard noises approach", message: "Brad has checked the controls. The controls are now on a list.", person: "flyby-brad" },
-      { title: "🎧 Ben loses the beat", hint: "It was under the decks", message: "Ben has lost the beat. Please check the lost property for one rhythm.", person: "flyby-dj" },
-      { title: "🎢 Sam Sheppard enters orbit", hint: "Arms inside the website", message: "Sam Sheppard has achieved take-off. Poulton air traffic control is baffled.", person: "flyby-coaster" },
-      { title: "🚑 Short Hair responds", hint: "Patient: the aux cable", message: "Short Hair has arrived. Diagnosis: acute playlist wobble.", person: "flyby-paramedic" },
-      { title: "🎡 Amanda inspects the ride", hint: "Kitchen attraction pending", message: "Amanda has reviewed the kitchen ride. The snack queue needs better theming.", person: "flyby-amanda" },
-      { title: "📹 Scott films the queue", hint: "Like and subscribe to crisps", message: "Scott is filming a queue update. Current wait time: one dramatic sigh.", person: "flyby-scott" },
-      { title: "🎥 Shawn reviews the hallway", hint: "A thrilling left turn", message: "Shawn rates the hallway 7/10: good atmosphere, coat pile needs work.", person: "flyby-shawn" },
-      { title: "🎢 Coaster Jude rates the snacks", hint: "The cheese is a dark ride", message: "Coaster Jude gives the snack table 9/10 for theming, 4/10 for queue ops.", person: "flyby-jude" },
-      { title: "🗄️ Inspect the cupboard", hint: "It knows what it did", message: "The cupboard has been inspected. It is full of bowls and unresolved tension.", effect: "scare" },
-      { title: "🕺 Wiggle the building", hint: "Structurally unconvincing", message: "The building is wiggling. The surveyor has left the group chat.", effect: "wiggle" },
-      { title: "🍕 Scan for snacks", hint: "Use your snack sense", message: "Radar found crisps at 11 o'clock and a suspicious dip at 2 o'clock.", sound: "triumph" },
-      { title: "📈 Measure the vibes", hint: "Scientific-ish", message: "Vibe pressure increased. Please do not tap the glass.", sound: "drums" },
-      { title: "🎟️ Issue a queue token", hint: "Bathroom queue starts here", message: "Your queue token is number 400. The bathroom is currently on a tea break.", sound: "scratch" },
-      { title: "🪪 Apply for a dance licence", hint: "Brad is the licensing office", message: "Dance licence granted. Permit covers one shoulder and a cautious toe.", sound: "triumph" },
-      { title: "⏰ Rebrand midnight", hint: "Now called Snack o'clock", message: "Midnight has been renamed Snack o'clock by unanimous fridge vote.", sound: "airhorn" },
-      { title: "🧥 Question the coat pile", hint: "It has a mayor now", message: "The coat pile says it has never seen your jacket before in its life.", sound: "scratch" },
-      { title: "🐦 Release kitchen pigeon", hint: "Imaginary, but confident", message: "A kitchen pigeon has been released. It is reviewing the crackers.", sound: "airhorn" },
-      { title: "🔌 Search for the aux", hint: "Ben says he has it", message: "Aux cable located. It is plugged into Ben's confidence.", sound: "scratch" },
-      { title: "📨 Submit a song request", hint: "Response not guaranteed", message: "Request received. Ben has filed it under 'songs he was already playing'.", sound: "drums" },
-      { title: "🧀 Convene snack parliament", hint: "The cheese has the floor", message: "Snack parliament is in session. The crisps have filibustered the dip.", sound: "triumph" },
-      { title: "📋 Call a second Brad", hint: "There is only one clipboard", message: "A second Brad has been requested. The first Brad has vetoed the motion.", person: "flyby-brad" },
-      { title: "👑 Crown the confetti", hint: "Long may it flutter", message: "Confetti has been crowned. The vacuum cleaner is preparing a statement.", effect: "confetti" }
-    ];
-    const chaosGrid = document.getElementById("chaosGrid");
-    const chaosMeter = document.getElementById("chaosMeter");
-    const chaosMeterValue = document.getElementById("chaosMeterValue");
-    const chaosOutput = document.getElementById("chaosOutput");
-    let wiggleTimer;
-
-    chaosCommands.forEach((command) => {
-      const button = document.createElement("button");
-      button.className = "button chaos-button";
-      button.type = "button";
-      button.title = command.hint;
-      const title = document.createElement("span");
-      title.textContent = command.title;
-      const hint = document.createElement("small");
-      hint.textContent = command.hint;
-      button.append(title, hint);
-      button.addEventListener("click", () => {
-        const pressure = Math.min(100, Number(chaosMeter.value) + 4);
-        chaosMeter.value = pressure;
-        chaosMeterValue.textContent = `${pressure}%`;
-        chaosOutput.textContent = pressure === 100
-          ? `${command.message} VIBE PRESSURE CRITICAL. DEPLOY A SAUSAGE ROLL.`
-          : command.message;
-        if (command.sound) playPartySound(command.sound);
-        if (command.person) activateSiren(document.querySelector(`.${command.person}`));
-        if (command.effect === "lighting") document.getElementById("lightMode").click();
-        if (command.effect === "blackout") lightsToggle.click();
-        if (command.effect === "confetti") panicButton.click();
-        if (command.effect === "scare") showRandomScare(true);
-        if (command.effect === "wiggle") {
-          document.body.classList.add("party-jiggle");
-          window.clearTimeout(wiggleTimer);
-          wiggleTimer = window.setTimeout(() => document.body.classList.remove("party-jiggle"), 2200);
-        }
-      });
-      chaosGrid.appendChild(button);
-    });
-
-    document.getElementById("chaosReset").addEventListener("click", () => {
-      chaosMeter.value = 0;
-      chaosMeterValue.textContent = "0%";
-      chaosOutput.textContent = "Pressure released. The crisps have been returned to the snack parliament.";
-      document.body.classList.remove("party-jiggle");
-      window.clearTimeout(wiggleTimer);
-    });
-
-    const fortunes = [
-      "Sam has bought enough snacks. Sam has not bought enough snacks.",
-      "At 12:07, someone will explain an old meme with total confidence.",
-      "Your 2027 outlook: one missing sock, two extra crisps.",
-      "Brad will say 'I saw that' to someone who did absolutely nothing.",
-      "The stars say your taxi will arrive before you find your coat.",
-      "A mysterious Tupperware will appear. It belongs to nobody and everybody."
-    ];
-    document.getElementById("fortuneButton").addEventListener("click", () => {
-      document.getElementById("fortuneOutput").textContent = randomChoice(fortunes);
-      playPartySound("triumph");
-    });
-
-    const drumReplies = [
-      "Ben has received your request and is playing a different song.",
-      "Request approved. By Ben? No. By anyone? Also no.",
-      "It's been written on a napkin and immediately lost.",
-      "Ben says 'coming up next' with the confidence of a man who has forgotten.",
-      "Ben has played the first 0.4 seconds. It is now a remix."
-    ];
-    document.getElementById("drumButton").addEventListener("click", () => {
-      document.getElementById("drumOutput").textContent = randomChoice(drumReplies);
-      playPartySound("scratch");
-    });
-
-    const danceMoves = [
-      "The Poulton windmill: rotate one arm while checking if the crisps are gone.",
-      "The Emergency Pigeon: two tiny steps, one huge coo of confidence.",
-      "The Tax Return: look stressed, then shuffle sideways.",
-      "The Brad Check: freeze whenever anyone says 'clipboard'.",
-      "The Rollercoaster: sit down and raise one hand. Transport achieved."
-    ];
-    document.getElementById("danceButton").addEventListener("click", () => {
-      document.getElementById("danceOutput").textContent = randomChoice(danceMoves);
-      playPartySound("drums");
-    });
-
-    const excuses = [
-      "I've just remembered I need to check the structural integrity of that chair.",
-      "The fridge made a noise and I have been appointed to investigate.",
-      "I promised the hallway I'd spend more time with it.",
-      "I'm on a very important snack-related call.",
-      "Brad needs me for a clipboard summit."
-    ];
-    document.getElementById("excuseButton").addEventListener("click", () => {
-      document.getElementById("excuseOutput").textContent = `OFFICIAL EXCUSE: "${randomChoice(excuses)}"`;
-    });
-
-    document.getElementById("statusButton").addEventListener("click", () => {
-      const percent = Math.floor(72 + Math.random() * 29);
-      document.getElementById("statusOutput").textContent = `Party is ${percent}% operational. Remaining ${100 - percent}% is probably in the kitchen.`;
-      playPartySound("triumph");
-    });
-
-    const snackRatings = ["You have snack-potent energy.", "You are one crisp away from becoming the crisp manager.", "Snack aura: legally a sharing bowl.", "You have the focus of a hawk spotting a sausage roll.", "Brad has noticed your snack-related confidence."];
-    document.getElementById("snackButton").addEventListener("click", () => {
-      document.getElementById("snackOutput").textContent = randomChoice(snackRatings);
-    });
-
-    document.querySelectorAll(".bingo-list li").forEach((square) => {
-      square.tabIndex = 0;
-      square.setAttribute("role", "checkbox");
-      square.setAttribute("aria-checked", "false");
-      const toggleSquare = () => {
-        const checked = square.classList.toggle("checked");
-        square.setAttribute("aria-checked", String(checked));
-      };
-      square.addEventListener("click", toggleSquare);
-      square.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          toggleSquare();
-        }
-      });
-    });
-    document.getElementById("bingoReset").addEventListener("click", () => {
-      document.querySelectorAll(".bingo-list li").forEach((square) => {
-        square.classList.remove("checked");
-        square.setAttribute("aria-checked", "false");
-      });
-    });
-
-    const nonsense = [
-      "The fridge has requested a DJ slot. Ben said it needs more experience.",
-      "Please stop feeding the disco ball. It is reflective, not hungry.",
-      "A committee of one crisp has voted to extend snack time indefinitely.",
-      "The hallway is now a one-way system. Nobody knows which way.",
-      "Someone has put a party hat on the Wi-Fi router. Speeds are unchanged.",
-      "The coat pile has elected itself mayor. Brad is investigating."
-    ];
-    document.getElementById("nonsenseButton").addEventListener("click", () => {
-      document.getElementById("nonsenseText").textContent = randomChoice(nonsense);
-      playPartySound("airhorn");
-    });
-
-    const countdown = document.getElementById("countdown");
-    const partyTime = new Date("2027-01-01T00:00:00");
     function updateCountdown() {
-      const remaining = partyTime.getTime() - Date.now();
+      const remaining = partyMidnight.getTime() - Date.now();
       if (remaining <= 0) {
-        countdown.textContent = "HAPPY NEW YEAR! Please locate a snack.";
+        countdownHeading.textContent = "The year has changed";
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
         return;
       }
-      const days = Math.floor(remaining / 86400000);
-      const hours = Math.floor((remaining % 86400000) / 3600000);
-      const minutes = Math.floor((remaining % 3600000) / 60000);
-      const seconds = Math.floor((remaining % 60000) / 1000);
-      countdown.textContent = `${days} days, ${hours}h ${minutes}m ${seconds}s`;
+      document.getElementById("days").textContent = String(Math.floor(remaining / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((remaining % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0");
     }
     updateCountdown();
     window.setInterval(updateCountdown, 1000);
+
+    const shop = document.getElementById("characterShop");
+    const collectionCount = document.getElementById("collectionCount");
+    const collectionProgress = document.getElementById("collectionProgress");
+    const progressBar = document.querySelector(".progress-track");
+    const dailyBonusButton = document.getElementById("dailyBonus");
+    const souvenirShop = document.getElementById("souvenirShop");
+    const souvenirCount = document.getElementById("souvenirCount");
+    const fortuneButton = document.getElementById("fortuneButton");
+    const fortuneResult = document.getElementById("fortuneResult");
+    const flowerShop = document.getElementById("flowerShop");
+    const gardenBed = document.getElementById("gardenBed");
+    const gardenCount = document.getElementById("gardenCount");
+    const gardenNote = document.getElementById("gardenNote");
+    const FORTUNE_COST = 10;
+    const fortunes = [
+      "A person wearing a paper hat will soon make a decision nobody asked them to make.",
+      "The snack table will experience a brief but intense shortage of crisps.",
+      "At 11:47 pm, someone will say 'we should do this more often' and mean it for six minutes.",
+      "Brad will inspect a coat and discover a receipt from a different dimension.",
+      "Ben will play a song that causes three people to point at once.",
+      "A mysterious Tupperware lid will outlive every guest.",
+      "The first person to ask where the bin bags are becomes Minister of Rubbish.",
+      "Someone will confidently explain the rules to a game they just invented.",
+      "A chair will be saved for someone who is already sitting on it.",
+      "The final sausage roll has already chosen its owner. It will not be you.",
+      "At midnight, a group photo will contain one person blinking in a new postcode.",
+      "You will find a crisp in your pocket tomorrow. This is your inheritance."
+    ];
+    let lastFortune = "";
+
+    function localDateKey() {
+      const date = new Date();
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function renderShop() {
+      const state = window.PartyEconomy.getState();
+      shop.replaceChildren();
+      window.PartyEconomy.characters.forEach((character) => {
+        const owned = Boolean(state && state.unlocked.includes(character.id));
+        const card = document.createElement("article");
+        card.className = "shop-person";
+        const image = document.createElement("img");
+        image.src = character.image;
+        image.alt = character.name;
+        const name = document.createElement("strong");
+        name.textContent = character.name;
+        const price = document.createElement("small");
+        price.textContent = owned ? (character.price ? "Owned" : "Starter") : `${character.price} Chris Coins`;
+        const button = document.createElement("button");
+        button.className = "buy-button";
+        button.type = "button";
+        button.textContent = owned ? "Unlocked" : state && state.coins >= character.price ? "Unlock character" : `Need ${character.price} coins`;
+        button.disabled = owned || !state || state.coins < character.price;
+        button.addEventListener("click", () => {
+          const result = window.PartyEconomy.purchaseCharacter(character.id);
+          if (!result.ok && result.reason === "not-enough-coins") {
+            window.PartyEconomy.notify(`You need ${result.price - result.balance} more Chris Coins. The arcade payroll office is open.`, "error");
+          }
+        });
+        card.append(image, name, price, button);
+        shop.appendChild(card);
+      });
+
+      souvenirShop.replaceChildren();
+      window.PartyEconomy.souvenirs.forEach((souvenir) => {
+        const owned = Boolean(state && state.souvenirs.includes(souvenir.id));
+        const card = document.createElement("article");
+        card.className = `souvenir-person${owned ? " is-owned" : ""}`;
+        const icon = document.createElement("span");
+        icon.className = "souvenir-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = souvenir.icon;
+        const name = document.createElement("strong");
+        name.textContent = souvenir.name;
+        const description = document.createElement("p");
+        description.textContent = souvenir.description;
+        const price = document.createElement("small");
+        price.textContent = owned ? "Added to collection" : `${souvenir.price} Chris Coins`;
+        const button = document.createElement("button");
+        button.className = "buy-button";
+        button.type = "button";
+        button.textContent = owned ? "Collected" : state && state.coins >= souvenir.price ? "Add to cabinet" : `Need ${souvenir.price} coins`;
+        button.disabled = owned || !state || state.coins < souvenir.price;
+        button.addEventListener("click", () => {
+          const result = window.PartyEconomy.purchaseSouvenir(souvenir.id);
+          if (!result.ok && result.reason === "not-enough-coins") {
+            window.PartyEconomy.notify(`You need ${result.price - result.balance} more Chris Coins. The curator is very strict.`, "error");
+          }
+        });
+        card.append(icon, name, description, price, button);
+        souvenirShop.appendChild(card);
+      });
+
+      flowerShop.replaceChildren();
+      window.PartyEconomy.gardenFlowers.forEach((flower) => {
+        const plantedCount = state ? state.garden.filter((id) => id === flower.id).length : 0;
+        const card = document.createElement("article");
+        card.className = "flower-card";
+        const icon = document.createElement("span");
+        icon.className = "flower-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = flower.icon;
+        const name = document.createElement("strong");
+        name.textContent = flower.name;
+        const description = document.createElement("p");
+        description.textContent = flower.description;
+        const price = document.createElement("small");
+        price.textContent = `${flower.price} Chris Coins · ${plantedCount} planted`;
+        const button = document.createElement("button");
+        button.className = "buy-button";
+        button.type = "button";
+        button.textContent = state && state.coins >= flower.price ? `Plant for ${flower.price} coins` : `Need ${flower.price} coins`;
+        button.setAttribute("aria-label", `Buy ${flower.name} for ${flower.price} Chris Coins`);
+        button.disabled = !state || state.coins < flower.price;
+        button.addEventListener("click", () => {
+          const result = window.PartyEconomy.purchaseFlower(flower.id);
+          if (!result.ok && result.reason === "not-enough-coins") {
+            window.PartyEconomy.notify(`You need ${result.price - result.balance} more Chris Coins before Martin lets you near the flowerbed.`, "error");
+          }
+        });
+        card.append(icon, name, description, price, button);
+        flowerShop.appendChild(card);
+      });
+
+      const unlockedCount = state ? state.unlocked.length : 0;
+      collectionCount.textContent = `${unlockedCount} / ${window.PartyEconomy.characters.length}`;
+      collectionProgress.style.width = `${unlockedCount / window.PartyEconomy.characters.length * 100}%`;
+      progressBar.setAttribute("aria-valuenow", String(unlockedCount));
+      const collectedCount = state ? state.souvenirs.length : 0;
+      souvenirCount.textContent = `${collectedCount} / ${window.PartyEconomy.souvenirs.length} curios collected`;
+      const plantedFlowers = state ? state.garden : [];
+      gardenCount.textContent = `${plantedFlowers.length} flower${plantedFlowers.length === 1 ? "" : "s"} planted`;
+      gardenBed.replaceChildren();
+      gardenBed.setAttribute(
+        "aria-label",
+        plantedFlowers.length
+          ? `Martin's garden has ${plantedFlowers.length} planted flower${plantedFlowers.length === 1 ? "" : "s"}`
+          : "Martin's flower garden is empty"
+      );
+      if (plantedFlowers.length) {
+        plantedFlowers.forEach((id, index) => {
+          const flower = window.PartyEconomy.gardenFlowers.find((item) => item.id === id);
+          if (!flower) return;
+          const bloom = document.createElement("span");
+          bloom.className = "planted-flower";
+          bloom.setAttribute("aria-hidden", "true");
+          bloom.title = `${flower.name} #${index + 1}`;
+          bloom.textContent = flower.icon;
+          gardenBed.appendChild(bloom);
+        });
+        gardenNote.textContent = `Martin is supervising ${plantedFlowers.length} bloom${plantedFlowers.length === 1 ? "" : "s"}. He has asked the flowers to keep the noise down.`;
+      } else {
+        const emptyPlot = document.createElement("span");
+        emptyPlot.className = "empty-plot";
+        emptyPlot.textContent = "Fresh soil. Big dreams. One man holding a pitchfork and waiting for you to do the gardening.";
+        gardenBed.appendChild(emptyPlot);
+        gardenNote.textContent = "Every flower stays planted in this browser. Martin has promised not to eat them.";
+      }
+      const claimed = state && state.lastDailyClaim === localDateKey();
+      dailyBonusButton.disabled = !state || Boolean(claimed);
+      dailyBonusButton.textContent = claimed ? "Daily coin drop claimed" : `Claim today's +${window.PartyEconomy.dailyBonus} coin drop`;
+      fortuneButton.disabled = !state || state.coins < FORTUNE_COST;
+      fortuneButton.textContent = state && state.coins >= FORTUNE_COST
+        ? `Buy a prophecy · ${FORTUNE_COST} coins`
+        : `Need ${FORTUNE_COST} coins for a prophecy`;
+    }
+
+    dailyBonusButton.addEventListener("click", () => {
+      const result = window.PartyEconomy.claimDailyBonus();
+      if (!result.ok && result.reason === "already-claimed") {
+        window.PartyEconomy.notify("Today's coins have already been claimed. Brad checked twice.", "error");
+      }
+      renderShop();
+    });
+    fortuneButton.addEventListener("click", () => {
+      const result = window.PartyEconomy.spendCoins(FORTUNE_COST, "the Bad Omen Vending Machine");
+      if (!result.ok) {
+        if (result.reason === "not-enough-coins") {
+          window.PartyEconomy.notify(`The prophecy costs ${FORTUNE_COST} coins. The machine is psychic, not charitable.`, "error");
+        }
+        return;
+      }
+      const availableFortunes = fortunes.filter((fortune) => fortune !== lastFortune);
+      lastFortune = availableFortunes[Math.floor(Math.random() * availableFortunes.length)];
+      fortuneResult.textContent = `Your prophecy: ${lastFortune}`;
+    });
+    window.addEventListener("party-economy-updated", renderShop);
+    renderShop();
+
+    const games = {
+      flappy: {
+        icon: "🐦", title: "Flappy Poulton",
+        description: "Tap or press Space to flap your chosen character through some deeply unnecessary pipes.",
+        controls: "Touch · Space", reward: "Earn 1 Chris Coin per pipe", href: "flappy.html"
+      },
+      fruit: {
+        icon: "🎰", title: "Character Fruit Machine",
+        description: "Spin the cast, chase a triple, and listen to the machine pretend it understands probability.",
+        controls: "Tap to spin", reward: "Earn 1 Chris Coin per spin · triple bonus", href: "fruit-machine.html"
+      },
+      race: {
+        icon: "🏎️", title: "Poulton Grand Prix",
+        description: "Tap a lane to dodge cones. The road gets faster until it eventually wins the argument.",
+        controls: "Touch · arrows", reward: "Earn Chris Coins for distance", href: "poulton-race.html"
+      },
+      whack: {
+        icon: "🕳️", title: "Whack-a-Mole",
+        description: "All eight characters are fair game, unlocked or not. Tap whoever pops up; it is the only meeting where interrupting people is encouraged.",
+        controls: "Touch · mouse", reward: "Earn 1 Chris Coin per successful hit", href: "party-whack-a-mole.html"
+      },
+      platform: {
+        icon: "🪙", title: "Chris Coin Chaos",
+        description: "Double-jump across the platforms, collect Chris Coins, and avoid the red-glowing oddballs.",
+        controls: "Touch · Space · double jump", reward: "Keep every Chris Coin you collect", href: "party-platform.html"
+      }
+    };
+    const gameTabs = [...document.querySelectorAll(".game-tab")];
+    function selectGame(id) {
+      const game = games[id];
+      if (!game) return;
+      gameTabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.game === id)));
+      document.getElementById("gameIcon").textContent = game.icon;
+      document.getElementById("gameTitle").textContent = game.title;
+      document.getElementById("gameDescription").textContent = game.description;
+      document.getElementById("gameControls").textContent = game.controls;
+      document.getElementById("gameReward").textContent = game.reward;
+      document.getElementById("playGame").href = game.href;
+    }
+    gameTabs.forEach((tab) => tab.addEventListener("click", () => selectGame(tab.dataset.game)));
   </script>
 </body>
 </html>

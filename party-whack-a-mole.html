@@ -79,13 +79,19 @@
       .mole-button img { transition: none; }
     }
   </style>
+  <link rel="stylesheet" href="party-theme.css">
 </head>
 <body>
   <main class="wrap">
     <a class="back-link" href="index.html">← Back to Sam's party website</a>
+    <div class="account-strip">
+      <span>Chris Coins: <strong data-coin-balance>0</strong></span>
+      <a href="index.html#shop">Open character shop</a>
+      <span class="economy-status" data-economy-status aria-live="polite"></span>
+    </div>
     <header class="header">
       <h1>WHACK-A-MOLE</h1>
-      <p>Eight party people. Eight suspicious holes. One tiny wooden mallet (imaginary).</p>
+      <p>Eight party people. Eight suspicious holes. Everyone is fair game, whether you've unlocked them or not.</p>
     </header>
     <section class="panel" aria-labelledby="howTitle">
       <h2 id="howTitle">How to play (genuinely simple)</h2>
@@ -94,6 +100,7 @@
         <div class="score-pill">HITS <span id="score">0</span>/10</div>
         <div class="score-pill">TIME <span id="time">30</span>s</div>
         <div class="score-pill">BEST <span id="best">0</span></div>
+        <div class="score-pill coin-pill">COINS <span data-coin-balance>0</span></div>
       </div>
       <div class="mole-grid" id="moleGrid" aria-label="Tap a character when they pop up"></div>
       <p class="status" id="status" aria-live="polite">They're all hiding. Brad says this is not suspicious at all.</p>
@@ -111,8 +118,9 @@
     </section>
   </main>
 
+  <script src="party-economy.js"></script>
   <script>
-    const characters = [
+    const fullCast = [
       { id: "brad", name: "Brad", image: "bouncer.png", note: 390 },
       { id: "ben", name: "Ben Innes", image: "dj.png", note: 440 },
       { id: "sam", name: "Sam Sheppard", image: "coaster.png", note: 494 },
@@ -122,6 +130,7 @@
       { id: "shawn", name: "Shawn", image: "shawn.png", note: 740 },
       { id: "jude", name: "Coaster Jude", image: "jude.png", note: 784 }
     ];
+    const characters = fullCast;
     const moleGrid = document.getElementById("moleGrid");
     const scoreDisplay = document.getElementById("score");
     const timeDisplay = document.getElementById("time");
@@ -141,21 +150,31 @@
     let audioContext = null;
     let soundEnabled = true;
 
-    characters.forEach((character, index) => {
-      const button = document.createElement("button");
-      button.className = "mole-button";
-      button.type = "button";
-      button.setAttribute("aria-label", `${character.name} is hiding`);
-      button.setAttribute("aria-pressed", "false");
-      const image = document.createElement("img");
-      image.src = character.image;
-      image.alt = "";
-      const name = document.createElement("strong");
-      name.textContent = character.name;
-      button.append(image, name);
-      button.addEventListener("click", () => whack(index));
-      moleGrid.appendChild(button);
-      moleButtons.push(button);
+    function renderMoles() {
+      moleGrid.replaceChildren();
+      moleButtons.length = 0;
+      characters.forEach((character, index) => {
+        const button = document.createElement("button");
+        button.className = "mole-button";
+        button.type = "button";
+        button.setAttribute("aria-label", `${character.name} is hiding`);
+        button.setAttribute("aria-pressed", "false");
+        const image = document.createElement("img");
+        image.src = character.image;
+        image.alt = "";
+        const name = document.createElement("strong");
+        name.textContent = character.name;
+        button.append(image, name);
+        button.addEventListener("click", () => whack(index));
+        moleGrid.appendChild(button);
+        moleButtons.push(button);
+      });
+      startButton.disabled = false;
+    }
+
+    renderMoles();
+    window.addEventListener("party-economy-updated", () => {
+      if (!running) renderMoles();
     });
 
     function playTone(frequency, duration, type) {
@@ -216,6 +235,7 @@
       score++;
       scoreDisplay.textContent = String(score);
       status.textContent = `${characters[index].name} bonked back into the hole. A point for you.`;
+      window.PartyEconomy.addCoins(1, "successful Whack-a-Mole hit");
       playTone(characters[index].note, .13, "square");
       window.clearTimeout(hideTimer);
       hideActiveMole();
@@ -238,6 +258,7 @@
       status.textContent = won
         ? "10 HITS! Brad has declared you the temporary mole supervisor."
         : `TIME! You got ${score} hit${score === 1 ? "" : "s"}. The people have returned to their holes.`;
+      renderMoles();
     }
 
     function startGame() {

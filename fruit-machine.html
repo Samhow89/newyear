@@ -82,10 +82,16 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="party-theme.css">
 </head>
 <body>
   <main class="wrap">
     <a class="back-link" href="index.html">← Back to Sam's party website</a>
+    <div class="account-strip">
+      <span>Chris Coins: <strong data-coin-balance>0</strong></span>
+      <a href="index.html#shop">Open character shop</a>
+      <span class="economy-status" data-economy-status aria-live="polite"></span>
+    </div>
     <header class="header">
       <h1>THE HUMAN FRUIT MACHINE</h1>
       <p>Fruit is boring. Spin the people. Match three and become emotionally responsible for twelve of them.</p>
@@ -101,7 +107,7 @@
         </div>
         <div class="controls">
           <button class="action spin" id="spinButton" type="button">🎰 PULL THE SAUSAGE-ROLL LEVER</button>
-          <span class="cost">COST: ZERO CRISPS • PRIZE: DUBIOUS GLORY</span>
+          <span class="cost">FREE SPIN • +1 CHRIS COIN • TRIPLE BONUS: +2</span>
         </div>
         <p class="status" id="spinStatus" aria-live="polite">Reels ready. The machine is pretending to understand probability.</p>
       </div>
@@ -127,6 +133,7 @@
     </div>
   </section>
 
+  <script src="party-economy.js"></script>
   <script>
     const characters = [
       { id: "brad", name: "Brad", image: "bouncer.png" },
@@ -246,6 +253,7 @@
       spinButton.textContent = "🎰 PULL THE SAUSAGE-ROLL LEVER AGAIN";
       const won = result.every((character) => character.id === result[0].id);
       reels.forEach((reel, index) => reel.classList.toggle("winner", won && result[index].id === result[0].id));
+      window.PartyEconomy.addCoins(won ? 3 : 1, won ? "fruit-machine triple" : "fruit-machine spin");
       if (won) {
         spinStatus.textContent = `TRIPLE ${result[0].name.toUpperCase()}! THE MACHINE IS NOW EMOTIONALLY ATTACHED.`;
         playWinSound();
