@@ -156,11 +156,16 @@
     }
     @media (max-width: 620px) {
       .site-shell { width: min(100% - 28px, 1120px); }
-      .header-inner { min-height: 68px; flex-wrap: wrap; padding: 10px 0; }
-      .main-nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; padding: 3px 0 5px; }
+      .header-inner { display: grid; min-height: 68px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 10px 0; }
+      .brand { grid-column: 1; grid-row: 1; min-width: 0; gap: 8px; }
+      .brand-mark { flex: 0 0 32px; width: 32px; height: 32px; font-size: .95rem; }
+      .brand-copy { min-width: 0; }
+      .brand-copy strong { font-size: .78rem; letter-spacing: .04em; }
+      .brand-copy span { margin-top: 3px; font-size: .6rem; letter-spacing: -.025em; white-space: nowrap; }
+      .main-nav { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: space-between; gap: 8px; padding: 3px 0 5px; }
       .main-nav a { font-size: .78rem; }
-      .wallet { min-height: 37px; font-size: .78rem; }
-      .wallet img { width: 24px; height: 24px; }
+      .wallet { grid-column: 2; grid-row: 1; justify-self: end; min-height: 34px; gap: 5px; padding: 3px 8px 3px 4px; font-size: .72rem; }
+      .wallet img { width: 22px; height: 22px; }
       .hero { padding-top: 48px; }
       .section { padding: 40px 0; }
       .section-heading { align-items: start; flex-direction: column; }
@@ -171,6 +176,13 @@
       .game-feature { grid-template-columns: 1fr; }
       .game-feature .home-button { justify-self: start; }
       .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .wallet-label { display: none; }
+      .brand-mark { flex-basis: 30px; width: 30px; height: 30px; }
+      .brand-copy strong { font-size: .73rem; }
+      .brand-copy span { font-size: .55rem; }
+      .main-nav a { font-size: .7rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -194,7 +206,7 @@
       </nav>
       <div class="wallet" aria-label="Chris Coin balance">
         <img src="coin.png" alt="">
-        <span><strong data-coin-balance>0</strong> Chris Coins</span>
+        <span><strong data-coin-balance>0</strong><span class="wallet-label"> Chris Coins</span></span>
       </div>
     </div>
   </header>
