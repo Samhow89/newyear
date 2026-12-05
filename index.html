@@ -189,9 +189,718 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
       .planted-flower { animation: none; }
     }
+    :root {
+      --home-accent: #ffd447;
+      --home-accent-light: #fff18a;
+      --home-green: #8dff8b;
+    }
+    body {
+      isolation: isolate;
+      color: #fff8ff;
+      background:
+        radial-gradient(ellipse at 9% 9%, #ff3eae35 0, transparent 26%),
+        radial-gradient(ellipse at 89% 31%, #22d3ee2b 0, transparent 24%),
+        radial-gradient(ellipse at 18% 76%, #a3ff3a20 0, transparent 28%),
+        #140b28;
+      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+    }
+    .site-header {
+      border-bottom: 3px dashed #ff52b8;
+      background: #210d37ed;
+      box-shadow: 0 5px 0 #090512;
+    }
+    .brand-mark {
+      border: 2px solid #8dff8b;
+      border-radius: 50% 35% 48% 38%;
+      color: #200d33;
+      background: #8dff8b;
+      transform: rotate(-9deg);
+    }
+    .brand-copy span { color: #f5a8e2; }
+    .main-nav a { color: #ffddfa; }
+    .main-nav a:hover { color: #8dff8b; }
+    .wallet {
+      border: 2px solid #ffd447;
+      color: #21102b;
+      background: #fff18a;
+      box-shadow: 3px 3px 0 #ff52b8;
+    }
+    .hero::before {
+      border-color: #ff52b855;
+      background: radial-gradient(circle, #ff52b825 0, #9d5cff13 42%, transparent 70%);
+    }
+    .eyebrow { color: #8dff8b; letter-spacing: .1em; }
+    .eyebrow::before { width: 10px; height: 10px; border-radius: 50%; background: #ff52b8; }
+    .hero h1 {
+      color: #fff8ff;
+      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+      letter-spacing: -.06em;
+      text-shadow: 4px 4px 0 #ff3eae, -2px -2px 0 #22d3ee;
+    }
+    .hero h1 span { color: #fff18a; }
+    .hero-copy { color: #eadcf4; }
+    .hero-copy strong { color: #8dff8b; }
+    .chaos-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 17px;
+      padding: 7px 11px;
+      border: 2px dashed #ff52b8;
+      border-radius: 7px 15px 8px 13px;
+      color: #fff18a;
+      background: #38143fcc;
+      font-size: .73rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+      transform: rotate(-1.5deg);
+    }
+    .chaos-note::before, .chaos-note::after { content: "✦"; color: #8dff8b; }
+    .home-button {
+      border: 2px solid #fff18a;
+      border-radius: 8px 14px 7px 13px;
+      color: #251039;
+      background: #8dff8b;
+      box-shadow: 4px 4px 0 #ff52b8;
+    }
+    .home-button:hover { background: #fff18a; }
+    .home-button.quiet {
+      border-color: #22d3ee;
+      color: #fff;
+      background: #6426a0;
+      box-shadow: 4px 4px 0 #22d3ee;
+    }
+    .countdown-card {
+      border: 3px solid #ffd447;
+      border-radius: 27px 13px 25px 16px;
+      background:
+        radial-gradient(circle at 100% 0, #ff52b82b, transparent 42%),
+        linear-gradient(145deg, #281442, #17102c);
+      box-shadow: 8px 8px 0 #ff52b8, 0 20px 50px #0005;
+    }
+    .countdown-kicker { color: #8dff8b; }
+    .countdown-card h2 { color: #fff18a; }
+    .countdown-card > p { color: #e4d4f1; }
+    .time-unit {
+      border: 2px dashed #9d5cff;
+      border-radius: 13px 7px 12px 8px;
+      background: #110b21;
+    }
+    .time-unit strong { color: #ff75c8; }
+    .time-unit span { color: #c9aedc; }
+    .countdown-foot { color: #8dff8b; }
+    .section { border-top: 3px dashed #713a91; }
+    .section-heading h2 {
+      color: #fff18a;
+      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+      letter-spacing: -.035em;
+      text-shadow: 2px 2px 0 #713a91;
+    }
+    .section-heading p { color: #d7c6e7; }
+    .detail-card {
+      border: 2px solid #713a91;
+      border-radius: 19px 11px 22px 13px;
+      background: linear-gradient(145deg, #25143b, #17102b);
+      box-shadow: 4px 4px 0 #32164a;
+    }
+    .detail-card:nth-child(2n) { transform: rotate(.7deg); }
+    .detail-card:nth-child(2n + 1) { transform: rotate(-.6deg); }
+    .detail-icon {
+      border: 2px solid #ffd447;
+      border-radius: 40% 60% 48% 52%;
+      color: #251039;
+      background: #fff18a;
+      transform: rotate(-7deg);
+    }
+    .detail-card h3 { color: #8dff8b; }
+    .detail-card p, .details-note { color: #d7c6e7; }
+    .wallet-card, .shop-card, .curio-card, .fortune-card, .garden-farmer,
+    .garden-plot-card, .flower-shop {
+      border: 2px solid #713a91;
+      border-radius: 22px 13px 19px 12px;
+      background: linear-gradient(145deg, #25143b, #17102b);
+      box-shadow: 4px 4px 0 #32164a;
+    }
+    .wallet-card h3, .shop-card h3, .curio-card h3, .fortune-card h3,
+    .garden-stats h3, .flower-shop h3 { color: #fff18a; }
+    .wallet-total strong { color: #8dff8b; }
+    .wallet-total span, .progress-label, .shop-card > p, .curio-card > p,
+    .fortune-card > p, .flower-shop > p, .garden-note { color: #d7c6e7; }
+    .progress-track { background: #110b21; }
+    .progress-track span { background: linear-gradient(90deg, #ff52b8, #fff18a, #8dff8b); }
+    .shop-person, .souvenir-person, .flower-card {
+      border: 2px dashed #713a91;
+      border-radius: 14px 9px 16px 10px;
+      background: #1a102c;
+    }
+    .shop-person:nth-child(3n), .souvenir-person:nth-child(3n), .flower-card:nth-child(3n) {
+      border-color: #d34b9d;
+      transform: rotate(1deg);
+    }
+    .shop-person strong, .souvenir-person strong, .flower-card strong { color: #fff8ff; }
+    .shop-person small, .souvenir-person small, .flower-card small { color: #fff18a; }
+    .shop-person .buy-button, .souvenir-person .buy-button {
+      border: 2px solid #ffd447;
+      color: #21102b;
+      background: #fff18a;
+      box-shadow: 2px 2px 0 #ff52b8;
+    }
+    .shop-person .buy-button:disabled, .souvenir-person .buy-button:disabled,
+    .flower-card .buy-button:disabled { color: #ac9aba; background: #241a32; }
+    .economy-status { color: #8dff8b; }
+    .economy-status[data-kind="error"] { color: #ff8ea9; }
+    .fortune-price {
+      border: 2px dashed #ffd447;
+      color: #fff18a;
+      background: #321b3e;
+      transform: rotate(-1deg);
+    }
+    .fortune-result { border-left-color: #ff52b8; color: #fff18a !important; background: #1a102c; }
+    .garden-bed { border: 3px dashed #d1ff80; }
+    .flower-card .buy-button { border: 2px solid #8dff8b; box-shadow: 2px 2px 0 #ff52b8; }
+    .game-tab {
+      border: 2px solid #713a91;
+      border-radius: 8px 13px 9px 14px;
+      color: #f4e4ff;
+      background: #25143b;
+    }
+    .game-tab[aria-pressed="true"] {
+      border-color: #fff18a;
+      color: #251039;
+      background: #8dff8b;
+      box-shadow: 3px 3px 0 #ff52b8;
+    }
+    .game-feature {
+      border: 3px solid #22d3ee;
+      border-radius: 23px 13px 20px 12px;
+      background: linear-gradient(120deg, #281442, #17102c);
+      box-shadow: 5px 5px 0 #ff52b8;
+    }
+    .game-feature .game-icon { filter: drop-shadow(2px 2px 0 #ff52b8); }
+    .game-feature h3 { color: #fff18a; }
+    .game-feature p, .game-meta span { color: #e3d2f0; }
+    .game-meta span { border-color: #713a91; }
+    .footer { border-top: 3px dashed #713a91; color: #c7b1d9; }
+    .footer-inner span:last-child { color: #ff75c8; }
+    .character-flyers {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .club-lights {
+      position: fixed;
+      z-index: 4;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: .72;
+      mix-blend-mode: screen;
+    }
+    .moving-head {
+      position: absolute;
+      top: 82px;
+      left: var(--head-position);
+      width: clamp(220px, 30vw, 460px);
+      height: 118vh;
+      transform-origin: 50% 0;
+      animation: head-sweep var(--sweep-duration) ease-in-out var(--sweep-delay) infinite alternate;
+      will-change: transform;
+    }
+    .moving-head::before {
+      position: absolute;
+      z-index: 1;
+      top: 3px;
+      left: 50%;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: var(--beam-color);
+      box-shadow: 0 0 8px 4px var(--beam-color), 0 0 28px 12px var(--beam-color);
+      content: "";
+      transform: translateX(-50%);
+    }
+    .moving-head::after {
+      position: absolute;
+      top: 12px;
+      right: 0;
+      left: 0;
+      height: 118vh;
+      background: linear-gradient(180deg, var(--beam-glow), transparent 88%);
+      clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+      content: "";
+      filter: blur(4px);
+      opacity: .9;
+    }
+    .head-pink {
+      --head-position: 12%;
+      --beam-color: #ff52b8;
+      --beam-glow: rgba(255, 82, 184, .72);
+      --sweep-duration: 5.6s;
+      --sweep-delay: -1.4s;
+      --sweep-from: -28deg;
+      --sweep-to: 24deg;
+    }
+    .head-cyan {
+      --head-position: 37%;
+      --beam-color: #22d3ee;
+      --beam-glow: rgba(34, 211, 238, .65);
+      --sweep-duration: 7.2s;
+      --sweep-delay: -4.1s;
+      --sweep-from: 26deg;
+      --sweep-to: -30deg;
+    }
+    .head-lime {
+      --head-position: 64%;
+      --beam-color: #8dff8b;
+      --beam-glow: rgba(141, 255, 139, .58);
+      --sweep-duration: 6.4s;
+      --sweep-delay: -2.7s;
+      --sweep-from: -24deg;
+      --sweep-to: 32deg;
+    }
+    .head-gold {
+      --head-position: 89%;
+      --beam-color: #fff18a;
+      --beam-glow: rgba(255, 241, 138, .62);
+      --sweep-duration: 8s;
+      --sweep-delay: -5.3s;
+      --sweep-from: 31deg;
+      --sweep-to: -26deg;
+    }
+    @keyframes head-sweep {
+      from { transform: translateX(-50%) rotate(var(--sweep-from)); }
+      to { transform: translateX(-50%) rotate(var(--sweep-to)); }
+    }
+    body.takeover-open, body.coin-emergency-open { overflow: hidden; }
+    .coin-emergency[hidden], .coin-emergency-intro[hidden] { display: none; }
+    .coin-emergency {
+      position: fixed;
+      z-index: 1100;
+      inset: 0;
+      overflow: hidden;
+      color: #fff;
+      background: #5b0010;
+      isolation: isolate;
+    }
+    .coin-emergency-backdrop {
+      position: absolute;
+      z-index: 0;
+      inset: -14px;
+      background: repeating-linear-gradient(135deg, #a60019 0 24px, #650011 24px 48px);
+      animation: coin-emergency-jolt .14s steps(2, end) infinite;
+    }
+    .coin-emergency-backdrop::before {
+      position: absolute;
+      inset: 0;
+      background: #ff092d;
+      content: "";
+      opacity: .36;
+      animation: coin-emergency-flash .8s steps(2, end) infinite;
+    }
+    .coin-emergency-big-coin {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 33%;
+      width: min(82vmin, 900px);
+      height: min(82vmin, 900px);
+      object-fit: contain;
+      filter: drop-shadow(0 0 28px #ffec76) drop-shadow(0 0 90px #ffcf32);
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(.08) rotate(-35deg);
+    }
+    .coin-emergency.is-intro .coin-emergency-big-coin {
+      animation: coin-emergency-arrive 2.7s cubic-bezier(.16, .8, .3, 1) forwards;
+    }
+    .coin-emergency.is-raining .coin-emergency-big-coin {
+      animation: coin-emergency-vanish .55s ease-in forwards;
+    }
+    .coin-rain-field {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .coin-emergency.is-intro .coin-rain-field { display: none; }
+    .coin-emergency-intro {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      left: 58%;
+      width: min(37vw, 520px);
+      padding: clamp(18px, 3vw, 34px);
+      border: 5px dashed #fff18a;
+      border-radius: 30px 17px 26px 15px;
+      color: #fff;
+      background: #28000ff2;
+      box-shadow: 9px 10px 0 #ff52b8, -7px -7px 0 #22d3ee;
+      text-align: center;
+      transform: translateY(-50%) rotate(2deg);
+      animation: coin-emergency-intro-jiggle .13s steps(2, end) infinite;
+    }
+    .coin-emergency-intro-kicker {
+      margin: 0 0 8px;
+      color: #ff7387;
+      font-size: clamp(.85rem, 1.6vw, 1.2rem);
+      font-weight: 1000;
+      letter-spacing: .12em;
+    }
+    .coin-emergency-intro h2 {
+      margin: 4px 0 12px;
+      color: #fff18a;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: .88;
+      text-shadow: 5px 5px 0 #ff174d, -3px -3px 0 #22d3ee;
+    }
+    .coin-emergency-intro p:last-child {
+      margin: 8px 0 0;
+      color: #8dff8b;
+      font-size: clamp(.95rem, 1.6vw, 1.2rem);
+      font-weight: 1000;
+      line-height: 1.2;
+    }
+    .coin-emergency-intro .coin-emergency-sound-note {
+      margin-top: 12px;
+      color: #ffd8e7;
+      font-size: .78rem;
+    }
+    .coin-drop {
+      position: absolute;
+      top: -12vh;
+      left: var(--coin-x);
+      display: grid;
+      width: clamp(48px, 6vw, 76px);
+      height: clamp(48px, 6vw, 76px);
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      filter: drop-shadow(0 4px 0 #7e1900) drop-shadow(0 0 12px #fff18a);
+      animation: coin-drop-fall var(--coin-fall-time) linear forwards;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .coin-drop img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .coin-drop:hover, .coin-drop:focus-visible { z-index: 1; transform: scale(1.2); }
+    .coin-drop:focus-visible { outline: 4px dashed white; outline-offset: 3px; }
+    .coin-emergency-card {
+      position: absolute;
+      z-index: 3;
+      bottom: max(14px, 3vh);
+      left: 50%;
+      width: min(680px, calc(100% - 28px));
+      max-height: 48vh;
+      overflow: auto;
+      padding: clamp(14px, 3vw, 24px);
+      border: 4px solid white;
+      border-radius: 22px 13px 25px 16px;
+      color: white;
+      background: #27000ff2;
+      box-shadow: 0 0 0 6px #ffcf32, 7px 8px 0 #ff52b8;
+      text-align: center;
+      transform: translateX(-50%);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .coin-emergency.is-intro .coin-emergency-card {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(18px) scale(.88);
+    }
+    .coin-emergency-kicker {
+      margin: 0;
+      color: #fff18a;
+      font-size: .78rem;
+      font-weight: 1000;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .coin-emergency-card h2 {
+      margin: 5px 0 7px;
+      color: #fff18a;
+      font-size: clamp(1.5rem, 5vw, 2.8rem);
+      line-height: 1;
+      text-shadow: 3px 3px 0 #ff52b8;
+    }
+    .coin-emergency-card p { margin: 6px 0; font-weight: 750; }
+    .coin-emergency-score { color: #8dff8b; font-size: 1.05rem; }
+    .coin-emergency-wallet { color: #fff18a; font-size: .86rem; }
+    .coin-emergency-sound-note { min-height: 1.4em; color: #ffd8e7; font-size: .78rem; }
+    .coin-emergency-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 9px; }
+    .coin-emergency-actions button {
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 2px solid #fff18a;
+      border-radius: 9px 14px 8px 12px;
+      color: #26000d;
+      background: #8dff8b;
+      box-shadow: 3px 3px 0 #ff52b8;
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 1000;
+      cursor: pointer;
+    }
+    .coin-emergency-actions button.secondary { color: #fff; background: #8e1234; }
+    .coin-emergency-actions button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .coin-emergency-actions button:disabled { cursor: not-allowed; opacity: .6; }
+    @keyframes coin-emergency-jolt {
+      0% { transform: translate(4px, -3px) rotate(.25deg); }
+      50% { transform: translate(-4px, 3px) rotate(-.25deg); }
+      100% { transform: translate(2px, 4px) rotate(.2deg); }
+    }
+    @keyframes coin-emergency-flash {
+      0%, 49% { opacity: .3; }
+      50%, 100% { opacity: .74; }
+    }
+    @keyframes coin-emergency-arrive {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.08) rotate(-35deg); }
+      12% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(10deg); }
+      22% { transform: translate(calc(-50% - 13px), calc(-50% + 5px)) scale(1.03) rotate(-8deg); }
+      32% { transform: translate(calc(-50% + 12px), calc(-50% - 4px)) scale(1.06) rotate(7deg); }
+      42% { transform: translate(calc(-50% - 9px), calc(-50% + 3px)) scale(1.02) rotate(-6deg); }
+      52% { transform: translate(calc(-50% + 8px), calc(-50% - 3px)) scale(1.04) rotate(5deg); }
+      62% { transform: translate(calc(-50% - 6px), calc(-50% + 2px)) scale(1.01) rotate(-4deg); }
+      72% { transform: translate(calc(-50% + 5px), calc(-50% - 2px)) scale(1.02) rotate(3deg); }
+      84% { transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+    }
+    @keyframes coin-emergency-intro-jiggle {
+      0% { transform: translateY(-50%) rotate(2deg) translateX(3px); }
+      50% { transform: translateY(-50%) rotate(-2deg) translateX(-3px); }
+      100% { transform: translateY(-50%) rotate(2deg) translateX(2px); }
+    }
+    @keyframes coin-emergency-intro-jiggle-mobile {
+      0% { transform: translate(-50%, -50%) rotate(1deg) translateX(3px); }
+      50% { transform: translate(-50%, -50%) rotate(-1deg) translateX(-3px); }
+      100% { transform: translate(-50%, -50%) rotate(1deg) translateX(2px); }
+    }
+    @keyframes coin-emergency-vanish {
+      to { opacity: 0; transform: translate(-50%, -50%) scale(1.8) rotate(20deg); }
+    }
+    @keyframes coin-drop-fall {
+      0% { opacity: 0; transform: translateY(0) rotate(-25deg) scale(.8); }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { opacity: .65; transform: translateY(125vh) rotate(540deg) scale(1.05); }
+    }
+    .character-flyer {
+      position: absolute;
+      top: var(--flight-top);
+      left: -16vw;
+      width: clamp(46px, 6.3vw, 86px);
+      height: 100px;
+      max-height: 100px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
+      animation: character-flight var(--flight-duration) linear var(--flight-delay) infinite alternate;
+      will-change: transform;
+    }
+    .character-flyer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(3px 4px 0 #ff52b8) drop-shadow(-2px -2px 0 #22d3ee);
+      opacity: .94;
+    }
+    .character-flyer:focus-visible {
+      outline: 3px dashed #fff18a;
+      outline-offset: 3px;
+      border-radius: 50%;
+    }
+    .character-takeover {
+      position: fixed;
+      z-index: 1001;
+      inset: -12px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      color: #fff;
+      background: #210d37;
+      cursor: pointer;
+      isolation: isolate;
+    }
+    .takeover-effects {
+      position: absolute;
+      z-index: 0;
+      inset: -12px;
+      animation: takeover-shake .09s steps(2, end) infinite;
+    }
+    .takeover-effects::before {
+      position: absolute;
+      z-index: 0;
+      inset: -60%;
+      background: repeating-conic-gradient(from 7deg, #ff3eae 0 8deg, #ffd447 8deg 16deg, #22d3ee 16deg 24deg, #7d31ca 24deg 32deg);
+      opacity: .66;
+      content: "";
+      animation: takeover-rays .8s linear infinite;
+    }
+    .takeover-mosaic {
+      position: absolute;
+      z-index: 1;
+      inset: -16%;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-content: space-around;
+      justify-items: center;
+      gap: 10px;
+      overflow: hidden;
+      opacity: .7;
+      transform: rotate(-9deg) scale(1.12);
+      animation: takeover-mosaic .42s steps(2, end) infinite alternate;
+    }
+    .takeover-mosaic img {
+      width: clamp(56px, 12vw, 150px);
+      height: clamp(56px, 12vw, 150px);
+      object-fit: contain;
+      filter: drop-shadow(4px 5px 0 #ff52b8) drop-shadow(-3px -3px 0 #22d3ee);
+    }
+    .takeover-card {
+      position: relative;
+      z-index: 1;
+      width: min(620px, 100%);
+      padding: clamp(22px, 6vw, 48px);
+      border: 5px dashed #fff18a;
+      border-radius: 32px 18px 28px 14px;
+      color: #fff;
+      background: #1d0d32ed;
+      box-shadow: 10px 10px 0 #ff52b8, -8px -8px 0 #22d3ee;
+      text-align: center;
+      transform: rotate(-2deg);
+    }
+    .takeover-kicker {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #1e0e30;
+      background: #8dff8b;
+      font-size: .75rem;
+      font-weight: 1000;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .takeover-card h2 {
+      margin: 15px 0 9px;
+      color: #fff18a;
+      font-size: clamp(2rem, 8vw, 4.7rem);
+      line-height: .95;
+      text-shadow: 4px 4px 0 #ff52b8, -3px -3px 0 #22d3ee;
+      overflow-wrap: anywhere;
+    }
+    .takeover-card p { margin: 10px 0; color: #fff; font-weight: 750; }
+    .takeover-card .takeover-instruction { color: #8dff8b; font-size: .82rem; }
+    .takeover-close {
+      min-height: 44px;
+      margin-top: 12px;
+      padding: 9px 16px;
+      border: 2px solid #fff18a;
+      border-radius: 12px;
+      color: #1e0e30;
+      background: #fff18a;
+      box-shadow: 3px 3px 0 #ff52b8;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .takeover-close:focus-visible { outline: 3px solid #22d3ee; outline-offset: 4px; }
+    .flyer-hint { margin: 15px 0 0; color: #8dff8b; font-size: .85rem; font-weight: 750; }
+    @keyframes takeover-shake {
+      0% { transform: translate(4px, -3px) rotate(.3deg); }
+      50% { transform: translate(-4px, 3px) rotate(-.3deg); }
+      100% { transform: translate(2px, 4px) rotate(.2deg); }
+    }
+    @keyframes takeover-rays { to { transform: rotate(360deg); } }
+    @keyframes takeover-mosaic {
+      from { transform: rotate(-9deg) scale(1.12) translateX(-8px); }
+      to { transform: rotate(9deg) scale(1.18) translateX(8px); }
+    }
+    @keyframes character-flight {
+      0% { transform: translate3d(-2vw, 0, 0) rotate(-18deg) scale(.82); }
+      22% { transform: translate3d(24vw, -32px, 0) rotate(68deg) scale(1.08); }
+      50% { transform: translate3d(60vw, 24px, 0) rotate(196deg) scale(.92); }
+      77% { transform: translate3d(92vw, -26px, 0) rotate(330deg) scale(1.12); }
+      100% { transform: translate3d(120vw, 12px, 0) rotate(490deg) scale(.86); }
+    }
+    @keyframes disco-flash {
+      0%, 100% { box-shadow: 8px 8px 0 #ff52b8, 0 20px 50px #0005; }
+      50% { box-shadow: 8px 8px 0 #22d3ee, 0 0 26px #ff52b866; }
+    }
+    .countdown-card { animation: disco-flash 2.4s steps(2, end) infinite; }
+    @media (max-width: 620px) {
+      .club-lights { opacity: .58; }
+      .moving-head { top: 108px; width: 46vw; }
+      .character-flyer { width: 52px; height: 62px; max-height: 62px; }
+      .takeover-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .takeover-mosaic img { width: clamp(64px, 25vw, 100px); height: clamp(64px, 25vw, 100px); }
+      .coin-emergency-card { bottom: max(10px, 2vh); width: calc(100% - 22px); max-height: 55vh; padding: 12px; }
+      .coin-emergency-actions { gap: 7px; }
+      .coin-emergency-big-coin { top: 31%; left: 50%; width: min(72vw, 360px); height: min(72vw, 360px); }
+      .coin-emergency-intro {
+        top: 65%;
+        left: 50%;
+        width: min(92vw, 450px);
+        padding: 13px;
+        transform: translate(-50%, -50%) rotate(1deg);
+        animation-name: coin-emergency-intro-jiggle-mobile;
+      }
+      .coin-emergency-intro h2 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+      .coin-emergency-intro p:last-child { font-size: .95rem; }
+      .chaos-note { max-width: 100%; font-size: .64rem; }
+      .detail-card:nth-child(n) { transform: rotate(0); }
+      .shop-person:nth-child(3n), .souvenir-person:nth-child(3n), .flower-card:nth-child(3n) { transform: rotate(.5deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .moving-head { animation: none; transform: translateX(-50%); }
+      .character-flyers { display: none; }
+      .countdown-card { animation: none; }
+      .detail-card, .shop-person, .souvenir-person, .flower-card { transform: none; }
+      .takeover-effects, .takeover-effects::before, .takeover-mosaic { animation: none; }
+      .coin-emergency-backdrop, .coin-emergency-backdrop::before { animation: none; }
+      .coin-emergency-backdrop { background: #790016; }
+      .coin-emergency-backdrop::before { display: none; }
+      .coin-emergency-intro { animation: none; }
+      .coin-emergency.is-intro .coin-emergency-big-coin,
+      .coin-emergency.is-raining .coin-emergency-big-coin { animation: none; }
+      .coin-emergency.is-intro .coin-emergency-big-coin { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .coin-emergency.is-raining .coin-emergency-big-coin { opacity: 0; }
+      .coin-drop { top: var(--coin-y); animation: none; }
+    }
   </style>
 </head>
 <body>
+  <section class="coin-emergency is-intro" id="coinEmergency" role="dialog" aria-modal="true" aria-labelledby="coinEmergencyTitle" aria-describedby="coinEmergencyIntro" hidden tabindex="-1">
+    <div class="coin-emergency-backdrop" aria-hidden="true"></div>
+    <img class="coin-emergency-big-coin" src="coin.png" alt="" aria-hidden="true">
+    <div class="coin-emergency-intro" id="coinEmergencyIntro">
+      <p class="coin-emergency-intro-kicker">🚨 EMERGENCY BROADCAST 🚨</p>
+      <h2>WARNING!</h2>
+      <p>COLLECT AS MANY CHRIS COINS AS POSSIBLE!</p>
+      <p>Tap the falling coins. The wallet needs you. Brad has absolutely no financial qualifications.</p>
+      <p class="coin-emergency-sound-note" id="coinEmergencyIntroSoundNote" aria-live="polite">Tap once anywhere to arm the siren. The browser has been promoted to sound manager.</p>
+    </div>
+    <div class="coin-rain-field" id="coinRainField" aria-label="Falling Chris Coins"></div>
+    <div class="coin-emergency-card" id="coinEmergencyCard">
+      <p class="coin-emergency-kicker">Poulton Coin Emergency · Level: Sausage</p>
+      <h2 id="coinEmergencyTitle">CHRIS COIN ALERT!</h2>
+      <p class="coin-emergency-score" aria-live="polite">Collected: <strong id="coinEmergencyScore">0</strong></p>
+      <p class="coin-emergency-wallet">Wallet: <strong data-coin-balance>0</strong> Chris Coins</p>
+      <p class="coin-emergency-sound-note" id="coinEmergencySoundNote" aria-live="polite">Siren is off. Your neighbours remain blissfully uninformed.</p>
+      <div class="coin-emergency-actions">
+        <button id="coinEmergencySound" type="button" aria-pressed="false">🔇 Siren off</button>
+        <button id="coinEmergencyClose" class="secondary" type="button">End the emergency</button>
+      </div>
+    </div>
+  </section>
   <header class="site-header">
     <div class="site-shell header-inner">
       <a class="brand" href="#top" aria-label="Sam's New Year's Eve home">
@@ -211,22 +920,45 @@
     </div>
   </header>
 
+  <div class="club-lights" aria-hidden="true">
+    <div class="moving-head head-pink"></div>
+    <div class="moving-head head-cyan"></div>
+    <div class="moving-head head-lime"></div>
+    <div class="moving-head head-gold"></div>
+  </div>
+  <div class="character-flyers" id="characterFlyers" role="group" aria-label="Flying party characters. Activate one for full-screen chaos."></div>
+  <div class="character-takeover" id="characterTakeover" role="dialog" aria-modal="true" aria-labelledby="takeoverTitle" hidden>
+    <div class="takeover-effects" aria-hidden="true">
+      <div class="takeover-mosaic" id="takeoverMosaic"></div>
+    </div>
+    <div class="takeover-card">
+      <span class="takeover-kicker">UNPLANNED GUEST TAKEOVER</span>
+      <h2 id="takeoverTitle"></h2>
+      <p id="takeoverMessage"></p>
+      <p class="takeover-instruction" id="takeoverSoundMessage">A tiny, browser-made party noise has been deployed.</p>
+      <p class="takeover-instruction">Click anywhere or press Escape to restore the furniture.</p>
+      <button class="takeover-close" id="takeoverClose" type="button">Return to a normal amount of people</button>
+    </div>
+  </div>
+
   <main id="top">
     <section class="hero site-shell" aria-labelledby="heroTitle">
       <div class="hero-grid">
         <div>
           <span class="eyebrow">New Year's Eve · 31 December 2026</span>
+          <div class="chaos-note">OFFICIAL PARTY STATUS: UNSUPERVISED</div>
           <h1 id="heroTitle">One house.<br>One new year.<br><span>Several concerns.</span></h1>
-          <p class="hero-copy">Sam is hosting in Poulton-le-Fylde. Brad is on the door, Ben is on the decks, and the snack table has not yet been given legal representation.</p>
+          <p class="hero-copy">Sam is hosting in Poulton-le-Fylde. Brad is on the door with a whistle he found, Ben is on the decks, and the snack table has requested witness protection.</p>
           <div class="hero-actions">
             <a class="home-button" href="#details">View party briefing</a>
             <a class="home-button quiet" href="#arcade">Enter the arcade</a>
           </div>
+          <p class="flyer-hint">Tap a flying guest to let them make a very brief, very loud takeover.</p>
         </div>
         <aside class="countdown-card" aria-label="Countdown to New Year">
           <span class="countdown-kicker">The official-ish countdown</span>
           <h2 id="countdownHeading">Until the year changes</h2>
-          <p>Midnight, local time. No confetti cannon has been authorized.</p>
+          <p>Midnight, local time. Brad has been told not to confiscate the clock.</p>
           <div class="countdown-grid" id="countdown" role="timer" aria-label="Time remaining">
             <div class="time-unit"><strong id="days">--</strong><span>Days</span></div>
             <div class="time-unit"><strong id="hours">--</strong><span>Hours</span></div>
@@ -266,7 +998,7 @@
             <p>Brad is the bouncer. Ben Innes is the DJ. Both have been given more authority than is wise.</p>
           </article>
         </div>
-        <p class="details-note">No public address, surprise pop-ups, autoplay audio or unlicensed party forecasts. Just the useful information and the occasional questionable sentence.</p>
+        <p class="details-note">No public address. Coin alerts are scheduled; the siren arms after your first tap because browsers are overprotective, and the eight airborne guests have not been briefed.</p>
       </div>
     </section>
 
@@ -377,14 +1109,359 @@
   <footer class="footer">
     <div class="site-shell footer-inner">
       <span>Organised by Sam · Poulton-le-Fylde · 31 December 2026</span>
-      <span>Designed to look professional. Governed by Brad's clipboard.</span>
+      <span>Designed by the disco ball. QA'd by a suspicious sausage roll.</span>
     </div>
   </footer>
 
   <script src="party-economy.js"></script>
   <script>
+    const coinEmergency = document.getElementById("coinEmergency");
+    const coinRainField = document.getElementById("coinRainField");
+    const coinEmergencyIntro = document.getElementById("coinEmergencyIntro");
+    const coinEmergencyScore = document.getElementById("coinEmergencyScore");
+    const coinEmergencySound = document.getElementById("coinEmergencySound");
+    const coinEmergencySoundNote = document.getElementById("coinEmergencySoundNote");
+    const coinEmergencyIntroSoundNote = document.getElementById("coinEmergencyIntroSoundNote");
+    const coinEmergencyClose = document.getElementById("coinEmergencyClose");
+    const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let coinEmergencyTimer;
+    let coinSpawnTimer;
+    let coinRainTimer;
+    let coinRainCount = 0;
+    let coinAudioContext;
+    let coinAudioUnlocked = false;
+    let coinSirenOscillator;
+    let coinSirenGain;
+    let coinSirenTimer;
+    let coinEmergencyReturnFocus;
+
+    function setCoinEmergencySoundNote(message) {
+      coinEmergencySoundNote.textContent = message;
+      coinEmergencyIntroSoundNote.textContent = message;
+    }
+
+    function stopCoinSiren() {
+      window.clearInterval(coinSirenTimer);
+      coinSirenTimer = undefined;
+      if (coinSirenOscillator) {
+        coinSirenOscillator.stop();
+        coinSirenOscillator.disconnect();
+        coinSirenOscillator = undefined;
+      }
+      if (coinSirenGain) {
+        coinSirenGain.disconnect();
+        coinSirenGain = undefined;
+      }
+      coinEmergencySound.setAttribute("aria-pressed", "false");
+      coinEmergencySound.textContent = "🔇 Siren off";
+    }
+
+    async function primeCoinAudio() {
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        setCoinEmergencySoundNote("This browser cannot make sound effects. The coins are still collectible.");
+        return false;
+      }
+      try {
+        if (!coinAudioContext || coinAudioContext.state === "closed") {
+          coinAudioContext = new AudioContextConstructor();
+        }
+        if (coinAudioContext.state !== "running") await coinAudioContext.resume();
+        coinAudioUnlocked = coinAudioContext.state === "running";
+        return coinAudioUnlocked;
+      } catch (error) {
+        coinAudioUnlocked = false;
+        console.info("Browser audio needs a direct user gesture before the Chris Coin siren can play.", error);
+        return false;
+      }
+    }
+
+    function playCoinPickupSound() {
+      if (!coinAudioContext || coinAudioContext.state !== "running") return;
+      try {
+        const now = coinAudioContext.currentTime;
+        const chime = coinAudioContext.createOscillator();
+        const volume = coinAudioContext.createGain();
+        chime.type = "sine";
+        chime.frequency.setValueAtTime(900, now);
+        chime.frequency.exponentialRampToValueAtTime(1450, now + 0.1);
+        volume.gain.setValueAtTime(0.2, now);
+        volume.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        chime.connect(volume);
+        volume.connect(coinAudioContext.destination);
+        chime.onended = () => {
+          chime.disconnect();
+          volume.disconnect();
+        };
+        chime.start(now);
+        chime.stop(now + 0.25);
+      } catch (error) {
+        setCoinEmergencySoundNote("A coin chime could not play in this browser.");
+        console.error("Could not play the Chris Coin pickup sound.", error);
+      }
+    }
+
+    async function startCoinSiren() {
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        setCoinEmergencySoundNote("This browser cannot make the siren noise. The coins are still fully collectible.");
+        return;
+      }
+      if (!coinAudioContext || !coinAudioUnlocked) {
+        setCoinEmergencySoundNote("Your browser needs a tap before audio can play. Tap Enable siren, then the alarm will blare.");
+        coinEmergencySound.textContent = "🔊 Enable siren";
+        return;
+      }
+      if (coinAudioContext.state === "closed") {
+        setCoinEmergencySoundNote("This browser cannot make the siren noise. The coins are still fully collectible.");
+        return;
+      }
+      try {
+        if (coinAudioContext.state !== "running") await coinAudioContext.resume();
+        if (coinAudioContext.state !== "running") {
+          setCoinEmergencySoundNote("Audio is still blocked. Tap Enable siren once more.");
+          return;
+        }
+        coinSirenOscillator = coinAudioContext.createOscillator();
+        coinSirenGain = coinAudioContext.createGain();
+        coinSirenOscillator.type = "sawtooth";
+        coinSirenGain.gain.value = 0.22;
+        coinSirenOscillator.connect(coinSirenGain);
+        coinSirenGain.connect(coinAudioContext.destination);
+        let highTone = false;
+        const changeSirenTone = () => {
+          highTone = !highTone;
+          if (coinAudioContext && coinSirenOscillator) {
+            coinSirenOscillator.frequency.setTargetAtTime(highTone ? 1120 : 680, coinAudioContext.currentTime, 0.04);
+          }
+        };
+        changeSirenTone();
+        coinSirenOscillator.start();
+        coinSirenTimer = window.setInterval(changeSirenTone, 360);
+        coinEmergencySound.setAttribute("aria-pressed", "true");
+        coinEmergencySound.textContent = "🔊 Mute siren";
+        setCoinEmergencySoundNote("SIREN BLARING. Brad has heard it and is looking for a clipboard.");
+      } catch (error) {
+        stopCoinSiren();
+        setCoinEmergencySoundNote("The siren could not start here. The coins are still fully collectible.");
+        console.error("Could not start the Chris Coin siren.", error);
+      }
+    }
+
+    function primeCoinAudioOnFirstInteraction(event) {
+      document.removeEventListener("pointerdown", primeCoinAudioOnFirstInteraction);
+      document.removeEventListener("keydown", primeCoinAudioOnFirstInteraction);
+      void primeCoinAudio().then((unlocked) => {
+        if (unlocked && !coinEmergency.hidden && event.target !== coinEmergencySound) {
+          startCoinSiren();
+        }
+      });
+    }
+    document.addEventListener("pointerdown", primeCoinAudioOnFirstInteraction);
+    document.addEventListener("keydown", primeCoinAudioOnFirstInteraction);
+
+    function endCoinEmergency() {
+      window.clearTimeout(coinEmergencyTimer);
+      window.clearInterval(coinSpawnTimer);
+      window.clearTimeout(coinRainTimer);
+      stopCoinSiren();
+      coinRainField.replaceChildren();
+      coinEmergency.hidden = true;
+      coinEmergency.classList.remove("is-intro", "is-raining");
+      document.body.classList.remove("coin-emergency-open");
+      if (coinEmergencyReturnFocus && coinEmergencyReturnFocus.isConnected) {
+        coinEmergencyReturnFocus.focus();
+      }
+      coinEmergencyTimer = window.setTimeout(startCoinEmergency, 120000);
+    }
+
+    function dropChrisCoin() {
+      if (coinEmergency.hidden) return;
+      const coin = document.createElement("button");
+      coin.className = "coin-drop";
+      coin.type = "button";
+      coin.setAttribute("aria-label", "Collect 1 Chris Coin");
+      coin.style.setProperty("--coin-x", `${Math.random() * 88 + 3}%`);
+      coin.style.setProperty("--coin-y", `${Math.random() * 56 + 8}%`);
+      coin.style.setProperty("--coin-fall-time", `${reducedMotionPreference.matches ? 5 : 4.4 + Math.random() * 2.2}s`);
+      const image = document.createElement("img");
+      image.src = "coin.png";
+      image.alt = "";
+      coin.appendChild(image);
+      coin.addEventListener("click", () => {
+        if (!window.PartyEconomy.addCoins(1, "Chris Coin emergency rain")) {
+          coinEmergencySoundNote.textContent = "The wallet could not save that coin. Check browser storage, then try another one.";
+          coin.disabled = true;
+          coin.remove();
+          return;
+        }
+        coinRainCount += 1;
+        coinEmergencyScore.textContent = String(coinRainCount);
+        void primeCoinAudio().then(() => {
+          playCoinPickupSound();
+          if (!coinSirenOscillator && !coinEmergency.hidden) void startCoinSiren();
+        });
+        coin.remove();
+      }, { once: true });
+      coinRainField.appendChild(coin);
+      window.setTimeout(() => coin.remove(), reducedMotionPreference.matches ? 5500 : 7000);
+    }
+
+    function startCoinEmergency() {
+      if (!coinEmergency.hidden) return;
+      coinRainCount = 0;
+      coinEmergencyScore.textContent = "0";
+      setCoinEmergencySoundNote("Siren is warming up. Your neighbours should remain blissfully uninformed.");
+      coinEmergencyReturnFocus = document.activeElement;
+      coinEmergency.hidden = false;
+      coinEmergencyIntro.hidden = false;
+      coinEmergency.classList.add("is-intro");
+      document.body.classList.add("coin-emergency-open");
+      coinEmergencyClose.focus();
+      if (coinAudioUnlocked) {
+        void startCoinSiren();
+      } else {
+        setCoinEmergencySoundNote("Siren ready. Tap anywhere once if your browser has blocked the noise.");
+      }
+      coinRainTimer = window.setTimeout(() => {
+        coinEmergencyIntro.hidden = true;
+        coinEmergency.classList.remove("is-intro");
+        coinEmergency.classList.add("is-raining");
+        dropChrisCoin();
+        coinSpawnTimer = window.setInterval(dropChrisCoin, 480);
+        coinRainTimer = window.setTimeout(endCoinEmergency, 13000);
+      }, 2700);
+    }
+
+    coinEmergencySound.addEventListener("click", async () => {
+      if (coinSirenOscillator) {
+        stopCoinSiren();
+        setCoinEmergencySoundNote("Siren off. The neighbours are issuing a cautious thumbs-up.");
+      } else {
+        await primeCoinAudio();
+        startCoinSiren();
+      }
+    });
+    coinEmergencyClose.addEventListener("click", endCoinEmergency);
+    coinEmergency.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        endCoinEmergency();
+      } else if (event.key === "Tab") {
+        const focusableButtons = [...coinEmergency.querySelectorAll("button:not(:disabled)")];
+        const firstButton = focusableButtons[0];
+        const lastButton = focusableButtons[focusableButtons.length - 1];
+        if (event.shiftKey && document.activeElement === firstButton) {
+          event.preventDefault();
+          lastButton.focus();
+        } else if (!event.shiftKey && document.activeElement === lastButton) {
+          event.preventDefault();
+          firstButton.focus();
+        }
+      }
+    });
+    coinEmergencyTimer = window.setTimeout(startCoinEmergency, 20000);
+
     const partyMidnight = new Date("2027-01-01T00:00:00");
     const countdownHeading = document.getElementById("countdownHeading");
+    const characterFlyers = document.getElementById("characterFlyers");
+    const characterTakeover = document.getElementById("characterTakeover");
+    const takeoverMosaic = document.getElementById("takeoverMosaic");
+    const takeoverTitle = document.getElementById("takeoverTitle");
+    const takeoverMessage = document.getElementById("takeoverMessage");
+    const takeoverSoundMessage = document.getElementById("takeoverSoundMessage");
+    const takeoverClose = document.getElementById("takeoverClose");
+    let takeoverTimer;
+    let takeoverTrigger;
+
+    window.PartyEconomy.characters.forEach((character, index) => {
+      const flyer = document.createElement("button");
+      flyer.className = "character-flyer";
+      flyer.type = "button";
+      flyer.setAttribute("aria-label", `Let ${character.name} take over the screen`);
+      flyer.style.setProperty("--flight-top", `${[7, 18, 30, 43, 56, 68, 80, 90][index]}%`);
+      flyer.style.setProperty("--flight-duration", `${16 + index * 1.7}s`);
+      flyer.style.setProperty("--flight-delay", `${-index * 2.4}s`);
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = "";
+      image.draggable = false;
+      flyer.appendChild(image);
+      flyer.addEventListener("click", () => showCharacterTakeover(character, flyer));
+      characterFlyers.appendChild(flyer);
+    });
+
+    function showCharacterTakeover(character, trigger) {
+      takeoverTrigger = trigger;
+      takeoverTitle.textContent = `${character.name.toUpperCase()}!`;
+      takeoverMessage.textContent = `${character.name} has taken over the screen and is now in charge of the disco, the snacks and possibly the weather.`;
+      takeoverSoundMessage.textContent = "A tiny, browser-made party noise has been deployed.";
+      takeoverMosaic.replaceChildren();
+      for (let index = 0; index < 48; index += 1) {
+        const image = document.createElement("img");
+        image.src = character.image;
+        image.alt = "";
+        image.draggable = false;
+        takeoverMosaic.appendChild(image);
+      }
+      characterTakeover.hidden = false;
+      document.body.classList.add("takeover-open");
+      takeoverTrigger.setAttribute("aria-expanded", "true");
+      takeoverClose.focus({ preventScroll: true });
+      window.clearTimeout(takeoverTimer);
+      takeoverTimer = window.setTimeout(hideCharacterTakeover, 5000);
+      playTakeoverSound();
+    }
+
+    function playTakeoverSound() {
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        takeoverSoundMessage.textContent = "Your browser's sound button has wandered off. The visual nonsense remains.";
+        return;
+      }
+      const audioContext = new AudioContextConstructor();
+      const oscillator = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      const now = audioContext.currentTime;
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(620, now);
+      oscillator.frequency.linearRampToValueAtTime(920, now + 0.08);
+      oscillator.frequency.exponentialRampToValueAtTime(170, now + 0.48);
+      volume.gain.setValueAtTime(0.0001, now);
+      volume.gain.linearRampToValueAtTime(0.045, now + 0.025);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+      oscillator.connect(volume);
+      volume.connect(audioContext.destination);
+      oscillator.addEventListener("ended", () => audioContext.close(), { once: true });
+      oscillator.start(now);
+      oscillator.stop(now + 0.49);
+    }
+
+    function hideCharacterTakeover() {
+      if (characterTakeover.hidden) return;
+      window.clearTimeout(takeoverTimer);
+      characterTakeover.hidden = true;
+      document.body.classList.remove("takeover-open");
+      if (takeoverTrigger) {
+        takeoverTrigger.removeAttribute("aria-expanded");
+        takeoverTrigger.focus({ preventScroll: true });
+      }
+    }
+
+    characterTakeover.addEventListener("click", hideCharacterTakeover);
+    takeoverClose.addEventListener("click", (event) => {
+      event.stopPropagation();
+      hideCharacterTakeover();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (characterTakeover.hidden) return;
+      if (event.key === "Escape") {
+        hideCharacterTakeover();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        takeoverClose.focus({ preventScroll: true });
+      }
+    });
 
     function updateCountdown() {
       const remaining = partyMidnight.getTime() - Date.now();
